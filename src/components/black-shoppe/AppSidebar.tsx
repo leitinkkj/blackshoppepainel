@@ -17,7 +17,6 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { niches } from "@/lib/placeholder-data";
 
 const mainNav = [
   { name: "Início", icon: Home, href: "/" },
