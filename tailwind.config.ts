@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        body: ['"Space Grotesk"', 'sans-serif'],
+        headline: ['"Space Grotesk"', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
@@ -88,10 +88,26 @@ export default {
             height: '0',
           },
         },
+        'pulse-glow': {
+          '0%, 100%': { boxShadow: '0 0 5px hsl(var(--primary)), 0 0 10px hsl(var(--primary))' },
+          '50%': { boxShadow: '0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary))' },
+        },
+        'pulse-glow-border': {
+            '0%, 100%': { 'box-shadow': 'inset 0 0 5px hsl(var(--primary))' },
+            '50%': { 'box-shadow': 'inset 0 0 10px hsl(var(--primary))' },
+        },
+        'border-spin': {
+            '100%': {
+                transform: 'rotate(360deg)',
+            },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+        'pulse-glow-border': 'pulse-glow-border 2s ease-in-out infinite',
+        'border-spin': 'border-spin 4s linear infinite',
       },
     },
   },

@@ -1,0 +1,133 @@
+export type Product = {
+  id: string;
+  name: string;
+  category: 'Kitchen' | 'Fashion' | 'Tech' | 'Sports';
+  price: number;
+  imageUrl: string;
+  imageHint: string;
+  isPromo: boolean;
+  rating: number;
+};
+
+export const products: Product[] = [
+  {
+    id: '1',
+    name: 'Cyber-Grill 3000',
+    category: 'Kitchen',
+    price: 499.99,
+    imageUrl: 'https://picsum.photos/400/300',
+    imageHint: 'futuristic grill',
+    isPromo: true,
+    rating: 5,
+  },
+  {
+    id: '2',
+    name: 'Chrono-Tee',
+    category: 'Fashion',
+    price: 89.9,
+    imageUrl: 'https://picsum.photos/400/300',
+    imageHint: 'graphic t-shirt',
+    isPromo: false,
+    rating: 4,
+  },
+  {
+    id: '3',
+    name: 'Neuro-Link VR',
+    category: 'Tech',
+    price: 1250.0,
+    imageUrl: 'https://picsum.photos/400/300',
+    imageHint: 'vr headset',
+    isPromo: false,
+    rating: 5,
+  },
+  {
+    id: '4',
+    name: 'Kinetic Dumbbells',
+    category: 'Sports',
+    price: 349.5,
+    imageUrl: 'https://picsum.photos/400/300',
+    imageHint: 'adjustable dumbbells',
+    isPromo: false,
+    rating: 4,
+  },
+  {
+    id: '5',
+    name: 'Holo-Chef Knife Set',
+    category: 'Kitchen',
+    price: 220.0,
+    imageUrl: 'https://picsum.photos/400/300',
+    imageHint: 'chef knife',
+    isPromo: false,
+    rating: 5,
+  },
+  {
+    id: '6',
+    name: 'Gravity-Defy Sneakers',
+    category: 'Fashion',
+    price: 450.0,
+    imageUrl: 'https://picsum.photos/400/300',
+    imageHint: 'futuristic sneakers',
+    isPromo: true,
+    rating: 5,
+  },
+  {
+    id: '7',
+    name: 'Quantum Laptop X',
+    category: 'Tech',
+    price: 2999.99,
+    imageUrl: 'https://picsum.photos/400/300',
+    imageHint: 'sleek laptop',
+    isPromo: false,
+    rating: 5,
+  },
+  {
+    id: '8',
+    name: 'Smart Rope Pro',
+    category: 'Sports',
+    price: 75.0,
+    imageUrl: 'https://picsum.photos/400/300',
+    imageHint: 'jump rope',
+    isPromo: false,
+    rating: 4,
+  },
+  {
+    id: '9',
+    name: 'Auto-Stir Pot',
+    category: 'Kitchen',
+    price: 129.99,
+    imageUrl: 'https://picsum.photos/400/300',
+    imageHint: 'cooking pot',
+    isPromo: false,
+    rating: 4,
+  },
+  {
+    id: '10',
+    name: 'AR Visor Sunglasses',
+    category: 'Fashion',
+    price: 680.0,
+    imageUrl: 'https://picsum.photos/400/300',
+    imageHint: 'futuristic sunglasses',
+    isPromo: false,
+    rating: 5,
+  },
+  {
+    id: '11',
+    name: 'Personal Drone Assistant',
+    category: 'Tech',
+    price: 1800.0,
+    imageUrl: 'https://picsum.photos/400/300',
+    imageHint: 'personal drone',
+    isPromo: true,
+    rating: 5,
+  },
+  {
+    id: '12',
+    name: 'Hoverboard X1',
+    category: 'Sports',
+    price: 899.0,
+    imageUrl: 'https://picsum.photos/400/300',
+    imageHint: 'hoverboard',
+    isPromo: false,
+    rating: 4,
+  },
+];
