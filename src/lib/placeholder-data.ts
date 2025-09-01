@@ -1,3 +1,17 @@
+import {
+  Shirt,
+  Gem,
+  Laptop,
+  SprayCan,
+  Watch,
+  CookingPot,
+  Dumbbell,
+  Dog,
+  Baby,
+  Package,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+
 export type Product = {
   id: number;
   name: string;
@@ -8,6 +22,27 @@ export type Product = {
   isPromo: boolean;
   rating: number;
 };
+
+export type Niche = {
+  name: string;
+  icon: LucideIcon;
+  isHot?: boolean;
+  isPromo?: boolean;
+};
+
+export const niches: Niche[] = [
+    { name: "Moda", icon: Shirt, isHot: true },
+    { name: "Beleza", icon: Gem },
+    { name: "Eletrônicos", icon: Laptop, isPromo: true },
+    { name: "Perfumes", icon: SprayCan },
+    { name: "Acessórios", icon: Watch },
+    { name: "Casa & Cozinha", icon: CookingPot },
+    { name: "Esportes", icon: Dumbbell },
+    { name: "Pet", icon: Dog },
+    { name: "Infantil", icon: Baby },
+    { name: "Atacado & Logística", icon: Package },
+];
+
 
 export const products: Product[] = [
   {

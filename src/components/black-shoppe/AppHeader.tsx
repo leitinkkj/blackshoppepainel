@@ -1,15 +1,15 @@
 "use client";
 
 import { Input } from "@/components/ui/input";
-import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { Search, Star, User } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CategoryDropdown } from "./CategoryDropdown";
 
 export function AppHeader() {
   return (
     <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b border-white/10 bg-background/80 px-4 shadow-sm backdrop-blur-md sm:px-6 lg:px-8">
-      <SidebarTrigger className="lg:hidden" />
+      <CategoryDropdown />
       <div className="flex-1 flex justify-center">
         <div className="relative w-full max-w-md">
           <div className="absolute inset-y-0 left-0 flex items-center pl-3">
