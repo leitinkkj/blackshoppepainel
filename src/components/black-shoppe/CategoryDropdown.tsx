@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { PanelLeft } from "lucide-react";
+import { PanelLeft, Home } from "lucide-react";
 import { niches } from "@/lib/placeholder-data";
 import { useIsMobile } from "@/hooks/use-mobile";
 import {
@@ -22,10 +22,21 @@ import {
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import Link from "next/link";
+import { Separator } from "../ui/separator";
 
 function CategoryList() {
   return (
     <>
+      <DropdownMenuItem
+        asChild
+        className="group/item font-headline text-lg p-3 focus:bg-primary/10 focus:text-primary-foreground cursor-pointer"
+      >
+        <Link href="/" passHref>
+          <Home className="w-5 h-5 mr-4 text-primary transition-all soft-glow group-hover/item:scale-110 group-focus/item:scale-110" />
+          <span className="flex-1">Início</span>
+        </Link>
+      </DropdownMenuItem>
+      <Separator className="my-1 bg-white/10" />
       {niches.map((niche) => (
         <DropdownMenuItem
           key={niche.name}
@@ -87,7 +98,7 @@ export function CategoryDropdown() {
           "data-[side=left]:animate-slide-right-and-fade"
         )}
       >
-        <ScrollArea className="h-[400px] p-1">
+        <ScrollArea className="h-auto max-h-[calc(100vh-10rem)] p-1">
           <CategoryList />
         </ScrollArea>
       </DropdownMenuContent>
