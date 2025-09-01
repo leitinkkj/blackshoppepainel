@@ -28,11 +28,11 @@ export default function NichePage({ params }: { params: { slug: string } }) {
     <SidebarProvider>
       <div className="min-h-screen bg-background text-foreground flex flex-col">
         <AppHeader />
-        <main className="flex-1 flex flex-col">
-          <NicheHeader niche={nicheData} />
-          <div className="flex flex-1 w-full max-w-screen-2xl mx-auto">
-            <AppSidebar />
-            <div className="flex-1 lg:pl-[var(--sidebar-width-icon)] group-data-[state=expanded]/sidebar-wrapper:lg:pl-[var(--sidebar-width)] transition-all duration-300 ease-in-out p-4 md:p-8">
+        <div className="flex flex-1">
+          <AppSidebar />
+          <main className="flex-1 flex flex-col w-full overflow-y-auto">
+            <NicheHeader niche={nicheData} />
+            <div className="flex-1 w-full max-w-screen-2xl mx-auto p-4 md:p-8 lg:pl-[var(--sidebar-width-icon)] group-data-[state=expanded]/sidebar-wrapper:lg:pl-[var(--sidebar-width)] transition-all duration-300 ease-in-out">
               {nicheSuppliers.length > 0 && (
                 <section className="mb-12">
                   <h2 className="text-2xl md:text-3xl font-headline font-bold mb-6 text-white soft-glow">Fornecedores</h2>
@@ -47,8 +47,8 @@ export default function NichePage({ params }: { params: { slug: string } }) {
                 </section>
               )}
             </div>
-          </div>
-        </main>
+          </main>
+        </div>
       </div>
     </SidebarProvider>
   );
