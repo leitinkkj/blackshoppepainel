@@ -4,19 +4,37 @@ import {
   Laptop,
   SprayCan,
   Watch,
-  Wind, // Changed from CookingPot
+  Wind,
   Dumbbell,
   Dog,
   Baby,
   Package,
-  Flame, // Added for "em alta" icon logic if needed elsewhere, though not directly used in the array
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
-export type Product = {
+export type Niche = {
+  name: string;
+  slug: string;
+  icon: LucideIcon;
+  description: string;
+  isHot?: boolean;
+  isPromo?: boolean;
+};
+
+export type Supplier = {
   id: number;
   name: string;
-  category: 'Pods e Cigarros Eletronicos' | 'Moda' | 'Eletrônicos' | 'Esportes' | 'Beleza' | 'Perfumes' | 'Acessórios' | 'Pet' | 'Infantil' | 'Atacado & Logística';
+  nicheSlug: string;
+  logoUrl: string;
+  rating: number;
+  description: string;
+};
+
+export type Product = {
+  id: number;
+  supplierId: number;
+  name: string;
+  category: Niche['name'];
   price: number;
   imageUrl: string;
   imageHint: string;
@@ -24,146 +42,39 @@ export type Product = {
   rating: number;
 };
 
-export type Niche = {
-  name: string;
-  icon: LucideIcon;
-  isHot?: boolean;
-  isPromo?: boolean;
-};
-
 export const niches: Niche[] = [
-    { name: "Moda", icon: Shirt, isHot: true },
-    { name: "Beleza", icon: Gem },
-    { name: "Eletrônicos", icon: Laptop, isPromo: true },
-    { name: "Perfumes", icon: SprayCan },
-    { name: "Acessórios", icon: Watch },
-    { name: "Pods e Cigarros Eletronicos", icon: Wind, isHot: true }, // Changed from Casa & Cozinha
-    { name: "Esportes", icon: Dumbbell },
-    { name: "Pet", icon: Dog },
-    { name: "Infantil", icon: Baby },
-    { name: "Atacado & Logística", icon: Package },
+    { name: "Moda", slug: "moda", icon: Shirt, description: "As últimas tendências do mundo fashion.", isHot: true },
+    { name: "Beleza", slug: "beleza", icon: Gem, description: "Cosméticos e produtos para realçar sua beleza." },
+    { name: "Eletrônicos", slug: "eletronicos", icon: Laptop, description: "Tecnologia de ponta para o seu dia a dia.", isPromo: true },
+    { name: "Perfumes", slug: "perfumes", icon: SprayCan, description: "Fragrâncias que marcam momentos." },
+    { name: "Acessórios", slug: "acessorios", icon: Watch, description: "Complete seu estilo com acessórios únicos." },
+    { name: "Pods e Cigarros Eletronicos", slug: "pods-cigarros-eletronicos", icon: Wind, description: "A maior variedade de pods e vapes do mercado.", isHot: true },
+    { name: "Esportes", slug: "esportes", icon: Dumbbell, description: "Equipamentos para sua rotina de treinos." },
+    { name: "Pet", slug: "pet", icon: Dog, description: "Tudo para o seu melhor amigo." },
+    { name: "Infantil", slug: "infantil", icon: Baby, description: "O melhor para o mundo dos pequenos." },
+    { name: "Atacado & Logística", slug: "atacado-logistica", icon: Package, description: "Soluções para o seu negócio crescer." },
 ];
 
+export const suppliers: Supplier[] = [
+  { id: 1, name: "VaporZone Inc.", nicheSlug: "pods-cigarros-eletronicos", logoUrl: "https://picsum.photos/seed/vzlogo/100/100", rating: 5, description: "Líder em vapes e acessórios premium." },
+  { id: 2, name: "Futura Fashion", nicheSlug: "moda", logoUrl: "https://picsum.photos/seed/fflogo/100/100", rating: 4.8, description: "Roupas com design inovador e tecnológico." },
+  { id: 3, name: "TechGadgets BR", nicheSlug: "eletronicos", logoUrl: "https://picsum.photos/seed/tglogo/100/100", rating: 4.9, description: "Os gadgets mais desejados do momento." },
+  { id: 4, name: "Aroma & Cia", nicheSlug: "perfumes", logoUrl: "https://picsum.photos/seed/aclogo/100/100", rating: 4.7, description: "Importadora das melhores fragrâncias." },
+  { id: 5, name: "GymFlex", nicheSlug: "esportes", logoUrl: "https://picsum.photos/seed/gylogo/100/100", rating: 4.6, description: "Equipamentos para alta performance." },
+  { id: 6, name: "Cyber Pet", nicheSlug: "pet", logoUrl: "https://picsum.photos/seed/cplogo/100/100", rating: 4.8, description: "Inovações para o bem-estar do seu pet." },
+];
 
 export const products: Product[] = [
-  {
-    id: 1,
-    name: 'Vape NeonX',
-    category: 'Pods e Cigarros Eletronicos',
-    price: 499.99,
-    imageUrl: 'https://picsum.photos/seed/vape/400/300',
-    imageHint: 'futuristic vape',
-    isPromo: true,
-    rating: 5,
-  },
-  {
-    id: 2,
-    name: 'Chrono-Tee',
-    category: 'Moda',
-    price: 89.9,
-    imageUrl: 'https://picsum.photos/seed/tee/400/300',
-    imageHint: 'graphic t-shirt',
-    isPromo: false,
-    rating: 4,
-  },
-  {
-    id: 3,
-    name: 'Neuro-Link VR',
-    category: 'Eletrônicos',
-    price: 1250.0,
-    imageUrl: 'https://picsum.photos/seed/vr/400/300',
-    imageHint: 'vr headset',
-    isPromo: false,
-    rating: 5,
-  },
-  {
-    id: 4,
-    name: 'Kinetic Dumbbells',
-    category: 'Esportes',
-    price: 349.5,
-    imageUrl: 'https://picsum.photos/seed/dumbbells/400/300',
-    imageHint: 'adjustable dumbbells',
-    isPromo: false,
-    rating: 4,
-  },
-  {
-    id: 5,
-    name: 'Pod Descartável Astro',
-    category: 'Pods e Cigarros Eletronicos',
-    price: 220.0,
-    imageUrl: 'https://picsum.photos/seed/pod/400/300',
-    imageHint: 'disposable pod',
-    isPromo: false,
-    rating: 5,
-  },
-  {
-    id: 6,
-    name: 'Gravity-Defy Sneakers',
-    category: 'Moda',
-    price: 450.0,
-    imageUrl: 'https://picsum.photos/seed/sneakers/400/300',
-    imageHint: 'futuristic sneakers',
-    isPromo: true,
-    rating: 5,
-  },
-  {
-    id: 7,
-    name: 'Quantum Laptop X',
-    category: 'Eletrônicos',
-    price: 2999.99,
-    imageUrl: 'https://picsum.photos/seed/laptop/400/300',
-    imageHint: 'sleek laptop',
-    isPromo: false,
-    rating: 5,
-  },
-  {
-    id: 8,
-    name: 'Smart Rope Pro',
-    category: 'Esportes',
-    price: 75.0,
-    imageUrl: 'https://picsum.photos/seed/rope/400/300',
-    imageHint: 'jump rope',
-    isPromo: false,
-    rating: 4,
-  },
-  {
-    id: 9,
-    name: 'Juice Galáctico - Sabor Cosmos',
-    category: 'Pods e Cigarros Eletronicos',
-    price: 129.99,
-    imageUrl: 'https://picsum.photos/seed/juice/400/300',
-    imageHint: 'vape juice',
-    isPromo: false,
-    rating: 4,
-  },
-  {
-    id: 10,
-    name: 'AR Visor Sunglasses',
-    category: 'Acessórios',
-    price: 680.0,
-    imageUrl: 'https://picsum.photos/seed/sunglasses/400/300',
-    imageHint: 'futuristic sunglasses',
-    isPromo: false,
-    rating: 5,
-  },
-  {
-    id: 11,
-    name: 'Personal Drone Assistant',
-    category: 'Eletrônicos',
-    price: 1800.0,
-    imageUrl: 'https://picsum.photos/seed/drone/400/300',
-    imageHint: 'personal drone',
-    isPromo: true,
-    rating: 5,
-  },
-  {
-    id: 12,
-    name: 'Hoverboard X1',
-    category: 'Esportes',
-    price: 899.0,
-    imageUrl: 'https://picsum.photos/seed/hoverboard/400/300',
-    imageHint: 'hoverboard',
-    isPromo: false,
-    rating: 4,
-  },
+  { id: 1, supplierId: 1, name: 'Vape NeonX', category: 'Pods e Cigarros Eletronicos', price: 499.99, imageUrl: 'https://picsum.photos/seed/vape/400/300', imageHint: 'futuristic vape', isPromo: true, rating: 5 },
+  { id: 2, supplierId: 2, name: 'Chrono-Tee', category: 'Moda', price: 89.9, imageUrl: 'https://picsum.photos/seed/tee/400/300', imageHint: 'graphic t-shirt', isPromo: false, rating: 4 },
+  { id: 3, supplierId: 3, name: 'Neuro-Link VR', category: 'Eletrônicos', price: 1250.0, imageUrl: 'https://picsum.photos/seed/vr/400/300', imageHint: 'vr headset', isPromo: false, rating: 5 },
+  { id: 4, supplierId: 5, name: 'Kinetic Dumbbells', category: 'Esportes', price: 349.5, imageUrl: 'https://picsum.photos/seed/dumbbells/400/300', imageHint: 'adjustable dumbbells', isPromo: false, rating: 4 },
+  { id: 5, supplierId: 1, name: 'Pod Descartável Astro', category: 'Pods e Cigarros Eletronicos', price: 220.0, imageUrl: 'https://picsum.photos/seed/pod/400/300', imageHint: 'disposable pod', isPromo: false, rating: 5 },
+  { id: 6, supplierId: 2, name: 'Gravity-Defy Sneakers', category: 'Moda', price: 450.0, imageUrl: 'https://picsum.photos/seed/sneakers/400/300', imageHint: 'futuristic sneakers', isPromo: true, rating: 5 },
+  { id: 7, supplierId: 3, name: 'Quantum Laptop X', category: 'Eletrônicos', price: 2999.99, imageUrl: 'https://picsum.photos/seed/laptop/400/300', imageHint: 'sleek laptop', isPromo: false, rating: 5 },
+  { id: 8, supplierId: 5, name: 'Smart Rope Pro', category: 'Esportes', price: 75.0, imageUrl: 'https://picsum.photos/seed/rope/400/300', imageHint: 'jump rope', isPromo: false, rating: 4 },
+  { id: 9, supplierId: 1, name: 'Juice Galáctico - Sabor Cosmos', category: 'Pods e Cigarros Eletronicos', price: 129.99, imageUrl: 'https://picsum.photos/seed/juice/400/300', imageHint: 'vape juice', isPromo: false, rating: 4 },
+  { id: 10, supplierId: 2, name: 'AR Visor Sunglasses', category: 'Acessórios', price: 680.0, imageUrl: 'https://picsum.photos/seed/sunglasses/400/300', imageHint: 'futuristic sunglasses', isPromo: false, rating: 5 },
+  { id: 11, supplierId: 3, name: 'Personal Drone Assistant', category: 'Eletrônicos', price: 1800.0, imageUrl: 'https://picsum.photos/seed/drone/400/300', imageHint: 'personal drone', isPromo: true, rating: 5 },
+  { id: 12, supplierId: 5, name: 'Hoverboard X1', category: 'Esportes', price: 899.0, imageUrl: 'https://picsum.photos/seed/hoverboard/400/300', imageHint: 'hoverboard', isPromo: false, rating: 4 },
 ];

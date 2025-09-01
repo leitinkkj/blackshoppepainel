@@ -13,7 +13,7 @@ export default function Home() {
           <Hero />
           <div className="flex flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
             <AppSidebar />
-            <div className="flex-1 lg:ml-[288px]">
+            <div className="flex-1 pl-0 lg:pl-[288px]">
               <HomePageContent />
             </div>
           </div>

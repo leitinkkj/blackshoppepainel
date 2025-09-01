@@ -1,12 +1,19 @@
-import { products } from "@/lib/placeholder-data";
+import { products, suppliers } from "@/lib/placeholder-data";
 import { ProductGrid } from "./ProductGrid";
+import { SupplierCarousel } from "./SupplierCarousel";
 
 export function HomePageContent() {
   return (
     <div className="flex-1 p-4 sm:p-6 lg:p-8 w-full">
-        {/* Sections like "Fornecedores em alta" will go here */}
-        <h2 className="text-3xl font-headline font-bold mb-6 text-white">Destaques</h2>
-        <ProductGrid products={products} />
+        <section className="mb-12">
+            <h2 className="text-3xl font-headline font-bold mb-6 text-white">Fornecedores em Alta</h2>
+            <SupplierCarousel suppliers={suppliers.slice(0, 5)} />
+        </section>
+
+        <section>
+            <h2 className="text-3xl font-headline font-bold mb-6 text-white">Destaques do Mês</h2>
+            <ProductGrid products={products} />
+        </section>
     </div>
   );
 }

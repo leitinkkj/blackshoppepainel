@@ -15,14 +15,19 @@ import {
   Heart, 
   HelpCircle,
 } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { niches } from "@/lib/placeholder-data";
 
 const mainNav = [
   { name: "Início", icon: Home, href: "/" },
-  { name: "Nichos", icon: Sparkles, href: "/niches" },
+  { name: "Nichos", icon: Sparkles, href: "/nicho/moda" },
   { name: "Favoritos", icon: Heart, href: "/favorites" },
 ]
 
 export function AppSidebar() {
+  const pathname = usePathname();
+
   return (
     <Sidebar 
       collapsible="icon" 
@@ -36,31 +41,38 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarGroup>
           <SidebarMenu>
-            {mainNav.map((item, index) => (
+            {mainNav.map((item) => (
               <SidebarMenuItem key={item.name}>
-                <SidebarMenuButton
-                  tooltip={item.name}
-                  isActive={index === 0}
-                  className="group"
-                >
-                  <item.icon className="transition-colors group-hover:text-primary group-hover:soft-glow" />
-                  <span>{item.name}</span>
-                </SidebarMenuButton>
+                 <Link href={item.href} passHref>
+                  <SidebarMenuButton
+                    asChild
+                    tooltip={item.name}
+                    isActive={pathname === item.href || (item.name === "Nichos" && pathname.startsWith('/nicho'))}
+                    className="group"
+                  >
+                    <a>
+                      <item.icon className="transition-colors group-hover:text-primary group-hover:soft-glow" />
+                      <span>{item.name}</span>
+                    </a>
+                  </SidebarMenuButton>
+                </Link>
               </SidebarMenuItem>
             ))}
           </SidebarMenu>
         </SidebarGroup>
         
-        {/* Niches are in the dropdown */}
-
       </SidebarContent>
        <SidebarHeader>
          <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Ajuda" className="group">
-                <HelpCircle className="transition-colors group-hover:text-primary group-hover:soft-glow" />
-                <span>Ajuda</span>
-              </SidebarMenuButton>
+              <Link href="/ajuda" passHref>
+                <SidebarMenuButton asChild tooltip="Ajuda" className="group">
+                  <a>
+                    <HelpCircle className="transition-colors group-hover:text-primary group-hover:soft-glow" />
+                    <span>Ajuda</span>
+                  </a>
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
           </SidebarMenu>
        </SidebarHeader>
