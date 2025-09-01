@@ -1,4 +1,5 @@
 import type { SVGProps } from 'react';
+import { cn } from '@/lib/utils';
 
 const HoodedFigureIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
@@ -13,23 +14,23 @@ const HoodedFigureIcon = (props: SVGProps<SVGSVGElement>) => (
     strokeLinejoin="round"
     {...props}
   >
-    <path d="M12,2a10,10,0,0,0-8.5,15.2A10,10,0,0,0,12,22a10,10,0,0,0,8.5-4.8A10,10,0,0,0,12,2Z" fill="black" />
-    <path d="M12 14c-4 0-6 2-6 4v2h12v-2c0-2-2-4-6-4z" fill="black" />
+    <path d="M12,2a10,10,0,0,0-8.5,15.2A10,10,0,0,0,12,22a10,10,0,0,0,8.5-4.8A10,10,0,0,0,12,2Z" fill="#0B0B0D" />
+    <path d="M12 14c-4 0-6 2-6 4v2h12v-2c0-2-2-4-6-4z" fill="#0B0B0D" />
     <path d="M12 2a10 10 0 0 0-8.5 15.2 1 1 0 0 0 .5.8 10 10 0 0 0 16 0 1 1 0 0 0 .5-.8A10 10 0 0 0 12 2Z" stroke="#444" />
-    <g style={{ filter: 'drop-shadow(0 0 3px hsl(var(--primary)))' }}>
+    <g style={{ filter: 'drop-shadow(0 0 4px hsl(var(--primary)))' }}>
       <circle cx="9.5" cy="12" r="1" fill="hsl(var(--primary))" />
       <circle cx="14.5" cy="12" r="1" fill="hsl(var(--primary))" />
     </g>
   </svg>
 );
 
-export function BlackShoppeLogo() {
+export function BlackShoppeLogo({ className }: { className?: string }) {
   return (
-    <div className="flex items-center gap-3 p-2">
-      <HoodedFigureIcon />
-      <h1 className="text-xl font-bold tracking-widest text-gray-200 whitespace-nowrap group-data-[collapsible=icon]:hidden">
+    <div className={cn("flex items-center gap-4", className)}>
+      <h1 className="font-headline text-4xl font-bold tracking-widest text-white uppercase" style={{ textShadow: '0 0 2px #fff' }}>
         BLACK SHOPPE
       </h1>
+      <HoodedFigureIcon />
     </div>
   );
 }

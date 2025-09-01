@@ -1,18 +1,19 @@
-import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
+import { SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/black-shoppe/AppSidebar';
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
-import { ProductGrid } from '@/components/black-shoppe/ProductGrid';
-import { products } from '@/lib/placeholder-data';
+import { Hero } from '@/components/black-shoppe/Hero';
+import { HomePageContent } from '@/components/black-shoppe/HomePageContent';
 
 export default function Home() {
   return (
     <SidebarProvider>
-      <div className="min-h-screen bg-background text-foreground flex">
-        <AppSidebar />
-        <div className="flex flex-col flex-1">
-          <AppHeader />
-          <main className="p-4 sm:p-6 lg:p-8 flex-1">
-            <ProductGrid products={products} />
+      <div className="min-h-screen bg-background text-foreground flex flex-col">
+        <AppHeader />
+        <div className="flex flex-1">
+          <AppSidebar />
+          <main className="flex-1 flex flex-col">
+            <Hero />
+            <HomePageContent />
           </main>
         </div>
       </div>

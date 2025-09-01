@@ -1,11 +1,24 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
+import { Inter, Oswald } from 'next/font/google'
 
 export const metadata: Metadata = {
-  title: 'Black Shoppe',
-  description: 'A modern, innovative marketplace.',
+  title: 'BLACK SHOPPE',
+  description: 'A futuristic and impactful B2B marketplace.',
 };
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+})
+
+const oswald = Oswald({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  variable: '--font-oswald',
+})
+
 
 export default function RootLayout({
   children,
@@ -13,13 +26,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
-      </head>
-      <body className="font-body antialiased">
+    <html lang="en" className={`dark ${inter.variable} ${oswald.variable}`}>
+      <body>
         {children}
         <Toaster />
       </body>

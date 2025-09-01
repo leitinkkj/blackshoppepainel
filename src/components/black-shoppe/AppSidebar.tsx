@@ -4,7 +4,6 @@ import {
   Sidebar,
   SidebarContent,
   SidebarGroup,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuItem,
@@ -12,42 +11,61 @@ import {
   SidebarSeparator,
 } from "@/components/ui/sidebar";
 import { BlackShoppeLogo } from "./BlackShoppeLogo";
-import { ChefHat, Dumbbell, Laptop, Shirt, SlidersHorizontal } from "lucide-react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Label } from "../ui/label";
-import { Slider } from "../ui/slider";
-import { Checkbox } from "../ui/checkbox";
+import { 
+  Home, 
+  Sparkles, 
+  Heart, 
+  HelpCircle,
+  Shirt,
+  Gem,
+  Laptop,
+  SprayCan,
+  Watch,
+  CookingPot,
+  Dumbbell,
+  Dog,
+  Baby,
+  Package,
+} from "lucide-react";
 
-const categories = [
-  { name: "Kitchen", icon: ChefHat },
-  { name: "Fashion", icon: Shirt },
-  { name: "Tech", icon: Laptop },
-  { name: "Sports", icon: Dumbbell },
+const mainNav = [
+  { name: "Início", icon: Home },
+  { name: "Nichos", icon: Sparkles },
+  { name: "Favoritos", icon: Heart },
+]
+
+const niches = [
+    { name: "Moda", icon: Shirt },
+    { name: "Beleza", icon: Gem },
+    { name: "Eletrônicos", icon: Laptop },
+    { name: "Perfumes", icon: SprayCan },
+    { name: "Acessórios", icon: Watch },
+    { name: "Casa & Cozinha", icon: CookingPot },
+    { name: "Esportes", icon: Dumbbell },
+    { name: "Pet", icon: Dog },
+    { name: "Infantil", icon: Baby },
+    { name: "Atacado & Logística", icon: Package },
 ];
 
 export function AppSidebar() {
   return (
-    <Sidebar collapsible="icon">
-      <SidebarHeader>
-        <BlackShoppeLogo />
+    <Sidebar collapsible="icon" className="border-r border-white/10" variant="sidebar">
+      <SidebarHeader className="h-16 flex items-center justify-center">
+        {/* The logo is now in the Hero component, this is a placeholder */}
+        <div className="h-16 w-full" />
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Categories</SidebarGroupLabel>
           <SidebarMenu>
-            {categories.map((category, index) => (
-              <SidebarMenuItem key={category.name}>
+            {mainNav.map((item, index) => (
+              <SidebarMenuItem key={item.name}>
                 <SidebarMenuButton
-                  tooltip={category.name}
+                  tooltip={item.name}
                   isActive={index === 0}
+                  className="group"
                 >
-                  <category.icon />
-                  <span>{category.name}</span>
+                  <item.icon className="transition-colors group-hover:text-primary group-hover:soft-glow" />
+                  <span>{item.name}</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
@@ -55,36 +73,31 @@ export function AppSidebar() {
         </SidebarGroup>
         <SidebarSeparator />
         <SidebarGroup>
-          <SidebarGroupLabel className="flex items-center gap-2">
-            <SlidersHorizontal size={16} /> Filters
-          </SidebarGroupLabel>
-          <Accordion type="multiple" defaultValue={["price"]} className="px-2">
-            <AccordionItem value="price">
-              <AccordionTrigger className="py-2 text-sm hover:no-underline">Price Range</AccordionTrigger>
-              <AccordionContent className="pt-2">
-                <div className="space-y-4">
-                    <Slider defaultValue={[500]} max={1000} step={10} />
-                    <div className="flex justify-between text-xs text-muted-foreground">
-                        <span>$0</span>
-                        <span>$1000</span>
-                    </div>
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="brands">
-              <AccordionTrigger className="py-2 text-sm hover:no-underline">Brands</AccordionTrigger>
-              <AccordionContent className="space-y-3 pt-2">
-                {['CyberCorp', 'Nexus', 'Momentum'].map(brand => (
-                    <div key={brand} className="flex items-center space-x-2">
-                        <Checkbox id={brand.toLowerCase()} />
-                        <Label htmlFor={brand.toLowerCase()} className="font-normal text-sm">{brand}</Label>
-                    </div>
-                ))}
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
+          <SidebarMenu>
+            {niches.map((niche) => (
+              <SidebarMenuItem key={niche.name}>
+                <SidebarMenuButton
+                  tooltip={niche.name}
+                  className="group"
+                >
+                  <niche.icon className="transition-colors group-hover:text-primary group-hover:soft-glow" />
+                  <span>{niche.name}</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
+       <SidebarHeader>
+         <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton tooltip="Ajuda" className="group">
+                <HelpCircle className="transition-colors group-hover:text-primary group-hover:soft-glow" />
+                <span>Ajuda</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+       </SidebarHeader>
     </Sidebar>
   );
 }
