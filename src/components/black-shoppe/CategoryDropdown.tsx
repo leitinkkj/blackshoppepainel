@@ -20,6 +20,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 function CategoryList() {
   return (
@@ -57,11 +58,11 @@ export function CategoryDropdown() {
           <SheetHeader className="p-4 border-b border-white/10">
             <SheetTitle className="font-headline text-2xl text-center text-primary soft-glow">Categorias</SheetTitle>
           </SheetHeader>
-          <div className="flex-1 overflow-y-auto p-4">
-             <div className="flex flex-col gap-2">
+          <ScrollArea className="flex-1">
+             <div className="flex flex-col gap-2 p-4">
                 <CategoryList />
              </div>
-          </div>
+          </ScrollArea>
         </SheetContent>
       </Sheet>
     );
@@ -74,7 +75,7 @@ export function CategoryDropdown() {
       </DropdownMenuTrigger>
       <DropdownMenuContent 
         className={cn(
-          "w-80 mt-2 rounded-2xl border-white/10 shadow-2xl shadow-black/50",
+          "w-80 mt-2 rounded-2xl border-white/10 shadow-2xl shadow-black/50 p-0",
           "glassmorphism",
           "data-[side=top]:animate-slide-down-and-fade",
           "data-[side=right]:animate-slide-left-and-fade",
@@ -82,7 +83,9 @@ export function CategoryDropdown() {
           "data-[side=left]:animate-slide-right-and-fade"
         )}
       >
-        <CategoryList />
+        <ScrollArea className="h-[400px] p-1">
+          <CategoryList />
+        </ScrollArea>
       </DropdownMenuContent>
     </DropdownMenu>
   );
