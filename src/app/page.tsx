@@ -7,14 +7,14 @@ import { products } from '@/lib/placeholder-data';
 export default function Home() {
   return (
     <SidebarProvider>
-      <div className="min-h-screen bg-background text-foreground">
+      <div className="min-h-screen bg-background text-foreground flex">
         <AppSidebar />
-        <SidebarInset>
+        <div className="flex flex-col flex-1">
           <AppHeader />
-          <main className="p-4 sm:p-6 lg:p-8">
+          <main className="p-4 sm:p-6 lg:p-8 flex-1">
             <ProductGrid products={products} />
           </main>
-        </SidebarInset>
+        </div>
       </div>
     </SidebarProvider>
   );

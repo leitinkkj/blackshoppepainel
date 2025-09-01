@@ -32,7 +32,7 @@ const categories = [
 
 export function AppSidebar() {
   return (
-    <Sidebar>
+    <Sidebar collapsible="icon">
       <SidebarHeader>
         <BlackShoppeLogo />
       </SidebarHeader>
