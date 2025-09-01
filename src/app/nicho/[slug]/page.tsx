@@ -20,12 +20,16 @@ export default function NichePage({ params }: { params: { slug: string } }) {
   const nicheSuppliers = suppliers.filter(s => s.nicheSlug === slug);
   const nicheProducts = products.filter(p => p.category === niche.name);
 
+  // We should not pass the entire niche object to the client component.
+  // The icon is a React component and cannot be serialized.
+  const { icon, ...nicheData } = niche;
+
   return (
     <SidebarProvider>
       <div className="min-h-screen bg-background text-foreground flex flex-col">
         <AppHeader />
         <main className="flex-1 flex flex-col">
-          <NicheHeader niche={niche} />
+          <NicheHeader niche={nicheData} />
           <div className="flex flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
             <AppSidebar />
             <div className="flex-1 pl-0 lg:pl-[288px] py-8">

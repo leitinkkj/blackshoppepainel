@@ -2,7 +2,13 @@
 "use client";
 import type { Niche } from "@/lib/placeholder-data";
 
-export function NicheHeader({ niche }: { niche: Niche }) {
+// The icon is a React component and cannot be passed from a server component.
+// We are only using name and description here anyway.
+type NicheHeaderProps = {
+  niche: Omit<Niche, 'icon'>;
+};
+
+export function NicheHeader({ niche }: NicheHeaderProps) {
   return (
     <div className="relative w-full py-24 md:py-32 overflow-hidden bg-black">
        <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
@@ -21,16 +27,3 @@ export function NicheHeader({ niche }: { niche: Niche }) {
     </div>
   );
 }
-
-// Add these styles to globals.css or a relevant CSS file
-/*
-@layer utilities {
-  .bg-grid-pattern {
-    background-image: linear-gradient(hsl(var(--border)) 1px, transparent 1px), linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-  .bg-radial-gradient {
-    background: radial-gradient(circle, var(--gradient-color) 0%, transparent 70%);
-  }
-}
-*/
