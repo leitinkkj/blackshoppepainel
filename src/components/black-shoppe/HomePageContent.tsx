@@ -4,14 +4,14 @@ import { SupplierCarousel } from "./SupplierCarousel";
 
 export function HomePageContent() {
   return (
-    <div className="flex-1 p-4 sm:p-6 lg:p-8 w-full">
+    <div className="flex-1 p-4 md:p-8 w-full">
         <section className="mb-12">
-            <h2 className="text-3xl font-headline font-bold mb-6 text-white">Fornecedores em Alta</h2>
+            <h2 className="text-2xl md:text-3xl font-headline font-bold mb-6 text-white">Fornecedores em Alta</h2>
             <SupplierCarousel suppliers={suppliers.slice(0, 5)} />
         </section>
 
         <section>
-            <h2 className="text-3xl font-headline font-bold mb-6 text-white">Destaques do Mês</h2>
+            <h2 className="text-2xl md:text-3xl font-headline font-bold mb-6 text-white">Destaques do Mês</h2>
             <ProductGrid products={products} />
         </section>
     </div>

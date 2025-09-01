@@ -30,19 +30,19 @@ export default function NichePage({ params }: { params: { slug: string } }) {
         <AppHeader />
         <main className="flex-1 flex flex-col">
           <NicheHeader niche={nicheData} />
-          <div className="flex flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-1 w-full max-w-screen-2xl mx-auto">
             <AppSidebar />
-            <div className="flex-1 pl-0 lg:pl-[288px] py-8">
+            <div className="flex-1 lg:pl-[var(--sidebar-width-icon)] group-data-[state=expanded]/sidebar-wrapper:lg:pl-[var(--sidebar-width)] transition-all duration-300 ease-in-out p-4 md:p-8">
               {nicheSuppliers.length > 0 && (
                 <section className="mb-12">
-                  <h2 className="text-3xl font-headline font-bold mb-6 text-white soft-glow">Fornecedores</h2>
+                  <h2 className="text-2xl md:text-3xl font-headline font-bold mb-6 text-white soft-glow">Fornecedores</h2>
                   <SupplierGrid suppliers={nicheSuppliers} />
                 </section>
               )}
 
               {nicheProducts.length > 0 && (
                 <section>
-                  <h2 className="text-3xl font-headline font-bold mb-6 text-white soft-glow">Produtos em Destaque</h2>
+                  <h2 className="text-2xl md:text-3xl font-headline font-bold mb-6 text-white soft-glow">Produtos em Destaque</h2>
                   <ProductGrid products={nicheProducts} />
                 </section>
               )}
