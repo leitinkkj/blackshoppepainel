@@ -4,18 +4,19 @@ import {
   Laptop,
   SprayCan,
   Watch,
-  CookingPot,
+  Wind, // Changed from CookingPot
   Dumbbell,
   Dog,
   Baby,
   Package,
+  Flame, // Added for "em alta" icon logic if needed elsewhere, though not directly used in the array
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 export type Product = {
   id: number;
   name: string;
-  category: 'Casa & Cozinha' | 'Moda' | 'Eletrônicos' | 'Esportes' | 'Beleza' | 'Perfumes' | 'Acessórios' | 'Pet' | 'Infantil' | 'Atacado & Logística';
+  category: 'Pods e Cigarros Eletronicos' | 'Moda' | 'Eletrônicos' | 'Esportes' | 'Beleza' | 'Perfumes' | 'Acessórios' | 'Pet' | 'Infantil' | 'Atacado & Logística';
   price: number;
   imageUrl: string;
   imageHint: string;
@@ -36,7 +37,7 @@ export const niches: Niche[] = [
     { name: "Eletrônicos", icon: Laptop, isPromo: true },
     { name: "Perfumes", icon: SprayCan },
     { name: "Acessórios", icon: Watch },
-    { name: "Casa & Cozinha", icon: CookingPot },
+    { name: "Pods e Cigarros Eletronicos", icon: Wind, isHot: true }, // Changed from Casa & Cozinha
     { name: "Esportes", icon: Dumbbell },
     { name: "Pet", icon: Dog },
     { name: "Infantil", icon: Baby },
@@ -47,11 +48,11 @@ export const niches: Niche[] = [
 export const products: Product[] = [
   {
     id: 1,
-    name: 'Cyber-Grill 3000',
-    category: 'Casa & Cozinha',
+    name: 'Vape NeonX',
+    category: 'Pods e Cigarros Eletronicos',
     price: 499.99,
-    imageUrl: 'https://picsum.photos/seed/grill/400/300',
-    imageHint: 'futuristic grill',
+    imageUrl: 'https://picsum.photos/seed/vape/400/300',
+    imageHint: 'futuristic vape',
     isPromo: true,
     rating: 5,
   },
@@ -87,11 +88,11 @@ export const products: Product[] = [
   },
   {
     id: 5,
-    name: 'Holo-Chef Knife Set',
-    category: 'Casa & Cozinha',
+    name: 'Pod Descartável Astro',
+    category: 'Pods e Cigarros Eletronicos',
     price: 220.0,
-    imageUrl: 'https://picsum.photos/seed/knife/400/300',
-    imageHint: 'chef knife',
+    imageUrl: 'https://picsum.photos/seed/pod/400/300',
+    imageHint: 'disposable pod',
     isPromo: false,
     rating: 5,
   },
@@ -127,11 +128,11 @@ export const products: Product[] = [
   },
   {
     id: 9,
-    name: 'Auto-Stir Pot',
-    category: 'Casa & Cozinha',
+    name: 'Juice Galáctico - Sabor Cosmos',
+    category: 'Pods e Cigarros Eletronicos',
     price: 129.99,
-    imageUrl: 'https://picsum.photos/seed/pot/400/300',
-    imageHint: 'cooking pot',
+    imageUrl: 'https://picsum.photos/seed/juice/400/300',
+    imageHint: 'vape juice',
     isPromo: false,
     rating: 4,
   },
