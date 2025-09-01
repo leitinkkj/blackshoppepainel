@@ -15,7 +15,6 @@ import {
   Heart, 
   HelpCircle,
 } from "lucide-react";
-import { niches } from "@/lib/placeholder-data";
 
 const mainNav = [
   { name: "Início", icon: Home, href: "/" },
@@ -25,9 +24,13 @@ const mainNav = [
 
 export function AppSidebar() {
   return (
-    <Sidebar collapsible="icon" className="border-r border-white/10 hidden lg:flex" variant="sidebar">
+    <Sidebar 
+      collapsible="icon" 
+      className="border-r border-white/10 hidden lg:flex fixed top-16 h-[calc(100vh-4rem)] w-[288px] z-20" 
+      variant="sidebar"
+    >
       <SidebarHeader className="h-16 flex items-center justify-center">
-        {/* The logo is now in the Hero component, this is a placeholder */}
+        {/* Placeholder for vertical space, as the logo is in the Hero */}
         <div className="h-16 w-full" />
       </SidebarHeader>
       <SidebarContent>
@@ -48,7 +51,7 @@ export function AppSidebar() {
           </SidebarMenu>
         </SidebarGroup>
         
-        {/* Niches are now in the dropdown */}
+        {/* Niches are in the dropdown */}
 
       </SidebarContent>
        <SidebarHeader>

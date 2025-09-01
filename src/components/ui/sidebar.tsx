@@ -195,7 +195,7 @@ const Sidebar = React.forwardRef<
       )
     }
     
-    const widthClass = state === 'expanded' ? 'w-[--sidebar-width]' : 'w-[--sidebar-width-icon]';
+    const widthClass = state === 'expanded' ? 'w-[var(--sidebar-width)]' : 'w-[var(--sidebar-width-icon)]';
 
     return (
       <div
@@ -548,7 +548,7 @@ const SidebarMenuButton = React.forwardRef<
       </Comp>
     )
 
-    if (!tooltip) {
+    if (!tooltip || state === 'expanded') {
       return buttonContent
     }
 

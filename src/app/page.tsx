@@ -11,9 +11,9 @@ export default function Home() {
         <AppHeader />
         <main className="flex-1 flex flex-col">
           <Hero />
-          <div className="flex flex-1">
+          <div className="flex flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
             <AppSidebar />
-            <div className="flex-1">
+            <div className="flex-1 lg:ml-[288px]">
               <HomePageContent />
             </div>
           </div>
