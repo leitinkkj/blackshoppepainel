@@ -21,7 +21,7 @@ type ProductCarouselProps = {
 export function ProductCarousel({ products, variant = 'default' }: ProductCarouselProps) {
   const isCompact = variant === 'compact';
   return (
-    <div className="relative">
+    <div className="relative px-4 md:px-8">
       <Carousel
         opts={{
           align: "start",
@@ -44,12 +44,8 @@ export function ProductCarousel({ products, variant = 'default' }: ProductCarous
             </CarouselItem>
           ))}
         </CarouselContent>
-        {!isCompact && (
-          <>
-            <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2" />
-            <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
-          </>
-        )}
+        <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2" />
+        <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
       </Carousel>
     </div>
   )

@@ -36,8 +36,8 @@ export function NicheCarousel({ niches }: NicheCarouselProps) {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 hidden md:flex" />
-        <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 hidden md:flex" />
+        <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2" />
+        <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
       </Carousel>
     </div>
   )

@@ -6,6 +6,13 @@ import { ChevronRight, PlayCircle, Users } from "lucide-react";
 import Image from "next/image";
 import { ProductCarousel } from "./ProductCarousel";
 import { NicheCarousel } from "./NicheCarousel";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
 
 const VideoCard = ({
   thumbnail,
@@ -66,7 +73,7 @@ export function HomePageContent() {
                 Categorias
             </h1>
         </div>
-        <NicheCarousel niches={nichesWithImages.map(({iconName, ...rest}) => rest)} />
+        <NicheCarousel niches={nichesWithImages} />
       </section>
 
       {/* AULAS DA BLACK SHOPPE */}
@@ -76,13 +83,23 @@ export function HomePageContent() {
                 AULAS DA BLACK SHOPPE
             </h1>
         </div>
-        <div className="w-full overflow-x-auto pb-4 scrollbar-hide">
-            <div className="flex space-x-6 px-4 md:px-8">
-                <VideoCard thumbnail="https://picsum.photos/seed/aula1/600/400" title="Importação Simplificada" />
-                <VideoCard thumbnail="https://picsum.photos/seed/aula2/600/400" title="Negociação com Fornecedores" />
-                <VideoCard thumbnail="https://picsum.photos/seed/aula3/600/400" title="Logística e Fretes" />
-                <VideoCard thumbnail="https://picsum.photos/seed/aula4/600/400" title="Tributação para E-commerce" />
-            </div>
+        <div className="relative px-4 md:px-8">
+            <Carousel
+                opts={{
+                align: "start",
+                dragFree: true,
+                }}
+                className="w-full"
+            >
+                <CarouselContent className="-ml-4">
+                    <CarouselItem className="pl-4 basis-auto"><VideoCard thumbnail="https://picsum.photos/seed/aula1/600/400" title="Importação Simplificada" /></CarouselItem>
+                    <CarouselItem className="pl-4 basis-auto"><VideoCard thumbnail="https://picsum.photos/seed/aula2/600/400" title="Negociação com Fornecedores" /></CarouselItem>
+                    <CarouselItem className="pl-4 basis-auto"><VideoCard thumbnail="https://picsum.photos/seed/aula3/600/400" title="Logística e Fretes" /></CarouselItem>
+                    <CarouselItem className="pl-4 basis-auto"><VideoCard thumbnail="https://picsum.photos/seed/aula4/600/400" title="Tributação para E-commerce" /></CarouselItem>
+                </CarouselContent>
+                <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2" />
+                <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
+            </Carousel>
         </div>
       </section>
 
@@ -105,14 +122,24 @@ export function HomePageContent() {
             Eles são quem conectam você aos melhores negócios e trazem mercadorias direto para suas mãos.
           </p>
         </div>
-        <div className="w-full overflow-x-auto pb-4 scrollbar-hide">
-            <div className="flex space-x-6 px-4 md:px-8">
-                <ProfileCard name="Carlos Silva" role="Especialista em Eletrônicos" avatar="https://picsum.photos/seed/frenteiro1/200/200" />
-                <ProfileCard name="Juliana Costa" role="Moda e Acessórios" avatar="https://picsum.photos/seed/frenteiro2/200/200" />
-                <ProfileCard name="Ricardo Alves" role="Cargas Pesadas" avatar="https://picsum.photos/seed/frenteiro3/200/200" />
-                <ProfileCard name="Mariana Lima" role="Importados Diversos" avatar="https://picsum.photos/seed/frenteiro4/200/200" />
-                <ProfileCard name="Bruno Rocha" role="Tecnologia e Vapes" avatar="https://picsum.photos/seed/frenteiro5/200/200" />
-            </div>
+        <div className="relative px-4 md:px-8">
+            <Carousel
+                opts={{
+                align: "start",
+                dragFree: true,
+                }}
+                className="w-full"
+            >
+                <CarouselContent className="-ml-4">
+                    <CarouselItem className="pl-4 basis-auto"><ProfileCard name="Carlos Silva" role="Especialista em Eletrônicos" avatar="https://picsum.photos/seed/frenteiro1/200/200" /></CarouselItem>
+                    <CarouselItem className="pl-4 basis-auto"><ProfileCard name="Juliana Costa" role="Moda e Acessórios" avatar="https://picsum.photos/seed/frenteiro2/200/200" /></CarouselItem>
+                    <CarouselItem className="pl-4 basis-auto"><ProfileCard name="Ricardo Alves" role="Cargas Pesadas" avatar="https://picsum.photos/seed/frenteiro3/200/200" /></CarouselItem>
+                    <CarouselItem className="pl-4 basis-auto"><ProfileCard name="Mariana Lima" role="Importados Diversos" avatar="https://picsum.photos/seed/frenteiro4/200/200" /></CarouselItem>
+                    <CarouselItem className="pl-4 basis-auto"><ProfileCard name="Bruno Rocha" role="Tecnologia e Vapes" avatar="https://picsum.photos/seed/frenteiro5/200/200" /></CarouselItem>
+                </CarouselContent>
+                <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2" />
+                <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
+            </Carousel>
         </div>
         <div className="text-center px-4 md:px-8">
             <Button size="lg" className="font-bold bg-primary/10 text-primary border border-primary/50 transition-all transform active:scale-95 hover:bg-primary hover:text-primary-foreground hover:neon-orange-box-shadow">Ver todos os frenteiros <ChevronRight className="ml-2" /></Button>
@@ -138,13 +165,23 @@ export function HomePageContent() {
               Conecte-se com grupos ativos por nicho, troque contatos e feche negócios.
             </p>
         </div>
-        <div className="w-full overflow-x-auto pb-4 scrollbar-hide">
-            <div className="flex space-x-6 px-4 md:px-8">
-                <GroupCard name="Eletrônicos Master" members={12500} icon={<Users className="w-10 h-10 text-primary" />} />
-                <GroupCard name="Vapor & Pods Brasil" members={23800} icon={<Users className="w-10 h-10 text-primary" />} />
-                <GroupCard name="Fashion Hub" members={8900} icon={<Users className="w-10 h-10 text-primary" />} />
-                <GroupCard name="Importa Club" members={17200} icon={<Users className="w-10 h-10 text-primary" />} />
-            </div>
+        <div className="relative px-4 md:px-8">
+            <Carousel
+                opts={{
+                align: "start",
+                dragFree: true,
+                }}
+                className="w-full"
+            >
+                <CarouselContent className="-ml-4">
+                    <CarouselItem className="pl-4 basis-auto"><GroupCard name="Eletrônicos Master" members={12500} icon={<Users className="w-10 h-10 text-primary" />} /></CarouselItem>
+                    <CarouselItem className="pl-4 basis-auto"><GroupCard name="Vapor & Pods Brasil" members={23800} icon={<Users className="w-10 h-10 text-primary" />} /></CarouselItem>
+                    <CarouselItem className="pl-4 basis-auto"><GroupCard name="Fashion Hub" members={8900} icon={<Users className="w-10 h-10 text-primary" />} /></CarouselItem>
+                    <CarouselItem className="pl-4 basis-auto"><GroupCard name="Importa Club" members={17200} icon={<Users className="w-10 h-10 text-primary" />} /></CarouselItem>
+                </CarouselContent>
+                <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2" />
+                <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
+            </Carousel>
         </div>
         <div className="text-center mt-12 px-4 md:px-8">
             <Button size="lg" className="font-bold bg-primary/10 text-primary border border-primary/50 transition-all transform active:scale-95 hover:bg-primary hover:text-primary-foreground hover:neon-orange-box-shadow">Ver todos os grupos <ChevronRight className="ml-2" /></Button>
