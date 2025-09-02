@@ -2,7 +2,6 @@
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
 import { AppSidebar } from '@/components/black-shoppe/AppSidebar';
 import { NicheHeader } from '@/components/black-shoppe/NicheHeader';
-import { ProductGrid } from '@/components/black-shoppe/ProductGrid';
 import { SupplierCarousel } from '@/components/black-shoppe/SupplierCarousel';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { products, suppliers, niches } from '@/lib/placeholder-data';
@@ -17,9 +16,11 @@ export default function NichePage({ params }: { params: { slug: string } }) {
     notFound();
   }
 
-  const nicheSuppliers = suppliers.filter(s => s.nicheSlug === slug);
-  const nicheProducts = products.filter(p => p.category === niche.name);
-
+  const nicheSuppliers = suppliers.filter(s => s.nicheSlug === slug).map(supplier => ({
+    ...supplier,
+    products: products.filter(p => p.supplierId === supplier.id)
+  }));
+  
   // We should not pass the entire niche object to the client component.
   // The icon is a React component and cannot be serialized.
   const { icon, ...nicheData } = niche;
@@ -37,13 +38,6 @@ export default function NichePage({ params }: { params: { slug: string } }) {
                 <section>
                   <h2 className="text-2xl md:text-3xl font-headline font-bold mb-6 text-white soft-glow px-4 md:px-0">Fornecedores em Destaque</h2>
                   <SupplierCarousel suppliers={nicheSuppliers} />
-                </section>
-              )}
-
-              {nicheProducts.length > 0 && (
-                <section>
-                  <h2 className="text-2xl md:text-3xl font-headline font-bold mb-6 text-white soft-glow px-4 md:px-0">Produtos do Nicho</h2>
-                  <ProductGrid products={nicheProducts} />
                 </section>
               )}
             </div>

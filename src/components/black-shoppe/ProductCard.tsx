@@ -8,10 +8,41 @@ import { cn } from "@/lib/utils";
 
 type ProductCardProps = {
   product: Product & { currency?: string };
+  variant?: 'default' | 'compact';
 };
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, variant = 'default' }: ProductCardProps) {
   const currencySymbol = product.currency === 'USD' ? 'US$' : 'R$';
+  const isCompact = variant === 'compact';
+
+  if (isCompact) {
+    return (
+      <div className={cn("group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out w-48 flex-shrink-0",
+        "hover:scale-105 hover:-translate-y-1"
+      )}>
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md border border-white/10">
+          <Image
+            src={product.imageUrl}
+            alt={product.name}
+            fill
+            sizes="200px"
+            data-ai-hint={product.imageHint}
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
+          />
+           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+        </div>
+        <div className="absolute bottom-0 left-0 p-3 w-full">
+            <h3 className="font-headline text-base font-medium text-white truncate soft-glow">{product.name}</h3>
+            <p className={cn(
+              "font-headline text-xl font-bold",
+              product.currency === 'USD' ? "text-cyan-400" : "text-primary neon-orange-text"
+            )}>
+              {currencySymbol} {product.price.toFixed(2)}
+            </p>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out animate-fade-in-up w-72 flex-shrink-0">
@@ -74,4 +105,3 @@ export function ProductCard({ product }: ProductCardProps) {
     </div>
   );
 }
-

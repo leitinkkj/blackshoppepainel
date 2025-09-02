@@ -28,6 +28,9 @@ export type Supplier = {
   logoUrl: string;
   rating: number;
   description: string;
+  likes: number;
+  followers: number;
+  productCount: number;
 };
 
 export type Product = {
@@ -56,12 +59,12 @@ export const niches: Niche[] = [
 ];
 
 export const suppliers: Supplier[] = [
-  { id: 1, name: "VaporZone Inc.", nicheSlug: "pods-cigarros-eletronicos", logoUrl: "https://picsum.photos/seed/vzlogo/100/100", rating: 5, description: "Líder em vapes e acessórios premium." },
-  { id: 2, name: "Futura Fashion", nicheSlug: "moda", logoUrl: "https://picsum.photos/seed/fflogo/100/100", rating: 4.8, description: "Roupas com design inovador e tecnológico." },
-  { id: 3, name: "TechGadgets BR", nicheSlug: "eletronicos", logoUrl: "https://picsum.photos/seed/tglogo/100/100", rating: 4.9, description: "Os gadgets mais desejados do momento." },
-  { id: 4, name: "Aroma & Cia", nicheSlug: "perfumes", logoUrl: "https://picsum.photos/seed/aclogo/100/100", rating: 4.7, description: "Importadora das melhores fragrâncias." },
-  { id: 5, name: "GymFlex", nicheSlug: "esportes", logoUrl: "https://picsum.photos/seed/gylogo/100/100", rating: 4.6, description: "Equipamentos para alta performance." },
-  { id: 6, name: "Cyber Pet", nicheSlug: "pet", logoUrl: "https://picsum.photos/seed/cplogo/100/100", rating: 4.8, description: "Inovações para o bem-estar do seu pet." },
+  { id: 1, name: "VaporZone Inc.", nicheSlug: "pods-cigarros-eletronicos", logoUrl: "https://picsum.photos/seed/vzlogo/200/200", rating: 5, description: "Líder em vapes e acessórios premium de última geração.", likes: 12500, followers: 32400, productCount: 89 },
+  { id: 2, name: "Futura Fashion", nicheSlug: "moda", logoUrl: "https://picsum.photos/seed/fflogo/200/200", rating: 4.8, description: "Roupas com design inovador e tecidos tecnológicos.", likes: 8900, followers: 15600, productCount: 250 },
+  { id: 3, name: "TechGadgets BR", nicheSlug: "eletronicos", logoUrl: "https://picsum.photos/seed/tglogo/200/200", rating: 4.9, description: "Os gadgets mais desejados do momento, direto para você.", likes: 22300, followers: 45800, productCount: 120 },
+  { id: 4, name: "Aroma & Cia", nicheSlug: "perfumes", logoUrl: "https://picsum.photos/seed/aclogo/200/200", rating: 4.7, description: "Importadora das melhores e mais exclusivas fragrâncias.", likes: 5400, followers: 9800, productCount: 300 },
+  { id: 5, name: "GymFlex", nicheSlug: "esportes", logoUrl: "https://picsum.photos/seed/gylogo/200/200", rating: 4.6, description: "Equipamentos e acessórios para alta performance esportiva.", likes: 7800, followers: 12300, productCount: 75 },
+  { id: 6, name: "Cyber Pet", nicheSlug: "pet", logoUrl: "https://picsum.photos/seed/cplogo/200/200", rating: 4.8, description: "Inovações e tecnologia para o bem-estar do seu pet.", likes: 4300, followers: 8100, productCount: 60 },
 ];
 
 export const products: Product[] = [
@@ -77,4 +80,6 @@ export const products: Product[] = [
   { id: 10, supplierId: 2, name: 'AR Visor Sunglasses', category: 'Acessórios', price: 680.0, imageUrl: 'https://picsum.photos/seed/sunglasses/400/300', imageHint: 'futuristic sunglasses', isPromo: false, rating: 5 },
   { id: 11, supplierId: 3, name: 'Personal Drone Assistant', category: 'Eletrônicos', price: 1800.0, imageUrl: 'https://picsum.photos/seed/drone/400/300', imageHint: 'personal drone', isPromo: true, rating: 5 },
   { id: 12, supplierId: 5, name: 'Hoverboard X1', category: 'Esportes', price: 899.0, imageUrl: 'https://picsum.photos/seed/hoverboard/400/300', imageHint: 'hoverboard', isPromo: false, rating: 4 },
+  { id: 13, supplierId: 1, name: 'E-Cigarrum V2', category: 'Pods e Cigarros Eletronicos', price: 350.0, imageUrl: 'https://picsum.photos/seed/ecig/400/300', imageHint: 'e-cigarette', isPromo: false, rating: 4 },
+  { id: 14, supplierId: 1, name: 'Kit Essências Nebulosa', category: 'Pods e Cigarros Eletronicos', price: 180.0, imageUrl: 'https://picsum.photos/seed/essences/400/300', imageHint: 'vape essences', isPromo: true, rating: 5 },
 ];
