@@ -8,20 +8,36 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarSeparator,
 } from "@/components/ui/sidebar";
 import { 
   Home, 
   Sparkles, 
   Heart, 
   HelpCircle,
+  MessageSquare,
+  Search,
+  BookOpen,
+  Video,
+  Users,
+  LayoutGrid
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const mainNav = [
   { name: "Início", icon: Home, href: "/" },
-  { name: "Nichos", icon: Sparkles, href: "/nicho/moda" },
+  { name: "Nichos", icon: LayoutGrid, href: "/nicho/moda" },
   { name: "Favoritos", icon: Heart, href: "/favorites" },
+]
+
+const servicesNav = [
+    { name: "Central", icon: Home, href: "/" },
+    { name: "Assistente Virtual", icon: MessageSquare, href: "/servicos/assistente-virtual" },
+    { name: "Buscador de Promoções", icon: Search, href: "/servicos/buscador-promocoes" },
+    { name: "O Método 6", icon: BookOpen, href: "/servicos/metodo-6" },
+    { name: "Aulas Black", icon: Video, href: "/servicos/aulas-black" },
+    { name: "Grupo de Achadinhos", icon: Users, href: "/servicos/grupo-achadinhos" },
 ]
 
 export function AppSidebar() {
@@ -42,7 +58,29 @@ export function AppSidebar() {
                   <SidebarMenuButton
                     asChild
                     tooltip={item.name}
-                    isActive={pathname === item.href || (item.name === "Nichos" && pathname.startsWith('/nicho'))}
+                    isActive={pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))}
+                    className="group"
+                  >
+                    <a>
+                      <item.icon className="transition-colors group-hover:text-primary group-hover:soft-glow" />
+                      <span>{item.name}</span>
+                    </a>
+                  </SidebarMenuButton>
+                </Link>
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
+        </SidebarGroup>
+        <SidebarSeparator />
+         <SidebarGroup>
+          <SidebarMenu>
+            {servicesNav.map((item) => (
+              <SidebarMenuItem key={item.name}>
+                 <Link href={item.href} passHref>
+                  <SidebarMenuButton
+                    asChild
+                    tooltip={item.name}
+                    isActive={pathname === item.href}
                     className="group"
                   >
                     <a>
