@@ -24,15 +24,16 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { niches } from "@/lib/placeholder-data";
 
 const mainNav = [
   { name: "Início", icon: Home, href: "/" },
-  { name: "Nichos", icon: LayoutGrid, href: "/nicho/moda" },
+  { name: "Nichos", icon: LayoutGrid, href: `/nicho/${niches[0]?.slug ?? 'moda'}` },
   { name: "Favoritos", icon: Heart, href: "/favorites" },
 ]
 
 const servicesNav = [
-    { name: "Central", icon: Home, href: "/" },
+    { name: "Central", icon: Sparkles, href: "/" },
     { name: "Assistente Virtual", icon: MessageSquare, href: "/servicos/assistente-virtual" },
     { name: "Buscador de Promoções", icon: Search, href: "/servicos/buscador-promocoes" },
     { name: "O Método 6", icon: BookOpen, href: "/servicos/metodo-6" },
@@ -51,6 +52,9 @@ export function AppSidebar() {
     >
       <SidebarContent>
         <SidebarGroup>
+          <SidebarHeader>
+            <SidebarMenuButton hasSubmenu={false} className="font-headline text-sm uppercase text-muted-foreground">Black Shoppe</SidebarMenuButton>
+          </SidebarHeader>
           <SidebarMenu>
             {mainNav.map((item) => (
               <SidebarMenuItem key={item.name}>
@@ -58,7 +62,7 @@ export function AppSidebar() {
                   <SidebarMenuButton
                     asChild
                     tooltip={item.name}
-                    isActive={pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))}
+                    isActive={pathname === item.href || (item.href.includes("/nicho") && pathname.startsWith("/nicho"))}
                     className="group"
                   >
                     <a>
@@ -73,6 +77,9 @@ export function AppSidebar() {
         </SidebarGroup>
         <SidebarSeparator />
          <SidebarGroup>
+           <SidebarHeader>
+            <SidebarMenuButton hasSubmenu={false} className="font-headline text-sm uppercase text-muted-foreground">Serviços</SidebarMenuButton>
+          </SidebarHeader>
           <SidebarMenu>
             {servicesNav.map((item) => (
               <SidebarMenuItem key={item.name}>
