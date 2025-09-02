@@ -9,6 +9,8 @@ import {
   Dog,
   Baby,
   Package,
+  Armchair,
+  Footprints,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -56,6 +58,9 @@ export const niches: Niche[] = [
     { name: "Pet", slug: "pet", icon: Dog, description: "Tudo para o seu melhor amigo." },
     { name: "Infantil", slug: "infantil", icon: Baby, description: "O melhor para o mundo dos pequenos." },
     { name: "Atacado & Logística", slug: "atacado-logistica", icon: Package, description: "Soluções para o seu negócio crescer." },
+    { name: "Moda Masculina", slug: "moda-masculina", icon: Armchair, description: "Estilo e elegância para o homem moderno." },
+    { name: "Tênis", slug: "tenis", icon: Footprints, description: "Os melhores tênis para todos os estilos e ocasiões." },
+    { name: "Relógios", slug: "relogios", icon: Watch, description: "Precisão e estilo no seu pulso." },
 ];
 
 export const suppliers: Supplier[] = [
@@ -69,6 +74,10 @@ export const suppliers: Supplier[] = [
   { id: 8, name: "Chrono Wearables", nicheSlug: "acessorios", logoUrl: "https://picsum.photos/seed/chronologo/200/200", rating: 4.7, description: "Acessórios inteligentes que unem estilo e tecnologia.", likes: 6200, followers: 11000, productCount: 45 },
   { id: 9, name: "Kidz Future", nicheSlug: "infantil", logoUrl: "https://picsum.photos/seed/kidzlogo/200/200", rating: 4.8, description: "Brinquedos e roupas inteligentes para a nova geração.", likes: 3500, followers: 7200, productCount: 95 },
   { id: 10, name: "AlphaLogistics", nicheSlug: "atacado-logistica", logoUrl: "https://picsum.photos/seed/alphalogo/200/200", rating: 5.0, description: "Soluções logísticas e de atacado para o e-commerce do futuro.", likes: 15000, followers: 41000, productCount: 500 },
+  { id: 11, name: "Man Style", nicheSlug: "moda-masculina", logoUrl: "https://picsum.photos/seed/manstylelogo/200/200", rating: 4.8, description: "A vanguarda da moda masculina.", likes: 9500, followers: 18000, productCount: 180 },
+  { id: 12, name: "Kickz Society", nicheSlug: "tenis", logoUrl: "https://picsum.photos/seed/kickzlogo/200/200", rating: 4.9, description: "Os lançamentos mais exclusivos de tênis.", likes: 14000, followers: 25000, productCount: 120 },
+  { id: 13, name: "Time Keepers", nicheSlug: "relogios", logoUrl: "https://picsum.photos/seed/timelogo/200/200", rating: 5.0, description: "Relógios de luxo e colecionáveis.", likes: 18000, followers: 35000, productCount: 80 },
+
 ];
 
 export const products: Product[] = [
@@ -92,4 +101,9 @@ export const products: Product[] = [
   { id: 18, supplierId: 8, name: 'Cyber Ring', category: 'Acessórios', price: 450.0, imageUrl: 'https://picsum.photos/seed/cyberring/400/300', imageHint: 'smart ring', isPromo: false, rating: 5 },
   { id: 19, supplierId: 9, name: 'Robô Educacional', category: 'Infantil', price: 299.0, imageUrl: 'https://picsum.photos/seed/robot/400/300', imageHint: 'educational robot', isPromo: true, rating: 5 },
   { id: 20, supplierId: 10, name: 'Caixa Misteriosa', category: 'Atacado & Logística', price: 500.0, imageUrl: 'https://picsum.photos/seed/mysterybox/400/300', imageHint: 'mystery box', isPromo: false, rating: 5 },
+  { id: 21, supplierId: 11, name: 'Jaqueta Techwear', category: 'Moda Masculina', price: 750.0, imageUrl: 'https://picsum.photos/seed/techjacket/400/300', imageHint: 'techwear jacket', isPromo: false, rating: 5 },
+  { id: 22, supplierId: 12, name: 'Sneaker "Ghost"', category: 'Tênis', price: 1200.0, imageUrl: 'https://picsum.photos/seed/ghostsneaker/400/300', imageHint: 'white sneakers', isPromo: true, rating: 5 },
+  { id: 23, supplierId: 13, name: 'Relógio "Quantum"', category: 'Relógios', price: 3500.0, imageUrl: 'https://picsum.photos/seed/quantumwatch/400/300', imageHint: 'luxury watch', isPromo: false, rating: 5 },
 ];
+
+    

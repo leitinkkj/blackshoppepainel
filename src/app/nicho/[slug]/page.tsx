@@ -7,6 +7,15 @@ import { SidebarProvider } from '@/components/ui/sidebar';
 import { products, suppliers, niches } from '@/lib/placeholder-data';
 import { notFound } from 'next/navigation';
 
+const nicheBackgrounds: Record<string, string> = {
+  'perfumes': 'https://i.imgur.com/jBFibw9.png',
+  'moda-masculina': 'https://imgur.com/wtM7bBr.png',
+  'pods-cigarros-eletronicos': 'https://imgur.com/o7QeyxQ.png',
+  'tenis': 'https://imgur.com/9pyL3xl.png',
+  'acessorios': 'https://imgur.com/SMsAwUt.png',
+  'eletronicos': 'https://imgur.com/RHdJc03.png',
+  'relogios': 'https://imgur.com/5p3Gicy.png',
+};
 
 export default function NichePage({ params }: { params: { slug: string } }) {
   const { slug } = params;
@@ -21,9 +30,9 @@ export default function NichePage({ params }: { params: { slug: string } }) {
     products: products.filter(p => p.supplierId === supplier.id)
   }));
   
-  // We should not pass the entire niche object to the client component.
-  // The icon is a React component and cannot be serialized.
   const { icon, ...nicheData } = niche;
+
+  const backgroundUrl = nicheBackgrounds[slug];
 
   return (
     <SidebarProvider>
@@ -32,7 +41,20 @@ export default function NichePage({ params }: { params: { slug: string } }) {
         <div className="flex flex-1">
           <AppSidebar />
           <main className="flex-1 flex flex-col w-full overflow-y-auto">
-            <NicheHeader niche={nicheData} />
+            {backgroundUrl ? (
+              <div 
+                className="relative z-10 flex flex-col items-center justify-center bg-cover bg-center bg-no-repeat py-32 sm:py-48"
+                style={{ backgroundImage: `url(${backgroundUrl})` }}
+              >
+                <div className="absolute inset-0 bg-black/50 z-0"></div>
+                <div className="relative z-10">
+                  <NicheHeader niche={nicheData} />
+                </div>
+              </div>
+            ) : (
+               <NicheHeader niche={nicheData} />
+            )}
+           
             <div className="flex-1 w-full max-w-screen-2xl mx-auto p-4 md:p-8 lg:pl-[var(--sidebar-width-icon)] group-data-[state=expanded]/sidebar-wrapper:lg:pl-[var(--sidebar-width)] transition-all duration-300 ease-in-out space-y-12">
               {nicheSuppliers.length > 0 && (
                 <section>
@@ -47,3 +69,5 @@ export default function NichePage({ params }: { params: { slug: string } }) {
     </SidebarProvider>
   );
 }
+
+    

@@ -2,15 +2,13 @@
 "use client";
 import type { Niche } from "@/lib/placeholder-data";
 
-// The icon is a React component and cannot be passed from a server component.
-// We are only using name and description here anyway.
 type NicheHeaderProps = {
   niche: Omit<Niche, 'icon'>;
 };
 
 export function NicheHeader({ niche }: NicheHeaderProps) {
   return (
-    <div className="relative w-full py-16 md:py-24 overflow-hidden bg-black">
+    <div className="relative w-full py-16 md:py-24 overflow-hidden">
        <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
        <div 
         className="absolute inset-0 bg-radial-gradient"
@@ -27,3 +25,5 @@ export function NicheHeader({ niche }: NicheHeaderProps) {
     </div>
   );
 }
+
+    
