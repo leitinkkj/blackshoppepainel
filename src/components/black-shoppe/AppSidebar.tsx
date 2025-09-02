@@ -30,7 +30,7 @@ export function AppSidebar() {
   return (
     <Sidebar 
       collapsible="icon" 
-      className="border-r border-white/10 hidden lg:flex fixed top-16 h-[calc(100vh-4rem)] w-[288px] z-20" 
+      className="hidden lg:flex fixed top-16 h-[calc(100vh-4rem)] w-[288px] z-20" 
       variant="sidebar"
     >
       <SidebarHeader className="h-16 flex items-center justify-center">
