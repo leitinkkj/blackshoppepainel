@@ -105,6 +105,10 @@ export default {
           from: { opacity: '0', transform: 'translateX(-4px)' },
           to: { opacity: '1', transform: 'translateX(0)' },
         },
+         'marquee': {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -115,8 +119,10 @@ export default {
         'slide-up-and-fade': 'slide-up-and-fade 280ms cubic-bezier(0.16, 1, 0.3, 1)',
         'slide-left-and-fade': 'slide-left-and-fade 280ms cubic-bezier(0.16, 1, 0.3, 1)',
         'slide-right-and-fade': 'slide-right-and-fade 280ms cubic-bezier(0.16, 1, 0.3, 1)',
+        'marquee': 'marquee 40s linear infinite',
+        'pause': 'running',
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [require('tailwindcss-animate'), require('tailwind-scrollbar-hide')],
 } satisfies Config;
