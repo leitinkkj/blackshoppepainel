@@ -17,8 +17,9 @@ import type { LucideIcon } from "lucide-react";
 export type Niche = {
   name: string;
   slug: string;
-  icon: LucideIcon;
+  iconName: keyof typeof iconMap;
   description: string;
+  imageUrl?: string;
   isHot?: boolean;
   isPromo?: boolean;
 };
@@ -47,20 +48,36 @@ export type Product = {
   rating: number;
 };
 
-export const niches: Niche[] = [
-    { name: "Moda", slug: "moda", icon: Shirt, description: "As últimas tendências do mundo fashion.", isHot: true },
-    { name: "Beleza", slug: "beleza", icon: Gem, description: "Cosméticos e produtos para realçar sua beleza." },
-    { name: "Eletrônicos", slug: "eletronicos", icon: Laptop, description: "Tecnologia de ponta para o seu dia a dia.", isPromo: true },
-    { name: "Perfumes", slug: "perfumes", icon: SprayCan, description: "Fragrâncias que marcam momentos." },
-    { name: "Acessórios", slug: "acessorios", icon: Watch, description: "Complete seu estilo com acessórios únicos." },
-    { name: "Pods e Cigarros Eletronicos", slug: "pods-cigarros-eletronicos", icon: Wind, description: "A maior variedade de pods e vapes do mercado.", isHot: true },
-    { name: "Esportes", slug: "esportes", icon: Dumbbell, description: "Equipamentos para sua rotina de treinos." },
-    { name: "Pet", slug: "pet", icon: Dog, description: "Tudo para o seu melhor amigo." },
-    { name: "Infantil", slug: "infantil", icon: Baby, description: "O melhor para o mundo dos pequenos." },
-    { name: "Atacado & Logística", slug: "atacado-logistica", icon: Package, description: "Soluções para o seu negócio crescer." },
-    { name: "Moda Masculina", slug: "moda-masculina", icon: Armchair, description: "Estilo e elegância para o homem moderno." },
-    { name: "Tênis", slug: "tenis", icon: Footprints, description: "Os melhores tênis para todos os estilos e ocasiões." },
-    { name: "Relógios", slug: "relogios", icon: Watch, description: "Precisão e estilo no seu pulso." },
+export const iconMap = {
+  Shirt,
+  Gem,
+  Laptop,
+  SprayCan,
+  Watch,
+  Wind,
+  Dumbbell,
+  Dog,
+  Baby,
+  Package,
+  Armchair,
+  Footprints,
+};
+
+
+export const niches: Omit<Niche, 'icon'>[] = [
+    { name: "Moda", slug: "moda", iconName: 'Shirt', description: "As últimas tendências do mundo fashion.", isHot: true },
+    { name: "Beleza", slug: "beleza", iconName: 'Gem', description: "Cosméticos e produtos para realçar sua beleza." },
+    { name: "Eletrônicos", slug: "eletronicos", iconName: 'Laptop', description: "Tecnologia de ponta para o seu dia a dia.", imageUrl: "https://imgur.com/RHdJc03.png", isPromo: true },
+    { name: "Perfumes", slug: "perfumes", iconName: 'SprayCan', description: "Fragrâncias que marcam momentos.", imageUrl: "https://i.imgur.com/jBFibw9.png" },
+    { name: "Acessórios", slug: "acessorios", iconName: 'Watch', description: "Complete seu estilo com acessórios únicos.", imageUrl: "https://imgur.com/SMsAwUt.png" },
+    { name: "Pods e Cigarros Eletronicos", slug: "pods-cigarros-eletronicos", iconName: 'Wind', description: "A maior variedade de pods e vapes do mercado.", imageUrl: "https://imgur.com/o7QeyxQ.png", isHot: true },
+    { name: "Esportes", slug: "esportes", iconName: 'Dumbbell', description: "Equipamentos para sua rotina de treinos." },
+    { name: "Pet", slug: "pet", iconName: 'Dog', description: "Tudo para o seu melhor amigo." },
+    { name: "Infantil", slug: "infantil", iconName: 'Baby', description: "O melhor para o mundo dos pequenos." },
+    { name: "Atacado & Logística", slug: "atacado-logistica", iconName: 'Package', description: "Soluções para o seu negócio crescer." },
+    { name: "Moda Masculina", slug: "moda-masculina", iconName: 'Armchair', description: "Estilo e elegância para o homem moderno.", imageUrl: "https://imgur.com/wtM7bBr.png" },
+    { name: "Tênis", slug: "tenis", iconName: 'Footprints', description: "Os melhores tênis para todos os estilos e ocasiões.", imageUrl: "https://imgur.com/9pyL3xl.png" },
+    { name: "Relógios", slug: "relogios", iconName: 'Watch', description: "Precisão e estilo no seu pulso.", imageUrl: "https://imgur.com/5p3Gicy.png" },
 ];
 
 export const suppliers: Supplier[] = [
@@ -105,5 +122,3 @@ export const products: Product[] = [
   { id: 22, supplierId: 12, name: 'Sneaker "Ghost"', category: 'Tênis', price: 1200.0, imageUrl: 'https://picsum.photos/seed/ghostsneaker/400/300', imageHint: 'white sneakers', isPromo: true, rating: 5 },
   { id: 23, supplierId: 13, name: 'Relógio "Quantum"', category: 'Relógios', price: 3500.0, imageUrl: 'https://picsum.photos/seed/quantumwatch/400/300', imageHint: 'luxury watch', isPromo: false, rating: 5 },
 ];
-
-    

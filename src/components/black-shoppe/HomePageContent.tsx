@@ -1,10 +1,11 @@
 
+
 import { Button } from "@/components/ui/button";
-import { products, suppliers } from "@/lib/placeholder-data";
-import { ChevronRight, PlayCircle, Users, Warehouse } from "lucide-react";
+import { products, suppliers, niches } from "@/lib/placeholder-data";
+import { ChevronRight, PlayCircle, Users } from "lucide-react";
 import Image from "next/image";
 import { ProductCarousel } from "./ProductCarousel";
-import { SupplierCarousel } from "./SupplierCarousel";
+import { NicheCarousel } from "./NicheCarousel";
 
 const VideoCard = ({
   thumbnail,
@@ -53,9 +54,21 @@ const GroupCard = ({ name, members, icon }: { name: string, members: number, ico
 );
 
 export function HomePageContent() {
+  const nichesWithImages = niches.filter(niche => niche.imageUrl);
+
   return (
     <div className="flex-1 w-full space-y-12 md:space-y-16 py-12 md:py-16">
       
+      {/* CATEGORIAS */}
+      <section className="space-y-4">
+        <div className="px-4 md:px-8">
+            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
+                Categorias
+            </h1>
+        </div>
+        <NicheCarousel niches={nichesWithImages.map(({iconName, ...rest}) => rest)} />
+      </section>
+
       {/* AULAS DA BLACK SHOPPE */}
       <section className="space-y-4">
         <div className="px-4 md:px-8">

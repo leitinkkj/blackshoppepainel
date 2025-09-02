@@ -3,7 +3,7 @@
 import type { Niche } from "@/lib/placeholder-data";
 
 type NicheHeaderProps = {
-  niche: Omit<Niche, 'icon'>;
+  niche: Omit<Niche, 'iconName'>;
 };
 
 export function NicheHeader({ niche }: NicheHeaderProps) {

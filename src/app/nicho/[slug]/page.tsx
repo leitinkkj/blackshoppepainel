@@ -20,7 +20,7 @@ export default function NichePage({ params }: { params: { slug: string } }) {
     products: products.filter(p => p.supplierId === supplier.id)
   }));
   
-  const { icon, ...nicheData } = niche;
+  const { iconName, ...nicheData } = niche;
 
   return (
     <SidebarProvider>
