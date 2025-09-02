@@ -74,6 +74,7 @@ export function CategoryDropdown() {
         </SheetTrigger>
         <SheetContent side="left" className="w-full h-full flex flex-col glassmorphism p-0">
           <SheetHeader className="p-4 border-b border-white/10 flex-row items-center justify-center">
+            <SheetTitle className="sr-only">Menu Principal</SheetTitle>
             <BlackShoppeLogo />
           </SheetHeader>
           <AppSidebar />
