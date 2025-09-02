@@ -100,10 +100,10 @@ export function CategoryDropdown() {
           "data-[side=left]:animate-slide-right-and-fade"
         )}
       >
-        <ScrollArea className="h-auto max-h-[calc(100vh-10rem)]">
-           <div className="p-1">
+        <ScrollArea className="h-[400px] p-1">
+          <div className="flex flex-col gap-1">
             <CategoryList />
-           </div>
+          </div>
         </ScrollArea>
       </DropdownMenuContent>
     </DropdownMenu>
