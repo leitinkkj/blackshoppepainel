@@ -66,16 +66,6 @@ export function HomePageContent() {
   return (
     <div className="flex-1 w-full space-y-12 md:space-y-16 py-12 md:py-16">
       
-      {/* CATEGORIAS */}
-      <section className="space-y-4">
-        <div className="px-4 md:px-8">
-            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
-                Categorias
-            </h1>
-        </div>
-        <NicheCarousel niches={nichesWithImages} />
-      </section>
-
       {/* AULAS DA BLACK SHOPPE */}
       <section className="space-y-4">
         <div className="px-4 md:px-8">
