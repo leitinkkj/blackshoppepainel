@@ -1,3 +1,4 @@
+
 // src/app/servicos/aulas-black/page.tsx
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
 import { AppSidebar } from '@/components/black-shoppe/AppSidebar';

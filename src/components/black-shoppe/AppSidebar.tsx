@@ -32,7 +32,7 @@ const mainNav = [
 ]
 
 const servicesNav = [
-    { name: "Central", icon: Home, href: "/" },
+    { name: "Central", icon: Sparkles, href: "/" },
     { name: "Assistente Virtual", icon: MessageSquare, href: "/servicos/assistente-virtual" },
     { name: "Buscador de Promoções", icon: Search, href: "/servicos/buscador-promocoes" },
     { name: "O Método 6", icon: BookOpen, href: "/servicos/metodo-6" },
@@ -51,6 +51,7 @@ export function AppSidebar() {
     >
       <SidebarContent>
         <SidebarGroup>
+          <SidebarHeader>Navegação</SidebarHeader>
           <SidebarMenu>
             {mainNav.map((item) => (
               <SidebarMenuItem key={item.name}>
@@ -73,6 +74,7 @@ export function AppSidebar() {
         </SidebarGroup>
         <SidebarSeparator />
          <SidebarGroup>
+          <SidebarHeader>Serviços</SidebarHeader>
           <SidebarMenu>
             {servicesNav.map((item) => (
               <SidebarMenuItem key={item.name}>
