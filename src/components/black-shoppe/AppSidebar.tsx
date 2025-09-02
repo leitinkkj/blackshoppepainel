@@ -52,7 +52,6 @@ export function AppSidebar() {
     >
       <SidebarContent>
         <SidebarGroup>
-          <SidebarHeader>Navegação</SidebarHeader>
           <SidebarMenu>
             {mainNav.map((item) => (
               <SidebarMenuItem key={item.name}>
@@ -73,9 +72,7 @@ export function AppSidebar() {
             ))}
           </SidebarMenu>
         </SidebarGroup>
-        <SidebarSeparator />
          <SidebarGroup>
-          <SidebarHeader>Serviços</SidebarHeader>
           <SidebarMenu>
             {servicesNav.map((item) => (
               <SidebarMenuItem key={item.name}>
