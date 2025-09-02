@@ -64,18 +64,13 @@ export const iconMap = {
 };
 
 
-export const niches: Omit<Niche, 'icon'>[] = [
+export const niches: Omit<Niche, 'iconName'>[] = [
     { name: "Moda", slug: "moda", iconName: 'Shirt', description: "As últimas tendências do mundo fashion.", isHot: true },
     { name: "Beleza", slug: "beleza", iconName: 'Gem', description: "Cosméticos e produtos para realçar sua beleza." },
     { name: "Eletrônicos", slug: "eletronicos", iconName: 'Laptop', description: "Tecnologia de ponta para o seu dia a dia.", imageUrl: "https://imgur.com/RHdJc03.png", isPromo: true },
     { name: "Perfumes", slug: "perfumes", iconName: 'SprayCan', description: "Fragrâncias que marcam momentos.", imageUrl: "https://i.imgur.com/jBFibw9.png" },
     { name: "Acessórios", slug: "acessorios", iconName: 'Watch', description: "Complete seu estilo com acessórios únicos.", imageUrl: "https://imgur.com/SMsAwUt.png" },
     { name: "Pods e Cigarros Eletronicos", slug: "pods-cigarros-eletronicos", iconName: 'Wind', description: "A maior variedade de pods e vapes do mercado.", imageUrl: "https://imgur.com/o7QeyxQ.png", isHot: true },
-    { name: "Esportes", slug: "esportes", iconName: 'Dumbbell', description: "Equipamentos para sua rotina de treinos." },
-    { name: "Pet", slug: "pet", iconName: 'Dog', description: "Tudo para o seu melhor amigo." },
-    { name: "Infantil", slug: "infantil", iconName: 'Baby', description: "O melhor para o mundo dos pequenos." },
-    { name: "Atacado & Logística", slug: "atacado-logistica", iconName: 'Package', description: "Soluções para o seu negócio crescer." },
-    { name: "Moda Masculina", slug: "moda-masculina", iconName: 'Armchair', description: "Estilo e elegância para o homem moderno.", imageUrl: "https://imgur.com/wtM7bBr.png" },
     { name: "Tênis", slug: "tenis", iconName: 'Footprints', description: "Os melhores tênis para todos os estilos e ocasiões.", imageUrl: "https://imgur.com/9pyL3xl.png" },
     { name: "Relógios", slug: "relogios", iconName: 'Watch', description: "Precisão e estilo no seu pulso.", imageUrl: "https://imgur.com/5p3Gicy.png" },
 ];
