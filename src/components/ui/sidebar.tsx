@@ -323,7 +323,7 @@ const SidebarHeader = React.forwardRef<
       data-sidebar="header"
       className={cn(
         "flex flex-col gap-2 p-2 text-xs font-medium text-muted-foreground transition-opacity",
-        state === "collapsed" && "opacity-0 h-0 p-0 m-0 pointer-events-none",
+        state === "collapsed" && "h-0 min-h-0 opacity-0 p-0",
         className
       )}
       {...props}
@@ -351,11 +351,16 @@ const SidebarSeparator = React.forwardRef<
   React.ElementRef<typeof Separator>,
   React.ComponentProps<typeof Separator>
 >(({ className, ...props }, ref) => {
+    const { state } = useSidebar()
   return (
     <Separator
       ref={ref}
       data-sidebar="separator"
-      className={cn("mx-4 my-2 w-auto bg-sidebar-border", className)}
+      className={cn(
+        "mx-4 my-2 w-auto bg-sidebar-border transition-opacity",
+        state === "collapsed" && "opacity-0",
+        className
+      )}
       {...props}
     />
   )
