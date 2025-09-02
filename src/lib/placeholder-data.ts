@@ -65,6 +65,10 @@ export const suppliers: Supplier[] = [
   { id: 4, name: "Aroma & Cia", nicheSlug: "perfumes", logoUrl: "https://picsum.photos/seed/aclogo/200/200", rating: 4.7, description: "Importadora das melhores e mais exclusivas fragrâncias.", likes: 5400, followers: 9800, productCount: 300 },
   { id: 5, name: "GymFlex", nicheSlug: "esportes", logoUrl: "https://picsum.photos/seed/gylogo/200/200", rating: 4.6, description: "Equipamentos e acessórios para alta performance esportiva.", likes: 7800, followers: 12300, productCount: 75 },
   { id: 6, name: "Cyber Pet", nicheSlug: "pet", logoUrl: "https://picsum.photos/seed/cplogo/200/200", rating: 4.8, description: "Inovações e tecnologia para o bem-estar do seu pet.", likes: 4300, followers: 8100, productCount: 60 },
+  { id: 7, name: "Glow & Co.", nicheSlug: "beleza", logoUrl: "https://picsum.photos/seed/glowlogo/200/200", rating: 4.9, description: "Soluções de beleza com fórmulas inovadoras e futuristas.", likes: 9800, followers: 21500, productCount: 150 },
+  { id: 8, name: "Chrono Wearables", nicheSlug: "acessorios", logoUrl: "https://picsum.photos/seed/chronologo/200/200", rating: 4.7, description: "Acessórios inteligentes que unem estilo e tecnologia.", likes: 6200, followers: 11000, productCount: 45 },
+  { id: 9, name: "Kidz Future", nicheSlug: "infantil", logoUrl: "https://picsum.photos/seed/kidzlogo/200/200", rating: 4.8, description: "Brinquedos e roupas inteligentes para a nova geração.", likes: 3500, followers: 7200, productCount: 95 },
+  { id: 10, name: "AlphaLogistics", nicheSlug: "atacado-logistica", logoUrl: "https://picsum.photos/seed/alphalogo/200/200", rating: 5.0, description: "Soluções logísticas e de atacado para o e-commerce do futuro.", likes: 15000, followers: 41000, productCount: 500 },
 ];
 
 export const products: Product[] = [
@@ -82,4 +86,10 @@ export const products: Product[] = [
   { id: 12, supplierId: 5, name: 'Hoverboard X1', category: 'Esportes', price: 899.0, imageUrl: 'https://picsum.photos/seed/hoverboard/400/300', imageHint: 'hoverboard', isPromo: false, rating: 4 },
   { id: 13, supplierId: 1, name: 'E-Cigarrum V2', category: 'Pods e Cigarros Eletronicos', price: 350.0, imageUrl: 'https://picsum.photos/seed/ecig/400/300', imageHint: 'e-cigarette', isPromo: false, rating: 4 },
   { id: 14, supplierId: 1, name: 'Kit Essências Nebulosa', category: 'Pods e Cigarros Eletronicos', price: 180.0, imageUrl: 'https://picsum.photos/seed/essences/400/300', imageHint: 'vape essences', isPromo: true, rating: 5 },
+  { id: 15, supplierId: 7, name: 'Sérum Anti-idade', category: 'Beleza', price: 180.0, imageUrl: 'https://picsum.photos/seed/serum/400/300', imageHint: 'skincare product', isPromo: false, rating: 5 },
+  { id: 16, supplierId: 7, name: 'Máscara Facial LED', category: 'Beleza', price: 350.0, imageUrl: 'https://picsum.photos/seed/ledmask/400/300', imageHint: 'led face mask', isPromo: true, rating: 5 },
+  { id: 17, supplierId: 8, name: 'Smartwatch V8', category: 'Acessórios', price: 799.0, imageUrl: 'https://picsum.photos/seed/smartwatch/400/300', imageHint: 'smartwatch', isPromo: false, rating: 4 },
+  { id: 18, supplierId: 8, name: 'Cyber Ring', category: 'Acessórios', price: 450.0, imageUrl: 'https://picsum.photos/seed/cyberring/400/300', imageHint: 'smart ring', isPromo: false, rating: 5 },
+  { id: 19, supplierId: 9, name: 'Robô Educacional', category: 'Infantil', price: 299.0, imageUrl: 'https://picsum.photos/seed/robot/400/300', imageHint: 'educational robot', isPromo: true, rating: 5 },
+  { id: 20, supplierId: 10, name: 'Caixa Misteriosa', category: 'Atacado & Logística', price: 500.0, imageUrl: 'https://picsum.photos/seed/mysterybox/400/300', imageHint: 'mystery box', isPromo: false, rating: 5 },
 ];
