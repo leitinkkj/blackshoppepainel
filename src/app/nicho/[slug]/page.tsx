@@ -43,7 +43,7 @@ export default function NichePage({ params }: { params: { slug: string } }) {
           <main className="flex-1 flex flex-col w-full overflow-y-auto">
             {backgroundUrl ? (
               <div 
-                className="relative z-10 flex flex-col items-center justify-center bg-cover bg-center bg-no-repeat py-32 sm:py-48"
+                className="relative z-10 flex flex-col items-center justify-center bg-cover bg-center bg-no-repeat py-20 sm:py-28"
                 style={{ backgroundImage: `url(${backgroundUrl})` }}
               >
                 <div className="absolute inset-0 bg-black/60 z-0"></div>
