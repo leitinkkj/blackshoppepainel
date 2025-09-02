@@ -316,11 +316,16 @@ const SidebarHeader = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"div">
 >(({ className, ...props }, ref) => {
+  const { state } = useSidebar();
   return (
     <div
       ref={ref}
       data-sidebar="header"
-      className={cn("flex flex-col gap-2 p-2", className)}
+      className={cn(
+        "flex flex-col gap-2 p-2 text-xs font-medium text-muted-foreground transition-opacity",
+        state === "collapsed" && "opacity-0 h-0 p-0 m-0 pointer-events-none",
+        className
+      )}
       {...props}
     />
   )
