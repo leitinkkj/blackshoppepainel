@@ -1,11 +1,12 @@
 import type { SVGProps } from 'react';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 const HoodedFigureIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    width="36"
-    height="36"
+    width="28"
+    height="28"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -26,11 +27,13 @@ const HoodedFigureIcon = (props: SVGProps<SVGSVGElement>) => (
 
 export function BlackShoppeLogo({ className }: { className?: string }) {
   return (
-    <div className={cn("flex items-center gap-4", className)}>
-      <h1 className="font-headline text-4xl font-bold tracking-widest text-white uppercase" style={{ textShadow: '0 0 2px #fff' }}>
-        BLACK SHOPPE
-      </h1>
-      <HoodedFigureIcon />
-    </div>
+    <Link href="/" passHref>
+        <div className={cn("flex items-center gap-3 cursor-pointer", className)}>
+            <h1 className="font-headline text-3xl font-bold tracking-widest text-white uppercase" style={{ textShadow: '0 0 2px #fff' }}>
+                BLACK SHOPPE
+            </h1>
+            <HoodedFigureIcon />
+        </div>
+    </Link>
   );
 }

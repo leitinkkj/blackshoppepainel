@@ -23,6 +23,8 @@ import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import Link from "next/link";
 import { Separator } from "../ui/separator";
+import { AppSidebar } from "./AppSidebar";
+import { BlackShoppeLogo } from "./BlackShoppeLogo";
 
 function CategoryList() {
   return (
@@ -61,54 +63,22 @@ function CategoryList() {
 }
 
 export function CategoryDropdown() {
-  const isMobile = useIsMobile();
-
-  const triggerButton = (
-    <Button variant="ghost" size="icon" className="h-8 w-8">
-      <PanelLeft />
-      <span className="sr-only">Toggle Categories</span>
-    </Button>
-  );
-
-  if (isMobile) {
-    return (
+  return (
+    <div className="lg:hidden">
       <Sheet>
-        <SheetTrigger asChild>{triggerButton}</SheetTrigger>
+        <SheetTrigger asChild>
+          <Button variant="ghost" size="icon">
+            <PanelLeft />
+            <span className="sr-only">Abrir Menu</span>
+          </Button>
+        </SheetTrigger>
         <SheetContent side="left" className="w-full h-full flex flex-col glassmorphism p-0">
-          <SheetHeader className="p-4 border-b border-white/10">
-            <SheetTitle className="font-headline text-2xl text-center text-primary soft-glow">Categorias</SheetTitle>
+          <SheetHeader className="p-4 border-b border-white/10 flex-row items-center justify-center">
+            <BlackShoppeLogo />
           </SheetHeader>
-          <ScrollArea className="flex-1">
-             <div className="flex flex-col gap-2 p-4">
-                <CategoryList />
-             </div>
-          </ScrollArea>
+          <AppSidebar />
         </SheetContent>
       </Sheet>
-    );
-  }
-
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        {triggerButton}
-      </DropdownMenuTrigger>
-      <DropdownMenuContent 
-        className={cn(
-          "w-80 mt-2 rounded-2xl border-white/10 shadow-2xl shadow-black/50 p-0",
-          "glassmorphism",
-          "data-[side=top]:animate-slide-down-and-fade",
-          "data-[side=right]:animate-slide-left-and-fade",
-          "data-[side=bottom]:animate-slide-up-and-fade",
-          "data-[side=left]:animate-slide-right-and-fade"
-        )}
-      >
-        <ScrollArea className="h-[400px] p-1">
-          <div className="flex flex-col gap-1">
-            <CategoryList />
-          </div>
-        </ScrollArea>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    </div>
   );
 }
