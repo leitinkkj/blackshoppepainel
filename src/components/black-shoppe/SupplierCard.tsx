@@ -13,12 +13,12 @@ type SupplierCardProps = {
 export function SupplierCard({ supplier, index }: SupplierCardProps) {
   return (
     <div 
-      className="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out animate-fade-in-up"
+      className="group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out animate-fade-in-up w-72 flex-shrink-0"
       style={{ animationDelay: `${index * 80}ms` }}
     >
       <div 
         className={cn(
-          "relative rounded-lg border border-white/10 bg-card p-6 transition-all duration-300 flex flex-col items-center text-center",
+          "relative rounded-lg border border-white/10 bg-card p-6 transition-all duration-300 flex flex-col items-center text-center h-full",
           "group-hover:scale-105 group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:shadow-primary/20",
           "focus-within:border-primary/50 focus-within:shadow-2xl focus-within:shadow-primary/20"
         )}

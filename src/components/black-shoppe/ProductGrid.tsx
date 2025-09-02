@@ -1,3 +1,4 @@
+
 import type { Product } from "@/lib/placeholder-data";
 import { ProductCard } from "./ProductCard";
 

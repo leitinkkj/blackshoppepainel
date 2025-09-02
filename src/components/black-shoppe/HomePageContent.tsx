@@ -1,8 +1,10 @@
 
 import { Button } from "@/components/ui/button";
-import { products } from "@/lib/placeholder-data";
+import { products, suppliers } from "@/lib/placeholder-data";
 import { ChevronRight, PlayCircle, Users, Warehouse } from "lucide-react";
 import Image from "next/image";
+import { ProductCarousel } from "./ProductCarousel";
+import { SupplierCarousel } from "./SupplierCarousel";
 
 const VideoCard = ({
   thumbnail,
@@ -11,7 +13,7 @@ const VideoCard = ({
   thumbnail: string;
   title: string;
 }) => (
-  <div className="group relative aspect-video overflow-hidden rounded-lg shadow-lg cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-primary/30">
+  <div className="group relative aspect-video overflow-hidden rounded-lg shadow-lg cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-primary/30 flex-shrink-0 w-80">
     <Image
       src={thumbnail}
       alt={title}
@@ -31,28 +33,10 @@ const VideoCard = ({
   </div>
 );
 
-const PremiumProductCard = ({ product }: { product: any }) => (
-    <div className="group relative overflow-hidden rounded-xl border border-white/10 bg-card/70 transition-all duration-300 ease-in-out hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20 neon-orange-box-shadow-on-hover">
-        <div className="relative mb-4 aspect-[4/3] w-full">
-            <Image
-                src={product.imageUrl}
-                alt={product.name}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover transition-transform duration-300 group-hover:scale-110"
-                data-ai-hint={product.imageHint}
-            />
-        </div>
-        <div className="p-4 pt-0">
-            <h3 className="mb-2 font-headline text-2xl font-bold text-foreground truncate">{product.name}</h3>
-            <p className="font-headline text-4xl font-bold text-primary neon-orange-text">${product.price.toFixed(2)}</p>
-        </div>
-    </div>
-);
-
 const ProfileCard = ({ name, role, avatar }: { name: string; role: string; avatar: string }) => (
-    <div className="group relative flex flex-col items-center text-center p-6 bg-card/80 rounded-lg border border-white/10 transition-all duration-300 hover:bg-card hover:shadow-primary/20">
+    <div className="group relative flex flex-col items-center text-center p-6 bg-card/80 rounded-lg border border-white/10 transition-all duration-300 hover:bg-card hover:shadow-primary/20 w-60 flex-shrink-0">
         <div className="relative h-24 w-24 rounded-full mb-4 border-2 border-primary/50 transition-all duration-300 group-hover:scale-110 group-hover:border-primary">
+            <div className="absolute top-1 right-1 h-3 w-3 rounded-full bg-green-500 border-2 border-background animate-pulse z-10" />
             <Image src={avatar} alt={name} fill className="object-cover rounded-full" />
         </div>
         <h3 className="font-headline text-xl font-medium text-foreground">{name}</h3>
@@ -60,89 +44,96 @@ const ProfileCard = ({ name, role, avatar }: { name: string; role: string; avata
     </div>
 );
 
+const GroupCard = ({ name, members, icon }: { name: string, members: number, icon: React.ReactNode }) => (
+    <div className="bg-card/80 p-6 rounded-lg text-center flex flex-col items-center justify-center border border-white/10 w-72 flex-shrink-0">
+        {icon}
+        <h3 className="font-headline text-xl mt-3">{name}</h3>
+        <p className="text-sm text-muted-foreground">{members.toLocaleString('pt-BR')} membros</p>
+    </div>
+);
 
 export function HomePageContent() {
   return (
-    <div className="flex-1 w-full">
-      {/* VIP Header */}
-      <section className="relative py-24 md:py-32 text-center overflow-hidden bg-grid-pattern">
-        <div 
-          className="absolute inset-0 bg-radial-gradient"
-          style={{ '--gradient-color': 'hsl(var(--primary) / 0.2)' } as React.CSSProperties}
-        ></div>
-        <div className="relative z-10">
-          <h1 className="text-5xl md:text-7xl font-headline font-bold uppercase neon-orange-text mb-4 animate-fade-in-up">
-            AULAS DA BLACK SHOPPE
-          </h1>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto mt-12 px-4">
-            <VideoCard thumbnail="https://picsum.photos/seed/aula1/600/400" title="Importação Simplificada" />
-            <VideoCard thumbnail="https://picsum.photos/seed/aula2/600/400" title="Negociação com Fornecedores" />
-            <VideoCard thumbnail="https://picsum.photos/seed/aula3/600/400" title="Logística e Fretes" />
-          </div>
+    <div className="flex-1 w-full space-y-12 md:space-y-16 py-12 md:py-16">
+      
+      {/* AULAS DA BLACK SHOPPE */}
+      <section className="space-y-4">
+        <div className="px-4 md:px-8">
+            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
+                AULAS DA BLACK SHOPPE
+            </h1>
+        </div>
+        <div className="w-full overflow-x-auto pb-4 scrollbar-hide">
+            <div className="flex space-x-6 px-4 md:px-8">
+                <VideoCard thumbnail="https://picsum.photos/seed/aula1/600/400" title="Importação Simplificada" />
+                <VideoCard thumbnail="https://picsum.photos/seed/aula2/600/400" title="Negociação com Fornecedores" />
+                <VideoCard thumbnail="https://picsum.photos/seed/aula3/600/400" title="Logística e Fretes" />
+                <VideoCard thumbnail="https://picsum.photos/seed/aula4/600/400" title="Tributação para E-commerce" />
+            </div>
         </div>
       </section>
 
       {/* Produtos Premium */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-headline font-bold mb-4 text-white soft-glow">Produtos Premium</h2>
-          <p className="text-muted-foreground text-lg">
-            Selecionamos os produtos mais vendidos e desejados do mercado atual. Aqui você encontra apenas o que está no auge das tendências.
-          </p>
+      <section className="space-y-4">
+         <div className="px-4 md:px-8">
+            <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow">🔥 Produtos Premium 🔥</h2>
+            <p className="text-muted-foreground text-lg max-w-3xl">
+                Os mais vendidos e desejados do mercado, escolhidos a dedo pela Black Shoppe.
+            </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
-            {products.slice(0,3).map(p => <PremiumProductCard key={p.id} product={p} />)}
-        </div>
+        <ProductCarousel products={products.slice(0, 8)} />
       </section>
 
       {/* Frenteiros */}
-      <section className="py-16 md:py-24 bg-card/50 px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-headline font-bold mb-4 text-white soft-glow">Frenteiros</h2>
-          <p className="text-muted-foreground text-lg">
-            Frenteiros são profissionais que facilitam o transporte de mercadorias de forma ágil e segura, conectando você com as melhores oportunidades de compra.
+      <section className="space-y-6">
+        <div className="px-4 md:px-8">
+          <h2 className="text-3xl md:text-4xl font-headline font-bold mb-2 text-white soft-glow">🚛 Frenteiros Black Shoppe</h2>
+          <p className="text-muted-foreground text-lg max-w-3xl">
+            Eles são quem conectam você aos melhores negócios e trazem mercadorias direto para suas mãos.
           </p>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-12 max-w-5xl mx-auto">
-            <ProfileCard name="Carlos Silva" role="Especialista em Eletrônicos" avatar="https://picsum.photos/seed/frenteiro1/200/200" />
-            <ProfileCard name="Juliana Costa" role="Moda e Acessórios" avatar="https://picsum.photos/seed/frenteiro2/200/200" />
-            <ProfileCard name="Ricardo Alves" role="Cargas Pesadas" avatar="https://picsum.photos/seed/frenteiro3/200/200" />
-            <ProfileCard name="Mariana Lima" role="Importados Diversos" avatar="https://picsum.photos/seed/frenteiro4/200/200" />
+        <div className="w-full overflow-x-auto pb-4 scrollbar-hide">
+            <div className="flex space-x-6 px-4 md:px-8">
+                <ProfileCard name="Carlos Silva" role="Especialista em Eletrônicos" avatar="https://picsum.photos/seed/frenteiro1/200/200" />
+                <ProfileCard name="Juliana Costa" role="Moda e Acessórios" avatar="https://picsum.photos/seed/frenteiro2/200/200" />
+                <ProfileCard name="Ricardo Alves" role="Cargas Pesadas" avatar="https://picsum.photos/seed/frenteiro3/200/200" />
+                <ProfileCard name="Mariana Lima" role="Importados Diversos" avatar="https://picsum.photos/seed/frenteiro4/200/200" />
+                <ProfileCard name="Bruno Rocha" role="Tecnologia e Vapes" avatar="https://picsum.photos/seed/frenteiro5/200/200" />
+            </div>
         </div>
-        <div className="text-center mt-12">
+        <div className="text-center px-4 md:px-8">
             <Button size="lg" className="font-bold bg-primary/10 text-primary border border-primary/50 transition-all transform active:scale-95 hover:bg-primary hover:text-primary-foreground hover:neon-orange-box-shadow">Ver todos os frenteiros <ChevronRight className="ml-2" /></Button>
         </div>
       </section>
 
       {/* Fornecedores Paraguay */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto">
-            <Warehouse className="w-12 h-12 mx-auto mb-4 text-primary soft-glow" />
-          <h2 className="text-3xl md:text-4xl font-headline font-bold mb-4 text-white soft-glow">Fornecedores do Paraguai</h2>
-          <p className="text-muted-foreground text-lg">
-            Fornecedores do Paraguai oferecem mercadorias a preços extremamente baixos em dólar. Para retirar, é necessário contar com frenteiros especializados.
-          </p>
+      <section className="space-y-4">
+        <div className="px-4 md:px-8">
+            <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow">💵 Fornecedores Paraguay</h2>
+            <p className="text-muted-foreground text-lg max-w-3xl">
+              Produtos a preços extremamente baixos em dólar. Para retirar, conte com os frenteiros.
+            </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mt-12">
-            {products.filter(p => p.category === 'Eletrônicos').slice(0, 4).map(p => <PremiumProductCard key={p.id} product={{...p, price: p.price / 5}} />)}
-        </div>
+         <ProductCarousel products={products.filter(p => p.category === 'Eletrônicos').slice(0, 4).map(p => ({...p, price: p.price / 5, currency: 'USD'}))} />
       </section>
       
       {/* Grupos de Networking */}
-       <section className="py-16 md:py-24 bg-card/50 px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto">
-            <Users className="w-12 h-12 mx-auto mb-4 text-primary soft-glow" />
-          <h2 className="text-3xl md:text-4xl font-headline font-bold mb-4 text-white soft-glow">Grupos de Networking</h2>
-          <p className="text-muted-foreground text-lg">
-            Participe dos grupos mais ativos por nicho, troque contatos, feche negócios e faça parte da rede Black Shoppe.
-          </p>
+       <section className="space-y-6">
+        <div className="px-4 md:px-8">
+            <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow">🤝 Networking Bombando</h2>
+            <p className="text-muted-foreground text-lg max-w-3xl">
+              Conecte-se com grupos ativos por nicho, troque contatos e feche negócios.
+            </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12 max-w-6xl mx-auto">
-            <div className="bg-card/80 p-6 rounded-lg text-center flex flex-col items-center justify-center border border-white/10"><Users className="w-10 h-10 mb-3 text-primary" /> <h3 className="font-headline text-xl">Eletrônicos Master</h3></div>
-            <div className="bg-card/80 p-6 rounded-lg text-center flex flex-col items-center justify-center border border-white/10"><Users className="w-10 h-10 mb-3 text-primary" /> <h3 className="font-headline text-xl">Vapor & Pods Brasil</h3></div>
-            <div className="bg-card/80 p-6 rounded-lg text-center flex flex-col items-center justify-center border border-white/10"><Users className="w-10 h-10 mb-3 text-primary" /> <h3 className="font-headline text-xl">Fashion Hub</h3></div>
+        <div className="w-full overflow-x-auto pb-4 scrollbar-hide">
+            <div className="flex space-x-6 px-4 md:px-8">
+                <GroupCard name="Eletrônicos Master" members={12500} icon={<Users className="w-10 h-10 text-primary" />} />
+                <GroupCard name="Vapor & Pods Brasil" members={23800} icon={<Users className="w-10 h-10 text-primary" />} />
+                <GroupCard name="Fashion Hub" members={8900} icon={<Users className="w-10 h-10 text-primary" />} />
+                <GroupCard name="Importa Club" members={17200} icon={<Users className="w-10 h-10 text-primary" />} />
+            </div>
         </div>
-        <div className="text-center mt-12">
+        <div className="text-center mt-12 px-4 md:px-8">
             <Button size="lg" className="font-bold bg-primary/10 text-primary border border-primary/50 transition-all transform active:scale-95 hover:bg-primary hover:text-primary-foreground hover:neon-orange-box-shadow">Ver todos os grupos <ChevronRight className="ml-2" /></Button>
         </div>
       </section>
