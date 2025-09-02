@@ -1,6 +1,6 @@
 
 import { Button } from "@/components/ui/button";
-import { products, suppliers } from "@/lib/placeholder-data";
+import { products } from "@/lib/placeholder-data";
 import { ChevronRight, PlayCircle, Users, Warehouse } from "lucide-react";
 import Image from "next/image";
 
@@ -17,6 +17,7 @@ const VideoCard = ({
       alt={title}
       fill
       className="object-cover"
+      data-ai-hint="online course"
     />
     <div className="absolute inset-0 bg-black/40 transition-all duration-300 group-hover:bg-black/20" />
     <div className="absolute inset-0 flex items-center justify-center">
@@ -145,7 +146,6 @@ export function HomePageContent() {
             <Button size="lg" className="font-bold bg-primary/10 text-primary border border-primary/50 transition-all transform active:scale-95 hover:bg-primary hover:text-primary-foreground hover:neon-orange-box-shadow">Ver todos os grupos <ChevronRight className="ml-2" /></Button>
         </div>
       </section>
-
     </div>
   );
 }
