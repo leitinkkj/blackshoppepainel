@@ -13,9 +13,12 @@ export default function Home() {
         <div className="flex flex-1">
           <AppSidebar />
           <main className="flex-1 flex flex-col w-full overflow-y-auto">
-            <div className="relative z-10 flex flex-col items-center justify-end h-auto py-16 sm:py-24">
+            {/* Seção do Logo com fundo padrão */}
+            <div className="relative z-10 flex flex-col items-center justify-center bg-background py-16 sm:py-24">
               <BlackShoppeLogo />
             </div>
+
+            {/* Seção de Conteúdo com a nova imagem de fundo */}
             <div 
               className="flex-1 w-full bg-cover bg-center bg-no-repeat bg-fixed relative"
               style={{ backgroundImage: 'url(https://i.imgur.com/HlTsiin.png)' }}
