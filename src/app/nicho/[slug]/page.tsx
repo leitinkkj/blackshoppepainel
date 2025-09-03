@@ -1,9 +1,7 @@
 
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
-import { AppSidebar } from '@/components/black-shoppe/AppSidebar';
 import { NicheHeader } from '@/components/black-shoppe/NicheHeader';
 import { SupplierCarousel } from '@/components/black-shoppe/SupplierCarousel';
-import { SidebarProvider } from '@/components/ui/sidebar';
 import { products, suppliers, niches } from '@/lib/placeholder-data';
 import { notFound } from 'next/navigation';
 
@@ -23,29 +21,24 @@ export default function NichePage({ params }: { params: { slug: string } }) {
   const { iconName, ...nicheData } = niche;
 
   return (
-    <SidebarProvider>
-      <div className="min-h-screen bg-background text-foreground flex flex-col">
-        <AppHeader />
-        <div className="flex flex-1">
-          <AppSidebar />
-          <main className="flex-1 flex flex-col w-full overflow-y-auto">
-            <NicheHeader niche={nicheData} />
-            <div className="flex-1 w-full max-w-screen-2xl mx-auto p-4 md:p-8 pl-[var(--sidebar-width-icon)] group-data-[state=expanded]/sidebar-wrapper:pl-[var(--sidebar-width)] transition-all duration-300 ease-in-out space-y-12">
-              {nicheSuppliers.length > 0 ? (
-                <section>
-                  <h2 className="text-2xl md:text-3xl font-headline font-bold mb-6 text-white soft-glow px-4 md:px-0">Fornecedores em Destaque</h2>
-                  <SupplierCarousel suppliers={nicheSuppliers} />
-                </section>
-              ) : (
-                <div className="text-center py-20">
-                  <h2 className="text-3xl font-headline font-bold text-white soft-glow">Em Breve</h2>
-                  <p className="text-muted-foreground mt-2">Novos fornecedores deste nicho serão adicionados em breve.</p>
-                </div>
-              )}
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <AppHeader />
+      <main className="flex-1 flex flex-col w-full overflow-y-auto">
+        <NicheHeader niche={nicheData} />
+        <div className="flex-1 w-full max-w-screen-2xl mx-auto p-4 md:p-8 space-y-12">
+          {nicheSuppliers.length > 0 ? (
+            <section>
+              <h2 className="text-2xl md:text-3xl font-headline font-bold mb-6 text-white soft-glow px-4 md:px-0">Fornecedores em Destaque</h2>
+              <SupplierCarousel suppliers={nicheSuppliers} />
+            </section>
+          ) : (
+            <div className="text-center py-20">
+              <h2 className="text-3xl font-headline font-bold text-white soft-glow">Em Breve</h2>
+              <p className="text-muted-foreground mt-2">Novos fornecedores deste nicho serão adicionados em breve.</p>
             </div>
-          </main>
+          )}
         </div>
-      </div>
-    </SidebarProvider>
+      </main>
+    </div>
   );
 }

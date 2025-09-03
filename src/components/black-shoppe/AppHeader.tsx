@@ -12,7 +12,7 @@ export function AppHeader() {
   return (
     <header className="sticky top-0 z-40 flex flex-col border-b border-white/10 bg-background/80 shadow-sm backdrop-blur-md">
       <div className="flex h-16 items-center gap-4 px-4 sm:px-6">
-        <div className="hidden lg:block">
+        <div className="flex-1 flex justify-start">
             <BlackShoppeLogo />
         </div>
         <div className="flex-1 flex justify-center">
@@ -36,7 +36,7 @@ export function AppHeader() {
             />
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex-1 flex items-center justify-end gap-2">
             <Button variant="ghost" size="icon" className="rounded-full">
               <Star className="h-5 w-5"/>
               <span className="sr-only">Favoritos</span>
