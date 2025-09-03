@@ -12,11 +12,11 @@ export function CategoryBar() {
     const pathname = usePathname();
     const [isExpanded, setIsExpanded] = React.useState(false);
 
-    const renderNiche = (niche: typeof niches[0], isMarquee: boolean = false) => {
+    const renderNiche = (niche: typeof niches[0], index: number, isMarquee: boolean = false) => {
       const Icon = iconMap[niche.iconName];
       const isActive = pathname === `/nicho/${niche.slug}`;
       return (
-        <Link href={`/nicho/${niche.slug}`} key={niche.slug} passHref>
+        <Link href={`/nicho/${niche.slug}`} key={`${niche.slug}-${index}`} passHref>
           <div className={cn(
             "group relative flex items-center gap-3 px-4 py-1.5 rounded-lg cursor-pointer transition-all duration-300 flex-shrink-0",
             "glassmorphism border-transparent hover:border-primary/50 hover:bg-card/90",
@@ -45,13 +45,13 @@ export function CategoryBar() {
             {isExpanded ? (
                <div className="p-4 bg-background/50">
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 gap-3">
-                        {niches.map((niche) => renderNiche(niche))}
+                        {niches.map((niche, index) => renderNiche(niche, index))}
                     </div>
                 </div>
             ) : (
                 <div className="relative flex w-full h-12 items-center">
                     <div className="absolute inset-0 flex items-center animate-marquee group-hover/bar:[animation-play-state:paused]">
-                        {[...niches, ...niches].map((niche, index) => renderNiche(niche, true))}
+                        {[...niches, ...niches].map((niche, index) => renderNiche(niche, index, true))}
                     </div>
                     <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-background via-transparent to-background" />
                 </div>
