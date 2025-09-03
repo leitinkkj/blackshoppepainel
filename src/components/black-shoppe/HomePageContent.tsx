@@ -5,14 +5,14 @@ import { ChevronRight, Users } from "lucide-react";
 import Image from "next/image";
 import { ProductCarousel } from "./ProductCarousel";
 import { NicheCarousel } from "./NicheCarousel";
-import { EducationCarousel } from "./EducationCarousel";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "@/components/ui/carousel"
+} from "@/components/ui/carousel";
+import { VideoCard } from "./VideoCard";
 
 
 const ProfileCard = ({ name, role, avatar }: { name: string; role: string; avatar: string }) => (
@@ -38,45 +38,53 @@ const aulasBlackShoppe = [
     {
       title: "Marketing de Influência",
       description: "Aprenda a alavancar sua marca com os maiores influenciadores do mercado.",
-      imageUrl: "https://picsum.photos/seed/aula1/600/400"
+      imageUrl: "https://picsum.photos/seed/aula1/600/400",
+      duration: "45:10"
     },
     {
       title: "Copywriting para Vendas",
       description: "Transforme palavras em vendas com técnicas de escrita persuasiva.",
-      imageUrl: "https://picsum.photos/seed/aula2/600/400"
+      imageUrl: "https://picsum.photos/seed/aula2/600/400",
+      duration: "32:20"
     },
     {
       title: "Tráfego Pago Inteligente",
       description: "Domine anúncios no Instagram e TikTok para atrair clientes qualificados.",
-      imageUrl: "https://picsum.photos/seed/aula3/600/400"
+      imageUrl: "https://picsum.photos/seed/aula3/600/400",
+      duration: "58:00"
     },
     {
         title: "Branding e Identidade Visual",
         description: "Construa uma marca forte e memorável que se destaca da concorrência.",
-        imageUrl: "https://picsum.photos/seed/aula4/600/400"
+        imageUrl: "https://picsum.photos/seed/aula4/600/400",
+        duration: "28:45"
     }
 ];
   
 const aulasMetodo6 = [
     {
-        title: "Encontrando Fornecedores Ocultos",
+        title: "Encontrando Fornecedores Ocultos com IA",
         description: "Use IA para descobrir fornecedores que a concorrência não conhece.",
-        imageUrl: "https://picsum.photos/seed/metodo1/600/400"
+        imageUrl: "https://picsum.photos/seed/metodo1/600/400",
+        duration: "1:10:30"
     },
     {
-        title: "Estoque Infinito com IA",
+        title: "Escalabilidade de Estoque Preditiva",
         description: "Escale seu estoque de forma inteligente com análise preditiva.",
-        imageUrl: "https://picsum.photos/seed/metodo2/600/400"
+        imageUrl: "https://picsum.photos/seed/metodo2/600/400",
+        duration: "48:15"
     },
     {
-        title: "Negociação Automatizada",
+        title: "Negociação Automatizada com Agentes IA",
         description: "Deixe que IAs negociem os melhores preços para você 24/7.",
-        imageUrl: "https://picsum.photos/seed/metodo3/600/400"
+        imageUrl: "https://picsum.photos/seed/metodo3/600/400",
+        duration: "55:50"
     },
     {
-        title: "Promoções como Vantagem Competitiva",
+        title: "Buscadores de Promoção como Vantagem",
         description: "Utilize buscadores para encontrar produtos com margens de lucro incríveis.",
-        imageUrl: "https://picsum.photos/seed/metodo4/600/400"
+        imageUrl: "https://picsum.photos/seed/metodo4/600/400",
+        duration: "35:40"
     }
 ];
 
@@ -109,7 +117,24 @@ export function HomePageContent() {
                 Estratégias de marketing, vendas e branding para sua marca decolar.
             </p>
         </div>
-        <EducationCarousel courses={aulasBlackShoppe} />
+        <div className="relative px-4 md:px-8">
+            <Carousel opts={{ align: "start", dragFree: true }} className="w-full">
+                <CarouselContent className="-ml-4">
+                    {aulasBlackShoppe.map((aula, index) => (
+                        <CarouselItem key={index} className="pl-4 basis-auto">
+                            <VideoCard
+                                title={aula.title}
+                                description={aula.description}
+                                thumbnail={aula.imageUrl}
+                                duration={aula.duration}
+                            />
+                        </CarouselItem>
+                    ))}
+                </CarouselContent>
+                <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2" />
+                <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
+            </Carousel>
+        </div>
       </section>
 
       {/* AULAS DO MÉTODO 6 */}
@@ -122,7 +147,17 @@ export function HomePageContent() {
                 A estratégia exclusiva da Black Shoppe que ensina você a virar fornecedor em menos de 4 meses, usando IAs e buscadores de promoção como suporte para alavancar seu estoque.
             </p>
         </div>
-        <EducationCarousel courses={aulasMetodo6} />
+        <div className="px-4 md:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {aulasMetodo6.map((aula, index) => (
+                <VideoCard
+                    key={index}
+                    title={aula.title}
+                    description={aula.description}
+                    thumbnail={aula.imageUrl}
+                    duration={aula.duration}
+                />
+            ))}
+        </div>
       </section>
 
 
