@@ -1,16 +1,65 @@
 
-// src/app/servicos/metodo-6/page.tsx
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
+import { Button } from '@/components/ui/button';
+import { Progress } from '@/components/ui/progress';
+import { CheckCircle, Lock, PlayCircle } from 'lucide-react';
+import Image from 'next/image';
+
+const ModuleCard = ({ number, title, description, progress, isLocked, mascotPose }: { number: number, title: string, description: string, progress: number, isLocked: boolean, mascotPose?: string }) => (
+    <div className="glassmorphism rounded-xl border border-white/10 w-80 flex-shrink-0 p-6 flex flex-col relative overflow-hidden transition-all duration-300 hover:border-primary/50 hover:-translate-y-1">
+        {mascotPose && (
+            <div className="absolute -top-8 -right-8 opacity-80 group-hover:opacity-100 transition-opacity">
+                <Image 
+                    src={mascotPose}
+                    alt="Mascote Black Shoppe"
+                    width={100}
+                    height={100}
+                />
+            </div>
+        )}
+        <div className="flex items-center justify-between mb-4">
+            <span className="font-headline text-primary text-xl">Módulo {number}</span>
+            {isLocked && <Lock className="w-5 h-5 text-muted-foreground" />}
+        </div>
+        <h3 className="font-headline text-2xl font-bold text-white mb-2">{title}</h3>
+        <p className="text-muted-foreground text-sm mb-6 flex-grow">{description}</p>
+        <Progress value={progress} className="mb-6 h-2" />
+        <Button className="w-full font-bold" disabled={isLocked}>
+            {progress === 100 ? <CheckCircle className="mr-2"/> : <PlayCircle className="mr-2" />}
+            {progress === 100 ? 'Revisar Módulo' : 'Começar a Estudar'}
+        </Button>
+    </div>
+)
 
 export default function Metodo6Page() {
   return (
       <div className="min-h-screen bg-background text-foreground flex flex-col">
         <AppHeader />
         <main className="flex-1 flex flex-col items-center justify-center text-center p-8">
-          <h1 className="text-4xl font-bold neon-orange-text">O Método 6</h1>
-          <p className="text-muted-foreground mt-4 max-w-2xl">
-            Em breve, uma plataforma de curso premium para te transformar em fornecedor. Nosso mascote será seu mentor, guiando você através dos módulos em cards com barras de progresso.
-          </p>
+            <div className="relative mb-6 animate-fade-in-up">
+                <Image 
+                    src="https://i.imgur.com/InDTaCa.png"
+                    alt="Mascote Black Shoppe Mentor"
+                    width={120}
+                    height={120}
+                    className="drop-shadow-[0_5px_15px_rgba(0,0,0,0.5)]"
+                />
+            </div>
+
+            <h1 className="text-4xl md:text-5xl font-bold neon-orange-text">O Método 6</h1>
+            <p className="text-muted-foreground mt-2 max-w-2xl mb-12">
+                Aulas da Black Shoppe com a estratégia que vai te transformar em fornecedor em 4 meses.
+            </p>
+
+            <div className="w-full flex justify-center">
+                <div className="flex gap-8 pb-4 overflow-x-auto scrollbar-hide">
+                    <ModuleCard number={1} title="Mentalidade Empreendedora" description="Prepare sua mente para o sucesso." progress={100} isLocked={false} mascotPose="https://i.imgur.com/6SPCgVK.png" />
+                    <ModuleCard number={2} title="Identificando Oportunidades" description="Encontre os melhores nichos e produtos." progress={50} isLocked={false} />
+                    <ModuleCard number={3} title="Negociação com Fornecedores" description="Aprenda a conseguir os melhores preços." progress={0} isLocked={true} />
+                    <ModuleCard number={4} title="Logística e Importação" description="Domine o processo de trazer produtos." progress={0} isLocked={true} />
+                    <ModuleCard number={5} title="Marketing e Vendas" description="Escale seu negócio e venda mais." progress={0} isLocked={true} mascotPose="https://i.imgur.com/ivbGYOh.png" />
+                </div>
+            </div>
         </main>
       </div>
   );
