@@ -60,31 +60,6 @@ const GroupCard = ({ name, members, icon }: { name: string, members: number, ico
     </div>
 );
 
-const MascotSection = ({
-    mascotImage,
-    speechBubble,
-    imageClassName,
-    bubbleClassName,
-  }: {
-    mascotImage: string;
-    speechBubble: string;
-    imageClassName?: string;
-    bubbleClassName?: string;
-  }) => (
-    <div className="relative mb-6 animate-fade-in-up">
-      <Image
-        src={mascotImage}
-        alt="Mascote Black Shoppe"
-        width={150}
-        height={150}
-        className={imageClassName}
-      />
-      <div className={`absolute glassmorphism p-3 px-4 rounded-full border border-white/10 text-sm animate-fade-in-up ${bubbleClassName}`}>
-        {speechBubble}
-      </div>
-    </div>
-  );
-
 export function HomePageContent() {
   const nichesWithImages = niches.filter(niche => niche.imageUrl);
 
@@ -93,32 +68,20 @@ export function HomePageContent() {
       
       {/* CATEGORIAS */}
       <section className="space-y-4">
-        <div className="px-4 md:px-8 flex items-center justify-between">
+        <div className="px-4 md:px-8">
             <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
                 Categorias
             </h1>
-             <MascotSection 
-                mascotImage="https://i.imgur.com/9JeSwBa.png"
-                speechBubble="Explore nossos nichos mais quentes!"
-                imageClassName="drop-shadow-[0_5px_15px_rgba(0,0,0,0.6)] w-32 h-32"
-                bubbleClassName="-top-8 right-32"
-             />
         </div>
         <NicheCarousel niches={nichesWithImages} />
       </section>
 
       {/* AULAS DA BLACK SHOPPE */}
       <section className="space-y-4">
-        <div className="px-4 md:px-8 flex items-center justify-between">
+        <div className="px-4 md:px-8">
             <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
                 AULAS DA BLACK SHOPPE
             </h1>
-            <MascotSection 
-                mascotImage="https://i.imgur.com/InDTaCa.png"
-                speechBubble="Essas aulas vão mudar o seu jogo!"
-                imageClassName="drop-shadow-[0_5px_15px_rgba(0,0,0,0.6)] w-36 h-36"
-                bubbleClassName="-top-4 right-36"
-             />
         </div>
         <div className="relative px-4 md:px-8">
             <Carousel
@@ -185,19 +148,13 @@ export function HomePageContent() {
 
       {/* Fornecedores Paraguay */}
       <section className="space-y-4">
-        <div className="px-4 md:px-8 flex items-center justify-between">
+        <div className="px-4 md:px-8">
             <div>
                 <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow">💵 Fornecedores Paraguay</h2>
                 <p className="text-muted-foreground text-lg max-w-3xl">
                   Produtos a preços extremamente baixos em dólar. Para retirar, conte com os frenteiros.
                 </p>
             </div>
-             <MascotSection 
-                mascotImage="https://i.imgur.com/lOmxGhh.png"
-                speechBubble="Os melhores preços em dólar estão aqui!"
-                imageClassName="drop-shadow-[0_5px_15px_rgba(0,0,0,0.6)] w-36 h-36"
-                bubbleClassName="-top-4 -left-48"
-             />
         </div>
          <ProductCarousel products={products.filter(p => p.category === 'Eletrônicos').slice(0, 4).map(p => ({...p, price: p.price / 5, currency: 'USD'}))} />
       </section>
