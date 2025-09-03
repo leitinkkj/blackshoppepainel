@@ -120,7 +120,6 @@ export default {
         'slide-left-and-fade': 'slide-left-and-fade 280ms cubic-bezier(0.16, 1, 0.3, 1)',
         'slide-right-and-fade': 'slide-right-and-fade 280ms cubic-bezier(0.16, 1, 0.3, 1)',
         'marquee': 'marquee 40s linear infinite',
-        'pause': 'running',
       },
     },
   },
