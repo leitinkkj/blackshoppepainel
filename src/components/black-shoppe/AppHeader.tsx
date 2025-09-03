@@ -7,13 +7,11 @@ import { Search, Star, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CategoryBar } from "./CategoryBar";
 import { BlackShoppeLogo } from "./BlackShoppeLogo";
-import { SidebarTrigger } from "../ui/sidebar";
 
 export function AppHeader() {
   return (
     <header className="sticky top-0 z-40 flex flex-col border-b border-white/10 bg-background/80 shadow-sm backdrop-blur-md">
       <div className="flex h-16 items-center gap-4 px-4 sm:px-6">
-        <SidebarTrigger className="flex shrink-0" />
         <div className="hidden lg:block">
             <BlackShoppeLogo />
         </div>
