@@ -1,11 +1,11 @@
 
-
 import { Button } from "@/components/ui/button";
-import { products, suppliers, niches } from "@/lib/placeholder-data";
-import { ChevronRight, PlayCircle, Users } from "lucide-react";
+import { products, niches } from "@/lib/placeholder-data";
+import { ChevronRight, Users } from "lucide-react";
 import Image from "next/image";
 import { ProductCarousel } from "./ProductCarousel";
 import { NicheCarousel } from "./NicheCarousel";
+import { EducationCarousel } from "./EducationCarousel";
 import {
   Carousel,
   CarouselContent,
@@ -14,32 +14,6 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 
-const VideoCard = ({
-  thumbnail,
-  title,
-}: {
-  thumbnail: string;
-  title: string;
-}) => (
-  <div className="group relative aspect-video overflow-hidden rounded-lg shadow-lg cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-primary/30 flex-shrink-0 w-80">
-    <Image
-      src={thumbnail}
-      alt={title}
-      fill
-      className="object-cover"
-      data-ai-hint="online course"
-    />
-    <div className="absolute inset-0 bg-black/40 transition-all duration-300 group-hover:bg-black/20" />
-    <div className="absolute inset-0 flex items-center justify-center">
-      <PlayCircle className="w-16 h-16 text-white/70 transition-all duration-300 group-hover:text-white group-hover:scale-110 drop-shadow-[0_2px_10px_hsl(var(--primary)/0.5)]" />
-    </div>
-    <div className="absolute bottom-0 left-0 p-4">
-      <h3 className="font-headline text-xl text-white font-bold soft-glow">
-        {title}
-      </h3>
-    </div>
-  </div>
-);
 
 const ProfileCard = ({ name, role, avatar }: { name: string; role: string; avatar: string }) => (
     <div className="group relative flex flex-col items-center text-center p-6 bg-card/80 rounded-lg border border-white/10 transition-all duration-300 hover:bg-card hover:shadow-primary/20 w-60 flex-shrink-0">
@@ -60,6 +34,52 @@ const GroupCard = ({ name, members, icon }: { name: string, members: number, ico
     </div>
 );
 
+const aulasBlackShoppe = [
+    {
+      title: "Marketing de Influência",
+      description: "Aprenda a alavancar sua marca com os maiores influenciadores do mercado.",
+      imageUrl: "https://picsum.photos/seed/aula1/600/400"
+    },
+    {
+      title: "Copywriting para Vendas",
+      description: "Transforme palavras em vendas com técnicas de escrita persuasiva.",
+      imageUrl: "https://picsum.photos/seed/aula2/600/400"
+    },
+    {
+      title: "Tráfego Pago Inteligente",
+      description: "Domine anúncios no Instagram e TikTok para atrair clientes qualificados.",
+      imageUrl: "https://picsum.photos/seed/aula3/600/400"
+    },
+    {
+        title: "Branding e Identidade Visual",
+        description: "Construa uma marca forte e memorável que se destaca da concorrência.",
+        imageUrl: "https://picsum.photos/seed/aula4/600/400"
+    }
+];
+  
+const aulasMetodo6 = [
+    {
+        title: "Encontrando Fornecedores Ocultos",
+        description: "Use IA para descobrir fornecedores que a concorrência não conhece.",
+        imageUrl: "https://picsum.photos/seed/metodo1/600/400"
+    },
+    {
+        title: "Estoque Infinito com IA",
+        description: "Escale seu estoque de forma inteligente com análise preditiva.",
+        imageUrl: "https://picsum.photos/seed/metodo2/600/400"
+    },
+    {
+        title: "Negociação Automatizada",
+        description: "Deixe que IAs negociem os melhores preços para você 24/7.",
+        imageUrl: "https://picsum.photos/seed/metodo3/600/400"
+    },
+    {
+        title: "Promoções como Vantagem Competitiva",
+        description: "Utilize buscadores para encontrar produtos com margens de lucro incríveis.",
+        imageUrl: "https://picsum.photos/seed/metodo4/600/400"
+    }
+];
+
 export function HomePageContent() {
   const nichesWithImages = niches.filter(niche => niche.imageUrl);
 
@@ -72,42 +92,45 @@ export function HomePageContent() {
             <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
                 Categorias
             </h1>
+             <p className="text-lg text-muted-foreground font-light tracking-wide max-w-2xl">
+                Explore os nichos mais lucrativos e encontre fornecedores exclusivos.
+            </p>
         </div>
         <NicheCarousel niches={nichesWithImages} />
       </section>
 
       {/* AULAS DA BLACK SHOPPE */}
-      <section className="space-y-4">
+      <section className="space-y-6">
         <div className="px-4 md:px-8">
             <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
                 AULAS DA BLACK SHOPPE
             </h1>
+            <p className="text-lg text-muted-foreground font-light tracking-wide max-w-2xl">
+                Estratégias de marketing, vendas e branding para sua marca decolar.
+            </p>
         </div>
-        <div className="relative px-4 md:px-8">
-            <Carousel
-                opts={{
-                align: "start",
-                dragFree: true,
-                }}
-                className="w-full"
-            >
-                <CarouselContent className="-ml-4">
-                    <CarouselItem className="pl-4 basis-auto"><VideoCard thumbnail="https://picsum.photos/seed/aula1/600/400" title="Importação Simplificada" /></CarouselItem>
-                    <CarouselItem className="pl-4 basis-auto"><VideoCard thumbnail="https://picsum.photos/seed/aula2/600/400" title="Negociação com Fornecedores" /></CarouselItem>
-                    <CarouselItem className="pl-4 basis-auto"><VideoCard thumbnail="https://picsum.photos/seed/aula3/600/400" title="Logística e Fretes" /></CarouselItem>
-                    <CarouselItem className="pl-4 basis-auto"><VideoCard thumbnail="https://picsum.photos/seed/aula4/600/400" title="Tributação para E-commerce" /></CarouselItem>
-                </CarouselContent>
-                <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2" />
-                <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
-            </Carousel>
-        </div>
+        <EducationCarousel courses={aulasBlackShoppe} />
       </section>
+
+      {/* AULAS DO MÉTODO 6 */}
+      <section className="space-y-6">
+        <div className="px-4 md:px-8">
+            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
+                O MÉTODO 6
+            </h1>
+            <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
+                A estratégia exclusiva da Black Shoppe que ensina você a virar fornecedor em menos de 4 meses, usando IAs e buscadores de promoção como suporte para alavancar seu estoque.
+            </p>
+        </div>
+        <EducationCarousel courses={aulasMetodo6} />
+      </section>
+
 
       {/* Produtos Premium */}
       <section className="space-y-4">
          <div className="px-4 md:px-8">
             <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow">🔥 Produtos Premium 🔥</h2>
-            <p className="text-muted-foreground text-lg max-w-3xl">
+            <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
                 Os mais vendidos e desejados do mercado, escolhidos a dedo pela Black Shoppe.
             </p>
         </div>
@@ -118,7 +141,7 @@ export function HomePageContent() {
       <section className="space-y-6">
         <div className="px-4 md:px-8">
           <h2 className="text-3xl md:text-4xl font-headline font-bold mb-2 text-white soft-glow">🚛 Frenteiros Black Shoppe</h2>
-          <p className="text-muted-foreground text-lg max-w-3xl">
+           <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
             Eles são quem conectam você aos melhores negócios e trazem mercadorias direto para suas mãos.
           </p>
         </div>
@@ -151,7 +174,7 @@ export function HomePageContent() {
         <div className="px-4 md:px-8">
             <div>
                 <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow">💵 Fornecedores Paraguay</h2>
-                <p className="text-muted-foreground text-lg max-w-3xl">
+                <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
                   Produtos a preços extremamente baixos em dólar. Para retirar, conte com os frenteiros.
                 </p>
             </div>
@@ -163,7 +186,7 @@ export function HomePageContent() {
        <section className="space-y-6">
         <div className="px-4 md:px-8">
             <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow">🤝 Networking Bombando</h2>
-            <p className="text-muted-foreground text-lg max-w-3xl">
+            <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
               Conecte-se com grupos ativos por nicho, troque contatos e feche negócios.
             </p>
         </div>
