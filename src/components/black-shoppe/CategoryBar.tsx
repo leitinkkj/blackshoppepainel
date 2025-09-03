@@ -18,17 +18,17 @@ export function CategoryBar() {
       return (
         <Link href={`/nicho/${niche.slug}`} key={niche.slug} passHref>
           <div className={cn(
-            "group relative flex items-center gap-3 px-4 py-2 rounded-lg cursor-pointer transition-all duration-300 flex-shrink-0",
+            "group relative flex items-center gap-3 px-4 py-1 rounded-lg cursor-pointer transition-all duration-300 flex-shrink-0", // Reduced py-2 to py-1
             "glassmorphism border-transparent hover:border-primary/50 hover:bg-card/90",
             isActive && "bg-primary/10 border-primary/50 shadow-[0_0_10px_hsl(var(--primary)/0.4)]"
           )}>
             <Icon className={cn(
               "w-5 h-5 text-primary/80 transition-all duration-300 group-hover:text-primary group-hover:soft-glow",
-              isActive && "text-primary soft-glow"
+              isActive ? "text-primary soft-glow" : "soft-glow"
             )} />
             <span className={cn(
               "font-headline text-sm font-medium text-muted-foreground transition-all duration-300 group-hover:text-foreground",
-              isActive && "text-foreground"
+              isActive ? "text-foreground soft-glow" : "soft-glow" 
             )}>{niche.name}</span>
           </div>
         </Link>
@@ -39,7 +39,7 @@ export function CategoryBar() {
         <div className="relative w-full border-t border-white/10 group/bar">
           <div className={cn(
             "transition-all duration-500 ease-in-out",
-            isExpanded ? "max-h-96" : "max-h-14"
+            isExpanded ? "max-h-96" : "max-h-12" // Reduced max-h-14 to max-h-12
           )}>
             {isExpanded ? (
                <div className="p-4 bg-background/50">
@@ -48,7 +48,7 @@ export function CategoryBar() {
                     </div>
                 </div>
             ) : (
-                <div className="relative flex w-full overflow-hidden h-14 items-center">
+                <div className="relative flex w-full overflow-hidden h-12 items-center">
                     <div className="flex animate-marquee group-hover/bar:[animation-play-state:paused]">
                         {[...niches, ...niches].map((niche, index) => (
                             <div key={`${niche.slug}-${index}`} className="mx-2">
