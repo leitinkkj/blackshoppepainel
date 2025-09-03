@@ -10,6 +10,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarSeparator,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { 
   Home, 
@@ -25,6 +26,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
 
 const mainNav = [
   { name: "Início", icon: Home, href: "/" },
@@ -43,15 +45,22 @@ const servicesNav = [
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const { state } = useSidebar();
 
   return (
     <Sidebar 
       collapsible="icon" 
-      className="hidden lg:flex fixed top-32 h-[calc(100vh-8rem)] w-[288px] z-20" 
+      className="flex fixed top-16 h-[calc(100vh-4rem)] w-[var(--sidebar-width)] z-30"
       variant="sidebar"
     >
       <SidebarContent>
         <SidebarGroup>
+          <SidebarHeader>
+            <span className={cn(
+              "text-xs font-medium text-muted-foreground uppercase tracking-wider transition-opacity",
+              state === 'collapsed' && 'opacity-0 h-0'
+            )}>Navegação</span>
+          </SidebarHeader>
           <SidebarMenu>
             {mainNav.map((item) => (
               <SidebarMenuItem key={item.name}>
@@ -72,7 +81,14 @@ export function AppSidebar() {
             ))}
           </SidebarMenu>
         </SidebarGroup>
+        <SidebarSeparator />
          <SidebarGroup>
+           <SidebarHeader>
+            <span className={cn(
+              "text-xs font-medium text-muted-foreground uppercase tracking-wider transition-opacity",
+              state === 'collapsed' && 'opacity-0 h-0'
+            )}>Serviços</span>
+          </SidebarHeader>
           <SidebarMenu>
             {servicesNav.map((item) => (
               <SidebarMenuItem key={item.name}>

@@ -20,7 +20,7 @@ export default function Home() {
             >
               <div className="absolute inset-0 bg-black/70 z-0"></div>
               <div className="relative z-10">
-                <div className="w-full max-w-screen-2xl mx-auto lg:pl-[var(--sidebar-width-icon)] group-data-[state=expanded]/sidebar-wrapper:lg:pl-[var(--sidebar-width)] transition-all duration-300 ease-in-out">
+                <div className="w-full max-w-screen-2xl mx-auto pl-[var(--sidebar-width-icon)] group-data-[state=expanded]/sidebar-wrapper:pl-[var(--sidebar-width)] transition-all duration-300 ease-in-out">
                   <HomePageContent />
                 </div>
               </div>

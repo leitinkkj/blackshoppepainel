@@ -30,7 +30,7 @@ export default function NichePage({ params }: { params: { slug: string } }) {
           <AppSidebar />
           <main className="flex-1 flex flex-col w-full overflow-y-auto">
             <NicheHeader niche={nicheData} />
-            <div className="flex-1 w-full max-w-screen-2xl mx-auto p-4 md:p-8 lg:pl-[var(--sidebar-width-icon)] group-data-[state=expanded]/sidebar-wrapper:lg:pl-[var(--sidebar-width)] transition-all duration-300 ease-in-out space-y-12">
+            <div className="flex-1 w-full max-w-screen-2xl mx-auto p-4 md:p-8 pl-[var(--sidebar-width-icon)] group-data-[state=expanded]/sidebar-wrapper:pl-[var(--sidebar-width)] transition-all duration-300 ease-in-out space-y-12">
               {nicheSuppliers.length > 0 ? (
                 <section>
                   <h2 className="text-2xl md:text-3xl font-headline font-bold mb-6 text-white soft-glow px-4 md:px-0">Fornecedores em Destaque</h2>

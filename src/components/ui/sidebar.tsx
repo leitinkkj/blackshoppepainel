@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -90,10 +91,9 @@ const SidebarProvider = React.forwardRef<
 
     // Helper to toggle the sidebar.
     const toggleSidebar = React.useCallback(() => {
-      return isMobile
-        ? setOpenMobile((open) => !open)
-        : setOpen((open) => !open)
-    }, [isMobile, setOpen, setOpenMobile])
+      // Always toggle the main sidebar state
+      setOpen((open) => !open)
+    }, [setOpen])
 
     // Adds a keyboard shortcut to toggle the sidebar.
     React.useEffect(() => {
@@ -143,6 +143,7 @@ const SidebarProvider = React.forwardRef<
               "group/sidebar-wrapper",
               className
             )}
+            data-state={state}
             ref={ref}
             {...props}
           >
@@ -174,26 +175,7 @@ const Sidebar = React.forwardRef<
     },
     ref
   ) => {
-    const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
-    
-    const mainContent = (
-      <div className="flex h-full w-full flex-col">{children}</div>
-    )
-
-    if (isMobile || collapsible === 'offcanvas') {
-      return (
-        <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
-          <SheetContent
-            data-sidebar="sidebar"
-            data-mobile="true"
-            className="w-[--sidebar-width] bg-background/80 p-0 text-sidebar-foreground backdrop-blur-xl [&>button]:hidden"
-            side={side}
-          >
-            {mainContent}
-          </SheetContent>
-        </Sheet>
-      )
-    }
+    const { state } = useSidebar()
     
     const widthClass = state === 'expanded' ? 'w-[var(--sidebar-width)]' : 'w-[var(--sidebar-width-icon)]';
 
@@ -201,7 +183,7 @@ const Sidebar = React.forwardRef<
       <div
         ref={ref}
         className={cn(
-          "group hidden lg:flex flex-col h-full sticky top-0 z-30 transition-all duration-300 ease-in-out",
+          "group flex flex-col h-full sticky top-0 z-30 transition-all duration-300 ease-in-out",
           widthClass,
           className
         )}
@@ -322,7 +304,7 @@ const SidebarHeader = React.forwardRef<
       ref={ref}
       data-sidebar="header"
       className={cn(
-        "flex flex-col gap-2 p-2 text-xs font-medium text-muted-foreground transition-opacity",
+        "flex flex-col gap-2 px-4 py-2 transition-opacity",
         state === "collapsed" && "h-0 min-h-0 opacity-0 p-0",
         className
       )}
