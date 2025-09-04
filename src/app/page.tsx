@@ -21,13 +21,13 @@ export default function Home() {
           <div className="relative z-10 flex flex-col flex-grow items-center justify-center text-center p-4">
               <div className="relative animate-fade-in-up mb-4 w-full max-w-2xl">
                 <Image
-                  src="https://i.imgur.com/1gMBLop.png"
+                  src="https://i.imgur.com/a73pjj4.png"
                   alt="Black Shoppe Logo"
                   width={0}
                   height={0}
                   sizes="100vw"
                   priority
-                  className="h-auto w-full drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)]"
+                  className="h-auto w-full drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)] mask-image-gradient"
                 />
               </div>
 

@@ -98,14 +98,6 @@
   .soft-glow {
      text-shadow: 0 0 8px hsl(var(--primary) / 0.7);
   }
-  .card-shine-effect {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground/60 to-foreground;
-    background-size: 200% auto;
-    animation: shine 5s linear infinite;
-  }
-  .dark .card-shine-effect {
-    @apply bg-gradient-to-r from-foreground via-white to-foreground;
-  }
 }
 
 @layer utilities {
@@ -121,6 +113,10 @@
   }
   .animation-delay-400 {
     animation-delay: 400ms;
+  }
+  .mask-image-gradient {
+    -webkit-mask-image: radial-gradient(circle at center, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 80%);
+    mask-image: radial-gradient(circle at center, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 80%);
   }
 }
 
