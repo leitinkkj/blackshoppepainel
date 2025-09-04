@@ -15,7 +15,7 @@ export default function Home() {
           className="flex-1 w-full bg-cover bg-center bg-no-repeat bg-fixed relative flex flex-col"
           style={{ backgroundImage: "url('https://i.imgur.com/HlTsiin.png')" }}
         >
-          <div className="absolute inset-0 bg-black/70 z-0"></div>
+          <div className="absolute inset-0 bg-black/20 z-0"></div>
           
           {/* Hero Section */}
           <div className="relative z-10 flex flex-col flex-grow items-center justify-center text-center p-4">
