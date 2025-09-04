@@ -24,7 +24,10 @@ export function CategoryCard({ title, imageUrl, size, bgColor }: CategoryCardPro
                 src={imageUrl}
                 alt={title}
                 fill
-                className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                className={cn(
+                    "object-cover object-center group-hover:scale-105 transition-transform duration-500",
+                    size === 'large' && "scale-125"
+                )}
             />
         </div>
     );
