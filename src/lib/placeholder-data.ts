@@ -1,3 +1,4 @@
+
 import {
   Shirt,
   Gem,
@@ -75,12 +76,13 @@ export const iconMap = {
 export const niches: Niche[] = [
     { name: "Moda", slug: "moda", iconName: 'Shirt', description: "As últimas tendências do mundo fashion.", isHot: true },
     { name: "Beleza", slug: "beleza", iconName: 'Gem', description: "Cosméticos e produtos para realçar sua beleza." },
-    { name: "Eletrônicos", slug: "eletronicos", iconName: 'Laptop', description: "Tecnologia de ponta para o seu dia a dia.", imageUrl: "https://imgur.com/RHdJc03.png", isPromo: true },
-    { name: "Perfumes", slug: "perfumes", iconName: 'SprayCan', description: "Fragrâncias que marcam momentos.", imageUrl: "https://i.imgur.com/jBFibw9.png" },
-    { name: "Acessórios", slug: "acessorios", iconName: 'Watch', description: "Complete seu estilo com acessórios únicos.", imageUrl: "https://imgur.com/SMsAwUt.png" },
-    { name: "Pods e Cigarros Eletronicos", slug: "pods-cigarros-eletronicos", iconName: 'Wind', description: "A maior variedade de pods e vapes do mercado.", imageUrl: "https://imgur.com/o7QeyxQ.png", isHot: true },
-    { name: "Tênis", slug: "tenis", iconName: 'Footprints', description: "Os melhores tênis para todos os estilos e ocasiões.", imageUrl: "https://imgur.com/9pyL3xl.png" },
-    { name: "Relógios", slug: "relogios", iconName: 'Watch', description: "Precisão e estilo no seu pulso.", imageUrl: "https://imgur.com/5p3Gicy.png" },
+    { name: "Eletrônicos", slug: "eletronicos", iconName: 'Laptop', description: "Tecnologia de ponta para o seu dia a dia.", imageUrl: "https://i.imgur.com/zaRiMjv.png", isPromo: true },
+    { name: "Perfumes", slug: "perfumes", iconName: 'SprayCan', description: "Fragrâncias que marcam momentos.", imageUrl: "https://i.imgur.com/whCFBbu.png" },
+    { name: "Acessórios", slug: "acessorios", iconName: 'Watch', description: "Complete seu estilo com acessórios únicos.", imageUrl: "https://i.imgur.com/coOsyuI.png" },
+    { name: "Pods e Cigarros Eletronicos", slug: "pods-cigarros-eletronicos", iconName: 'Wind', description: "A maior variedade de pods e vapes do mercado.", imageUrl: "https://i.imgur.com/qQ7jKyA.png", isHot: true },
+    { name: "Calçados", slug: "calcados", iconName: 'Footprints', description: "Os melhores calçados para todos os estilos e ocasiões.", imageUrl: "https://i.imgur.com/bpLhL0u.png" },
+    { name: "Relógios", slug: "relogios", iconName: 'Watch', description: "Precisão e estilo no seu pulso.", imageUrl: "https://i.imgur.com/xSbJSx8.png" },
+    { name: "Esporte Fino", slug: "esporte-fino", iconName: 'Shirt', description: "Roupas elegantes para ocasiões especiais.", imageUrl: "https://i.imgur.com/jhF05sw.png" },
     { name: "Automotivo", slug: "automotivo", iconName: 'Car', description: "Peças e acessórios para seu veículo." },
     { name: "Peças", slug: "pecas", iconName: 'Component', description: "Componentes eletrônicos e peças de reposição." },
     { name: "Games", slug: "games", iconName: 'Gamepad2', description: "Consoles, jogos e acessórios para gamers." },
@@ -94,8 +96,9 @@ export const suppliers: Supplier[] = [
   { id: 4, name: "Aroma & Cia", nicheSlug: "perfumes", logoUrl: "https://picsum.photos/seed/aclogo/200/200", rating: 4.7, description: "Importadora das melhores e mais exclusivas fragrâncias.", likes: 5400, followers: 9800, productCount: 300 },
   { id: 7, name: "Glow & Co.", nicheSlug: "beleza", logoUrl: "https://picsum.photos/seed/glowlogo/200/200", rating: 4.9, description: "Soluções de beleza com fórmulas inovadoras e futuristas.", likes: 9800, followers: 21500, productCount: 150 },
   { id: 8, name: "Chrono Wearables", nicheSlug: "acessorios", logoUrl: "https://picsum.photos/seed/chronologo/200/200", rating: 4.7, description: "Acessórios inteligentes que unem estilo e tecnologia.", likes: 6200, followers: 11000, productCount: 45 },
-  { id: 12, name: "Kickz Society", nicheSlug: "tenis", logoUrl: "https://picsum.photos/seed/kickzlogo/200/200", rating: 4.9, description: "Os lançamentos mais exclusivos de tênis.", likes: 14000, followers: 25000, productCount: 120 },
+  { id: 12, name: "Kickz Society", nicheSlug: "calcados", logoUrl: "https://picsum.photos/seed/kickzlogo/200/200", rating: 4.9, description: "Os lançamentos mais exclusivos de calçados.", likes: 14000, followers: 25000, productCount: 120 },
   { id: 13, name: "Time Keepers", nicheSlug: "relogios", logoUrl: "https://picsum.photos/seed/timelogo/200/200", rating: 5.0, description: "Relógios de luxo e colecionáveis.", likes: 18000, followers: 35000, productCount: 80 },
+  { id: 14, name: "Elegance Hub", nicheSlug: "esporte-fino", logoUrl: "https://picsum.photos/seed/elegancelogo/200/200", rating: 4.8, description: "Peças de esporte fino para um visual impecável.", likes: 7500, followers: 12000, productCount: 90 },
 
 ];
 
@@ -115,6 +118,7 @@ export const products: Product[] = [
   { id: 16, supplierId: 7, name: 'Máscara Facial LED', category: 'Beleza', price: 350.0, imageUrl: 'https://picsum.photos/seed/ledmask/400/300', imageHint: 'led face mask', isPromo: true, rating: 5 },
   { id: 17, supplierId: 8, name: 'Smartwatch V8', category: 'Acessórios', price: 799.0, imageUrl: 'https://picsum.photos/seed/smartwatch/400/300', imageHint: 'smartwatch', isPromo: false, rating: 4 },
   { id: 18, supplierId: 8, name: 'Cyber Ring', category: 'Acessórios', price: 450.0, imageUrl: 'https://picsum.photos/seed/cyberring/400/300', imageHint: 'smart ring', isPromo: false, rating: 5 },
-  { id: 22, supplierId: 12, name: 'Sneaker "Ghost"', category: 'Tênis', price: 1200.0, imageUrl: 'https://picsum.photos/seed/ghostsneaker/400/300', imageHint: 'white sneakers', isPromo: true, rating: 5 },
+  { id: 22, supplierId: 12, name: 'Sneaker "Ghost"', category: 'Calçados', price: 1200.0, imageUrl: 'https://picsum.photos/seed/ghostsneaker/400/300', imageHint: 'white sneakers', isPromo: true, rating: 5 },
   { id: 23, supplierId: 13, name: 'Relógio "Quantum"', category: 'Relógios', price: 3500.0, imageUrl: 'https://picsum.photos/seed/quantumwatch/400/300', imageHint: 'luxury watch', isPromo: false, rating: 5 },
+  { id: 24, supplierId: 14, name: 'Blazer de Linho Tech', category: 'Esporte Fino', price: 899.90, imageUrl: 'https://picsum.photos/seed/blazer/400/300', imageHint: 'linen blazer', isPromo: false, rating: 5 },
 ];
