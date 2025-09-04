@@ -21,7 +21,7 @@ export default function Home() {
           <div className="relative z-10 flex flex-col flex-grow items-center justify-center text-center p-4">
               <div className="relative w-full max-w-5xl animate-fade-in-up">
                  <Image
-                    src="https://i.imgur.com/RsiOhCF.png"
+                    src="https://i.imgur.com/w7NKPNM.png"
                     alt="Black Shoppe Personagem"
                     width={1200}
                     height={800}
@@ -58,4 +58,5 @@ export default function Home() {
     </div>
   );
 }
+
 
