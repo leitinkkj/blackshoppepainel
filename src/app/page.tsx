@@ -11,14 +11,14 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       <AppHeader />
       <main className="flex-1 flex flex-col w-full overflow-y-auto">
+        {/* Hero Section */}
         <div 
-          className="flex-1 w-full bg-cover bg-center bg-no-repeat bg-fixed relative flex flex-col"
+          className="w-full bg-cover bg-center bg-no-repeat relative flex flex-col items-center justify-center py-48"
           style={{ backgroundImage: "url('https://i.imgur.com/jzdvhJ2.png')" }}
         >
           <div className="absolute inset-0 bg-black/50 z-0"></div>
           
-          {/* Hero Section */}
-          <div className="relative z-10 flex flex-col flex-grow items-center justify-center p-4 space-y-8 text-center">
+          <div className="relative z-10 flex flex-col items-center justify-center p-4 space-y-8 text-center">
               <div className="animate-fade-in-up">
                   <h1 className="text-5xl md:text-7xl font-headline font-bold uppercase text-white neon-orange-text">
                       Bem-vindo à Black Shoppe
@@ -38,13 +38,13 @@ export default function Home() {
                   </Button>
               </Link>
           </div>
+        </div>
 
-          {/* Other Content */}
-          <div className="relative z-10 bg-background">
+        {/* Other Content */}
+        <div className="bg-background">
             <div className="w-full max-w-screen-2xl mx-auto">
               <HomePageContent />
             </div>
-          </div>
         </div>
       </main>
     </div>
