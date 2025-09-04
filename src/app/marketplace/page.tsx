@@ -7,6 +7,9 @@ import { CategoryGrid } from '@/components/black-shoppe/CategoryGrid';
 import { products, niches } from '@/lib/placeholder-data';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { ArrowRight } from 'lucide-react';
 
 // Função para embaralhar o array de produtos
 const shuffleArray = (array: any[]) => {
