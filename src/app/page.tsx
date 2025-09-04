@@ -19,7 +19,7 @@ export default function Home() {
           
           {/* Hero Section */}
           <div className="relative z-10 flex flex-col flex-grow items-center justify-center p-4 space-y-8">
-              <div className="group relative w-full max-w-lg animate-fade-in-up">
+              <div className="group relative w-full max-w-xl animate-fade-in-up">
                  <div className="relative w-full aspect-[3/4]">
                     <Image
                         src="https://i.imgur.com/BFcufSS.png"
