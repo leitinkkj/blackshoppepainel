@@ -2,8 +2,10 @@
 'use client';
 
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
+import { CategoryCarousel } from '@/components/black-shoppe/CategoryCarousel';
 import { ProductCarousel } from '@/components/black-shoppe/ProductCarousel';
 import { ProductGrid } from '@/components/black-shoppe/ProductGrid';
+import { ShowcaseCarousel } from '@/components/black-shoppe/ShowcaseCarousel';
 import { products } from '@/lib/placeholder-data';
 import { useEffect, useState } from 'react';
 
@@ -21,6 +23,13 @@ const shuffleArray = (array: any[]) => {
   return array;
 };
 
+const categoryImages = [
+    "https://i.imgur.com/sMpmxy2.png",
+    "https://i.imgur.com/3dnzYi0.png",
+    "https://i.imgur.com/iEjYjVY.png",
+    "https://i.imgur.com/dj1wdlF.png",
+    "https://i.imgur.com/W6X3eCv.png"
+];
 
 export default function MarketplacePage() {
     const [shuffledProducts, setShuffledProducts] = useState<typeof products>([]);
@@ -31,13 +40,33 @@ export default function MarketplacePage() {
     
     const premiumProducts = products.slice(0, 8);
     const otherProducts = shuffledProducts.filter(p => !premiumProducts.some(pp => pp.id === p.id));
+    const showcaseProducts = shuffledProducts.slice(0, 10);
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       <AppHeader />
-      <main className="flex-1 flex flex-col w-full overflow-y-auto py-12 md:py-16 space-y-12 md:space-y-16">
+      <main className="flex-1 flex flex-col w-full overflow-y-auto py-12 md:py-16 space-y-16 md:space-y-20">
+
+        {/* Categorias */}
+        <section className="space-y-6 animate-fade-in-up">
+            <div className="text-center px-4 md:px-8">
+                <h2 
+                    className="relative inline-block text-5xl md:text-7xl font-headline font-bold text-white glitch-text uppercase"
+                    data-text="CATEGORIAS"
+                >
+                    CATEGORIAS
+                </h2>
+            </div>
+            <CategoryCarousel images={categoryImages} />
+        </section>
+
+        {/* Vinheta de Produtos */}
+        <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+           <ShowcaseCarousel products={showcaseProducts} />
+        </section>
+
          {/* Produtos Premium */}
-        <section className="space-y-4 animate-fade-in-up">
+        <section className="space-y-4 animate-fade-in-up" style={{ animationDelay: '400ms' }}>
             <div className="px-4 md:px-8">
                 <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow">🔥 Produtos Premium 🔥</h2>
                 <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
@@ -48,7 +77,7 @@ export default function MarketplacePage() {
         </section>
 
         {/* Todos os Produtos */}
-        <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+        <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '600ms' }}>
             <div className="px-4 md:px-8">
                 <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow">Explore Todos os Produtos</h2>
                 <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
