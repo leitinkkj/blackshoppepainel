@@ -19,34 +19,32 @@ export default function Home() {
           
           {/* Hero Section */}
           <div className="relative z-10 flex flex-col flex-grow items-center justify-center text-center p-4">
-              <div className="flex flex-col items-center justify-center animate-fade-in-up">
-                <div className="relative w-full max-w-lg">
-                   <Image
-                      src="https://picsum.photos/seed/mascot-hero/800/800"
-                      alt="Black Shoppe Personagem"
-                      width={800}
-                      height={800}
-                      priority
-                      className="object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)] mask-image-gradient-subtle"
-                      data-ai-hint="futuristic mascot"
-                    />
-                </div>
+              <div className="relative w-full max-w-3xl animate-fade-in-up">
+                 <Image
+                    src="https://i.imgur.com/RsiOhCF.png"
+                    alt="Black Shoppe Personagem"
+                    width={1200}
+                    height={800}
+                    priority
+                    className="object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.7)]"
+                    data-ai-hint="futuristic character"
+                  />
+                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-full flex flex-col items-center gap-4">
+                     <p className="text-2xl md:text-3xl text-white font-light tracking-wider animate-fade-in-up" style={{animationDelay: '300ms', textShadow: '0 2px 4px rgba(0,0,0,0.5)'}}>
+                        ENTRE NO MARKETPLACE
+                    </p>
+                    <Link href="/marketplace" passHref>
+                        <Button 
+                            size="lg" 
+                            className="font-bold text-lg py-7 px-10 rounded-full bg-primary text-primary-foreground transition-all transform active:scale-95 hover:bg-primary/90 hover:neon-orange-box-shadow animate-fade-in-up"
+                            style={{animationDelay: '400ms'}}
+                        >
+                            Explorar o Marketplace
+                            <ArrowRight className="ml-2 w-6 h-6"/>
+                        </Button>
+                    </Link>
+                  </div>
               </div>
-
-              <p className="text-2xl md:text-3xl text-muted-foreground font-light tracking-wider mt-4 mb-8 animate-fade-in-up" style={{animationDelay: '300ms'}}>
-                  ENTRE NO MARKETPLACE
-              </p>
-
-              <Link href="/marketplace" passHref>
-                <Button 
-                    size="lg" 
-                    className="font-bold text-lg py-7 px-10 rounded-full bg-primary text-primary-foreground transition-all transform active:scale-95 hover:bg-primary/90 hover:neon-orange-box-shadow animate-fade-in-up"
-                    style={{animationDelay: '400ms'}}
-                >
-                    Explorar o Marketplace
-                    <ArrowRight className="ml-2 w-6 h-6"/>
-                </Button>
-              </Link>
           </div>
 
           {/* Other Content */}
@@ -60,3 +58,4 @@ export default function Home() {
     </div>
   );
 }
+
