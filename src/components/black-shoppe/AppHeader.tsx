@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
 import { CategoryBar } from "./CategoryBar";
 import { BlackShoppeLogo } from "./BlackShoppeLogo";
 import { ServicesMenu } from "./ServicesMenu";
-import { ThemeToggle } from "./ThemeToggle";
 
 export function AppHeader() {
   return (
@@ -40,7 +39,6 @@ export function AppHeader() {
           </div>
         </div>
         <div className="flex-1 flex items-center justify-end gap-2">
-            <ThemeToggle />
             <Button variant="ghost" size="icon" className="rounded-full">
               <Star className="h-5 w-5"/>
               <span className="sr-only">Favoritos</span>
