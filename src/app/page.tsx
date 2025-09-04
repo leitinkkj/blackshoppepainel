@@ -13,21 +13,22 @@ export default function Home() {
       <main className="flex-1 flex flex-col w-full overflow-y-auto">
         <div 
           className="flex-1 w-full bg-cover bg-center bg-no-repeat bg-fixed relative flex flex-col"
-          style={{ backgroundImage: "url('https://i.imgur.com/x1sPSXU.png')" }}
+          style={{ backgroundImage: "url('https://picsum.photos/seed/home-bg/1920/1080')" }}
         >
-          <div className="absolute inset-0 bg-black/20 z-0"></div>
+          <div className="absolute inset-0 bg-black/50 z-0"></div>
           
           {/* Hero Section */}
           <div className="relative z-10 flex flex-col flex-grow items-center justify-center text-center p-4">
               <div className="flex flex-col items-center justify-center animate-fade-in-up">
-                <div className="relative w-full max-w-5xl">
+                <div className="relative w-full max-w-lg">
                    <Image
-                      src="https://i.imgur.com/lNdlfqw.png"
+                      src="https://picsum.photos/seed/mascot-hero/800/800"
                       alt="Black Shoppe Personagem"
-                      width={1200}
+                      width={800}
                       height={800}
                       priority
                       className="object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)] mask-image-gradient-subtle"
+                      data-ai-hint="futuristic mascot"
                     />
                 </div>
               </div>
