@@ -41,8 +41,13 @@ export default function Home() {
         </div>
 
         {/* Other Content */}
-        <div className="w-full max-w-screen-2xl mx-auto">
-            <HomePageContent />
+        <div
+          className="relative w-full bg-center"
+          style={{ backgroundImage: "url('https://i.imgur.com/HlTsiin.png')" }}
+        >
+            <div className="w-full max-w-screen-2xl mx-auto bg-black/50">
+                <HomePageContent />
+            </div>
         </div>
       </main>
     </div>
