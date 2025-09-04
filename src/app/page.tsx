@@ -20,13 +20,13 @@ export default function Home() {
           {/* Hero Section */}
           <div className="relative z-10 flex flex-col flex-grow items-center justify-center p-4 space-y-8">
               <div className="group relative w-full max-w-lg animate-fade-in-up">
-                 <div className="relative w-full aspect-[3/4] bg-card rounded-2xl overflow-hidden shadow-2xl shadow-primary/20 border-2 border-primary/20">
+                 <div className="relative w-full aspect-[3/4]">
                     <Image
                         src="https://i.imgur.com/BFcufSS.png"
                         alt="Black Shoppe Personagem"
                         fill
                         priority
-                        className="object-cover object-top transition-transform duration-500 ease-in-out group-hover:scale-105"
+                        className="object-contain object-bottom drop-shadow-[0_10px_30px_rgba(255,106,0,0.2)] transition-transform duration-500 ease-in-out group-hover:scale-105"
                         data-ai-hint="futuristic character"
                       />
                  </div>
