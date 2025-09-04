@@ -37,7 +37,9 @@ export default function MarketplacePage() {
     const [shuffledProducts, setShuffledProducts] = useState<typeof products>([]);
 
     useEffect(() => {
-        setShuffledProducts(shuffleArray([...products]));
+        // Multiplica e embaralha os produtos para criar uma grade maior
+        const expandedProducts = Array(3).fill([...products]).flat();
+        setShuffledProducts(shuffleArray(expandedProducts));
     }, []);
     
     const showcaseProducts = shuffledProducts.slice(0, 10);
