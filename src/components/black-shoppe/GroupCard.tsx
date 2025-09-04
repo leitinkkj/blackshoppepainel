@@ -17,7 +17,7 @@ export function GroupCard({ group, isActive }: GroupCardProps) {
     <div
       className={cn(
         "relative aspect-[3/4] w-64 flex-shrink-0 overflow-hidden rounded-xl transition-all duration-500 ease-in-out cursor-pointer",
-        isActive ? "scale-100 opacity-100" : "scale-90 opacity-50 blur-sm"
+        isActive ? "scale-100 opacity-100" : "scale-90 opacity-60"
       )}
     >
       <Image

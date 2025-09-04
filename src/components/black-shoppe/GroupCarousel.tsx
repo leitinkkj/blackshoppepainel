@@ -52,7 +52,7 @@ export function GroupCarousel({ groups }: GroupCarouselProps) {
       >
         <CarouselContent className="-ml-4">
           {groups.map((group, index) => (
-            <CarouselItem key={index} className="pl-4 basis-[60%] md:basis-[40%] lg:basis-[25%]">
+            <CarouselItem key={index} className="pl-4 basis-[60%] md:basis-[40%] lg:basis-[30%] xl:basis-[25%]">
               <div className="p-1">
                 <GroupCard group={group} isActive={index === current}/>
               </div>
