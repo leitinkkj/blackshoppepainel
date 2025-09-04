@@ -97,17 +97,17 @@ const aulasMetodo6 = [
 ];
 
 const networkingGroups = [
-  { imageUrl: "https://imgur.com/cTnbDvv.png", members: 12500, likes: 2300 },
-  { imageUrl: "https://imgur.com/pKdzFW8.png", members: 8900, likes: 1800 },
-  { imageUrl: "https://imgur.com/s2RYUUB.png", members: 23800, likes: 4200 },
-  { imageUrl: "https://imgur.com/WjETyn0.png", members: 17200, likes: 3100 },
-  { imageUrl: "https://imgur.com/6aEiV04.png", members: 5600, likes: 1200 },
-  { imageUrl: "https://imgur.com/4MMk4PO.png", members: 9400, likes: 1900 },
-  { imageUrl: "https://imgur.com/vUOfqXD.png", members: 11200, likes: 2500 },
-  { imageUrl: "https://imgur.com/3LIrFnv.png", members: 7800, likes: 1500 },
-  { imageUrl: "https://imgur.com/a1gMIpz.png", members: 32000, likes: 5800 },
-  { imageUrl: "https://imgur.com/4B7grlV.png", members: 15500, likes: 2900 },
-  { imageUrl: "https://imgur.com/o6PSZwA.png", members: 4200, likes: 950 },
+  { imageUrl: "https://imgur.com/cTnbDvv.png", members: 12500, likes: 2300, whatsappLink: "https://chat.whatsapp.com/" },
+  { imageUrl: "https://imgur.com/pKdzFW8.png", members: 8900, likes: 1800, whatsappLink: "https://chat.whatsapp.com/" },
+  { imageUrl: "https://imgur.com/s2RYUUB.png", members: 23800, likes: 4200, whatsappLink: "https://chat.whatsapp.com/" },
+  { imageUrl: "https://imgur.com/WjETyn0.png", members: 17200, likes: 3100, whatsappLink: "https://chat.whatsapp.com/" },
+  { imageUrl: "https://imgur.com/6aEiV04.png", members: 5600, likes: 1200, whatsappLink: "https://chat.whatsapp.com/" },
+  { imageUrl: "https://imgur.com/4MMk4PO.png", members: 9400, likes: 1900, whatsappLink: "https://chat.whatsapp.com/" },
+  { imageUrl: "https://imgur.com/vUOfqXD.png", members: 11200, likes: 2500, whatsappLink: "https://chat.whatsapp.com/" },
+  { imageUrl: "https://imgur.com/3LIrFnv.png", members: 7800, likes: 1500, whatsappLink: "https://chat.whatsapp.com/" },
+  { imageUrl: "https://imgur.com/a1gMIpz.png", members: 32000, likes: 5800, whatsappLink: "https://chat.whatsapp.com/" },
+  { imageUrl: "https://imgur.com/4B7grlV.png", members: 15500, likes: 2900, whatsappLink: "https://chat.whatsapp.com/" },
+  { imageUrl: "https://imgur.com/o6PSZwA.png", members: 4200, likes: 950, whatsappLink: "https://chat.whatsapp.com/" },
 ];
 
 export function HomePageContent() {

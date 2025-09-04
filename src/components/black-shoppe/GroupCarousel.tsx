@@ -18,6 +18,7 @@ type Group = {
   imageUrl: string;
   members: number;
   likes: number;
+  whatsappLink?: string;
 }
 
 type GroupCarouselProps = {
