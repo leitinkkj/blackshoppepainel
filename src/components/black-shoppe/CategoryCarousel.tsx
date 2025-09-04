@@ -13,27 +13,27 @@ type CategoryCarouselProps = {
 };
 
 export function CategoryCarousel({ images }: CategoryCarouselProps) {
-  const [api, setApi] = React.useState<CarouselApi>()
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    align: 'center',
+    loop: true,
+    skipSnaps: false,
+  });
   const [current, setCurrent] = React.useState(0)
   
-  const scrollPrev = React.useCallback(() => api?.scrollPrev(), [api])
-  const scrollNext = React.useCallback(() => api?.scrollNext(), [api])
+  const scrollPrev = React.useCallback(() => emblaApi?.scrollPrev(), [emblaApi])
+  const scrollNext = React.useCallback(() => emblaApi?.scrollNext(), [emblaApi])
 
   React.useEffect(() => {
-    if (!api) return
-    setCurrent(api.selectedScrollSnap())
-    api.on("select", () => {
-      setCurrent(api.selectedScrollSnap())
+    if (!emblaApi) return
+    setCurrent(emblaApi.selectedScrollSnap())
+    emblaApi.on("select", () => {
+      setCurrent(emblaApi.selectedScrollSnap())
     })
-  }, [api])
+  }, [emblaApi])
 
   return (
     <div className="relative w-full flex flex-col items-center">
-      <div className="overflow-hidden w-full" ref={useEmblaCarousel({
-        align: 'center',
-        loop: true,
-        skipSnaps: false,
-      })[0]}>
+      <div className="overflow-hidden w-full" ref={emblaRef}>
         <div className="flex">
           {images.map((src, index) => (
             <div 
