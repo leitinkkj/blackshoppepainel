@@ -24,13 +24,13 @@ export function GroupCard({ group, isActive }: GroupCardProps) {
           isActive ? "scale-100 opacity-100 shadow-lg" : "scale-90 opacity-80"
         )}
       >
-        <div className="relative w-full h-2/3">
+        <div className="relative w-full h-full">
             <Image
               src={group.imageUrl}
               alt="Imagem do Grupo"
               fill
               sizes="256px"
-              className="object-cover group-hover:scale-105 transition-transform duration-300 rounded-t-xl"
+              className="object-cover group-hover:scale-105 transition-transform duration-300 rounded-xl"
             />
         </div>
         
