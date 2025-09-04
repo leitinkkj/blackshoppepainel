@@ -27,9 +27,9 @@ export function NicheCarousel({ niches }: NicheCarouselProps) {
         }}
         className="w-full"
       >
-        <CarouselContent className="-ml-4">
+        <CarouselContent className="-ml-2">
           {niches.map((niche, index) => (
-            <CarouselItem key={index} className="pl-4 basis-auto">
+            <CarouselItem key={index} className="pl-2 basis-auto">
               <div className="p-1">
                 <NicheCard niche={niche} />
               </div>
