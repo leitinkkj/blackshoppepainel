@@ -1,10 +1,10 @@
 
+"use client"
 import { Button } from "@/components/ui/button";
 import { products, niches } from "@/lib/placeholder-data";
-import { ChevronRight, Users } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Image from "next/image";
-import { ProductCarousel } from "./ProductCarousel";
-import { NicheCarousel } from "./NicheCarousel";
+import dynamic from 'next/dynamic'
 import {
   Carousel,
   CarouselContent,
@@ -13,7 +13,11 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { VideoCard } from "./VideoCard";
-import { GroupCarousel } from "./GroupCarousel";
+
+// Lazy load carousels
+const NicheCarousel = dynamic(() => import('./NicheCarousel').then(m => m.NicheCarousel), { ssr: false });
+const GroupCarousel = dynamic(() => import('./GroupCarousel').then(m => m.GroupCarousel), { ssr: false });
+const ProductCarousel = dynamic(() => import('./ProductCarousel').then(m => m.ProductCarousel), { ssr: false });
 
 
 const ProfileCard = ({ name, role, avatar }: { name: string; role: string; avatar: string }) => (
@@ -253,39 +257,6 @@ export function HomePageContent() {
         </div>
          <ProductCarousel products={products.filter(p => p.category === 'Eletrônicos').slice(0, 4).map(p => ({...p, price: p.price / 5, currency: 'USD'}))} />
       </section>
-      
-      {/* Grupos de Networking Antigo - Removido */}
-       <section className="space-y-6 hidden animate-fade-in-up" style={{ animationDelay: '800ms' }}>
-        <div className="px-4 md:px-8">
-            <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow">🤝 Networking Bombando</h2>
-            <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
-              Conecte-se com grupos ativos por nicho, troque contatos e feche negócios.
-            </p>
-        </div>
-        <div className="relative px-4 md:px-8">
-            <Carousel
-                opts={{
-                align: "start",
-                dragFree: true,
-                }}
-                className="w-full"
-            >
-                <CarouselContent className="-ml-4">
-                    <CarouselItem className="pl-4 basis-auto"><div className="bg-card/80 p-6 rounded-lg text-center flex flex-col items-center justify-center border border-white/10 w-72 flex-shrink-0"><Users className="w-10 h-10 text-primary" /><h3 className="font-headline text-xl mt-3">Eletrônicos Master</h3><p className="text-sm text-muted-foreground">12.500 membros</p></div></CarouselItem>
-                    <CarouselItem className="pl-4 basis-auto"><div className="bg-card/80 p-6 rounded-lg text-center flex flex-col items-center justify-center border border-white/10 w-72 flex-shrink-0"><Users className="w-10 h-10 text-primary" /><h3 className="font-headline text-xl mt-3">Vapor & Pods Brasil</h3><p className="text-sm text-muted-foreground">23.800 membros</p></div></CarouselItem>
-                    <CarouselItem className="pl-4 basis-auto"><div className="bg-card/80 p-6 rounded-lg text-center flex flex-col items-center justify-center border border-white/10 w-72 flex-shrink-0"><Users className="w-10 h-10 text-primary" /><h3 className="font-headline text-xl mt-3">Fashion Hub</h3><p className="text-sm text-muted-foreground">8.900 membros</p></div></CarouselItem>
-                    <CarouselItem className="pl-4 basis-auto"><div className="bg-card/80 p-6 rounded-lg text-center flex flex-col items-center justify-center border border-white/10 w-72 flex-shrink-0"><Users className="w-10 h-10 text-primary" /><h3 className="font-headline text-xl mt-3">Importa Club</h3><p className="text-sm text-muted-foreground">17.200 membros</p></div></CarouselItem>
-                </CarouselContent>
-                <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2" />
-                <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
-            </Carousel>
-        </div>
-        <div className="text-center mt-12 px-4 md:px-8">
-            <Button size="lg" className="font-bold bg-primary/10 text-primary border border-primary/50 transition-all transform active:scale-95 hover:bg-primary hover:text-primary-foreground hover:neon-orange-box-shadow">Ver todos os grupos <ChevronRight className="ml-2" /></Button>
-        </div>
-      </section>
     </div>
   );
 }
-
-    
