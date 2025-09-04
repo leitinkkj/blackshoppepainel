@@ -8,10 +8,11 @@ import { cn } from "@/lib/utils";
 import { CategoryBar } from "./CategoryBar";
 import { BlackShoppeLogo } from "./BlackShoppeLogo";
 import { ServicesMenu } from "./ServicesMenu";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function AppHeader() {
   return (
-    <header className="sticky top-0 z-40 flex flex-col border-b border-white/10 bg-background/80 shadow-sm backdrop-blur-md">
+    <header className="sticky top-0 z-40 flex flex-col border-b border-black/10 dark:border-white/10 bg-background/80 shadow-sm backdrop-blur-md">
       <div className="flex h-16 items-center gap-4 px-4 sm:px-6">
         <div className="flex-1 flex items-center justify-start gap-4">
             <ServicesMenu />
@@ -39,6 +40,7 @@ export function AppHeader() {
           </div>
         </div>
         <div className="flex-1 flex items-center justify-end gap-2">
+            <ThemeToggle />
             <Button variant="ghost" size="icon" className="rounded-full">
               <Star className="h-5 w-5"/>
               <span className="sr-only">Favoritos</span>

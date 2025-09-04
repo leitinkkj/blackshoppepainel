@@ -1,12 +1,17 @@
+
+"use client";
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { Inter, Oswald } from 'next/font/google'
+import { useTheme } from '@/hooks/use-theme';
 
-export const metadata: Metadata = {
-  title: 'BLACK SHOPPE',
-  description: 'A futuristic and impactful B2B marketplace.',
-};
+// Does not work with server components, but we need a client component to get the theme
+// export const metadata: Metadata = {
+//   title: 'BLACK SHOPPE',
+//   description: 'A futuristic and impactful B2B marketplace.',
+// };
 
 const inter = Inter({
   subsets: ['latin'],
@@ -19,14 +24,19 @@ const oswald = Oswald({
   variable: '--font-oswald',
 })
 
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { theme } = useTheme();
+
   return (
-    <html lang="en" className={`dark ${inter.variable} ${oswald.variable}`}>
+    <html lang="en" className={`${theme} ${inter.variable} ${oswald.variable}`}>
+       <head>
+        <title>BLACK SHOPPE</title>
+        <meta name="description" content="A futuristic and impactful B2B marketplace." />
+      </head>
       <body>
         {children}
         <Toaster />
