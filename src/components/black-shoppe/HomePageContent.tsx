@@ -113,32 +113,34 @@ const networkingGroups = [
 export function HomePageContent() {
 
   return (
-    <div className="flex-1 w-full space-y-12 md:space-y-16 py-12 md:py-16">
+    <div className="flex-1 w-full space-y-16 md:space-y-24 py-16 md:py-24">
       
       {/* GRUPOS NETWORKING DA BLACK SHOPPE */}
-      <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-        <div className="px-4 md:px-8">
-            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
+      <section className="space-y-8">
+        <div className="text-center px-4 md:px-8">
+            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text animate-fade-in-up">
                 GRUPOS NETWORKING DA BLACK SHOPPE
             </h1>
-            <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
+            <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
               Fornecedores, varejistas e atacadistas conversam entre si, compartilhando estratégias e oportunidades de mercado.
             </p>
         </div>
-        <GroupCarousel groups={networkingGroups} />
+        <div className="animate-fade-in-up" style={{ animationDelay: '400ms' }}>
+          <GroupCarousel groups={networkingGroups} />
+        </div>
       </section>
 
       {/* AULAS DA BLACK SHOPPE */}
-      <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '300ms' }}>
-        <div className="px-4 md:px-8">
-            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
+      <section className="space-y-8">
+        <div className="text-center px-4 md:px-8">
+            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text animate-fade-in-up">
                 AULAS DA BLACK SHOPPE
             </h1>
-            <p className="text-lg text-muted-foreground font-light tracking-wide max-w-2xl">
+            <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
                 Estratégias de marketing, vendas e branding para sua marca decolar.
             </p>
         </div>
-        <div className="relative">
+        <div className="relative animate-fade-in-up" style={{ animationDelay: '400ms' }}>
             <Carousel opts={{ align: "start", dragFree: true }} className="w-full">
                 <CarouselContent className="-ml-2">
                     {aulasBlackShoppe.map((aula, index) => (
@@ -158,16 +160,16 @@ export function HomePageContent() {
       </section>
 
       {/* AULAS DO MÉTODO 6 */}
-      <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '400ms' }}>
-        <div className="px-4 md:px-8">
-            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
+      <section className="space-y-8">
+        <div className="text-center px-4 md:px-8">
+            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text animate-fade-in-up">
                 O MÉTODO 6
             </h1>
-            <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
+            <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
                 A estratégia exclusiva da Black Shoppe que ensina você a virar fornecedor em menos de 4 meses, usando IAs e buscadores de promoção como suporte para alavancar seu estoque.
             </p>
         </div>
-        <div className="relative">
+        <div className="relative animate-fade-in-up" style={{ animationDelay: '400ms' }}>
             <Carousel opts={{ align: "start", dragFree: true }} className="w-full">
                 <CarouselContent className="-ml-2">
                     {aulasMetodo6.map((aula, index) => (
@@ -187,14 +189,14 @@ export function HomePageContent() {
       </section>
 
       {/* Frenteiros */}
-      <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '600ms' }}>
-        <div className="px-4 md:px-8">
-          <h2 className="text-3xl md:text-4xl font-headline font-bold mb-2 text-white soft-glow">🚛 Frenteiros Black Shoppe</h2>
-           <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
+      <section className="space-y-8">
+        <div className="text-center px-4 md:px-8">
+          <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow animate-fade-in-up">🚛 Frenteiros Black Shoppe</h2>
+           <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
             Eles são quem conectam você aos melhores negócios e trazem mercadorias direto para suas mãos.
           </p>
         </div>
-        <div className="relative px-4 md:px-8">
+        <div className="relative px-4 md:px-8 animate-fade-in-up" style={{ animationDelay: '400ms' }}>
             <Carousel
                 opts={{
                 align: "start",
@@ -213,22 +215,24 @@ export function HomePageContent() {
                 <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
             </Carousel>
         </div>
-        <div className="text-center px-4 md:px-8">
+        <div className="text-center px-4 md:px-8 animate-fade-in-up" style={{ animationDelay: '600ms' }}>
             <Button size="lg" className="font-bold bg-primary/10 text-primary border border-primary/50 transition-all transform active:scale-95 hover:bg-primary hover:text-primary-foreground hover:neon-orange-box-shadow">Ver todos os frenteiros <ChevronRight className="ml-2" /></Button>
         </div>
       </section>
 
       {/* Fornecedores Paraguay */}
-      <section className="space-y-4 animate-fade-in-up" style={{ animationDelay: '700ms' }}>
-        <div className="px-4 md:px-8">
+      <section className="space-y-8">
+        <div className="text-center px-4 md:px-8">
             <div>
-                <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow">💵 Fornecedores Paraguay</h2>
-                <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
+                <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow animate-fade-in-up">💵 Fornecedores Paraguay</h2>
+                <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
                   Produtos a preços extremamente baixos em dólar. Para retirar, conte com os frenteiros.
                 </p>
             </div>
         </div>
-         <ProductCarousel products={products.filter(p => p.category === 'Eletrônicos').slice(0, 4).map(p => ({...p, price: p.price / 5, currency: 'USD'}))} />
+         <div className="animate-fade-in-up" style={{ animationDelay: '400ms' }}>
+          <ProductCarousel products={products.filter(p => p.category === 'Eletrônicos').slice(0, 4).map(p => ({...p, price: p.price / 5, currency: 'USD'}))} />
+        </div>
       </section>
     </div>
   );
