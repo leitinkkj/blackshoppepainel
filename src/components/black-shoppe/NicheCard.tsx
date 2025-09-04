@@ -14,22 +14,16 @@ export function NicheCard({ niche }: NicheCardProps) {
   return (
     <Link href={`/nicho/${niche.slug}`} passHref>
       <div className={cn(
-        "group relative aspect-video overflow-hidden rounded-lg transition-all duration-300 ease-in-out w-64 flex-shrink-0 cursor-pointer",
-        "hover:scale-105 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/30"
+        "group relative aspect-[4/3] overflow-visible rounded-lg transition-all duration-300 ease-in-out w-64 flex-shrink-0 cursor-pointer",
+        "hover:scale-105 hover:-translate-y-1"
       )}>
         <Image
           src={niche.imageUrl}
           alt={niche.name}
           fill
           sizes="256px"
-          className="object-cover transition-transform duration-300 group-hover:scale-110"
+          className="object-contain transition-transform duration-300 group-hover:scale-110 drop-shadow-[0_0_15px_hsl(var(--primary)/0.7)]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-        <div className="absolute bottom-0 left-0 p-4">
-          <h3 className="font-headline text-2xl font-bold text-white uppercase neon-orange-text">
-            {niche.name}
-          </h3>
-        </div>
       </div>
     </Link>
   );
