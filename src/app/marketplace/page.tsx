@@ -2,9 +2,7 @@
 'use client';
 
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
-import { ProductCarousel } from '@/components/black-shoppe/ProductCarousel';
 import { ProductGrid } from '@/components/black-shoppe/ProductGrid';
-import { ShowcaseCarousel } from '@/components/black-shoppe/ShowcaseCarousel';
 import { CategoryGrid } from '@/components/black-shoppe/CategoryGrid';
 import { products } from '@/lib/placeholder-data';
 import { useEffect, useState } from 'react';
@@ -42,7 +40,6 @@ export default function MarketplacePage() {
         setShuffledProducts(shuffleArray(expandedProducts));
     }, []);
     
-    const showcaseProducts = shuffledProducts.slice(0, 10);
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
