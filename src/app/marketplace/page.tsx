@@ -4,7 +4,7 @@
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
 import { ProductGrid } from '@/components/black-shoppe/ProductGrid';
 import { CategoryGrid } from '@/components/black-shoppe/CategoryGrid';
-import { products } from '@/lib/placeholder-data';
+import { products, niches } from '@/lib/placeholder-data';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 
@@ -22,14 +22,18 @@ const shuffleArray = (array: any[]) => {
   return array;
 };
 
-const categoryImages = [
-    { title: "Enjoy With Earphone", imageUrl: "https://picsum.photos/seed/cat1/800/800", size: "large" as const, bgColor: "bg-gray-800" },
-    { title: "Best Gaming Console", imageUrl: "https://picsum.photos/seed/cat2/800/800", size: "large" as const, bgColor: "bg-gray-200" },
-    { title: "New Wear Gad", imageUrl: "https://picsum.photos/seed/cat3/400/300", size: "small" as const, bgColor: "bg-yellow-500" },
-    { title: "Trend Devices Laptop", imageUrl: "https://picsum.photos/seed/cat4/400/300", size: "small" as const, bgColor: "bg-red-500" },
-    { title: "Play Game Oculus", imageUrl: "https://picsum.photos/seed/cat5/400/300", size: "small" as const, bgColor: "bg-green-500" },
-    { title: "New Amazon Speaker", imageUrl: "https://picsum.photos/seed/cat6/400/300", size: "small" as const, bgColor: "bg-blue-500" }
-];
+const categoryImages = niches
+    .filter(niche => niche.imageUrl) // Filtra apenas nichos que têm imagem
+    .map((niche, index) => ({
+        title: niche.name,
+        imageUrl: niche.imageUrl!,
+        // Define o tamanho baseado no índice para ter variedade
+        size: (index < 2) ? "large" as const : "small" as const,
+        // Você pode querer adicionar lógicas de cores diferentes aqui
+        bgColor: `bg-card`
+    }))
+    .slice(0, 6); // Limita a 6 categorias para o grid
+
 
 export default function MarketplacePage() {
     const [shuffledProducts, setShuffledProducts] = useState<typeof products>([]);
