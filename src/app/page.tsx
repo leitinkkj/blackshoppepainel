@@ -19,19 +19,29 @@ export default function Home() {
           
           {/* Hero Section */}
           <div className="relative z-10 flex flex-col flex-grow items-center justify-center text-center p-4">
-              <div className="relative animate-fade-in-up mb-4 w-full max-w-4xl">
+              <div className="relative animate-fade-in-up w-full max-w-4xl h-64 md:h-96">
                 <Image
-                  src="https://i.imgur.com/a73pjj4.png"
+                  src="https://i.imgur.com/3iYqRXp.png"
                   alt="Black Shoppe Logo"
                   width={0}
                   height={0}
                   sizes="100vw"
                   priority
-                  className="h-auto w-full drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)] mask-image-gradient"
+                  className="h-auto w-full absolute bottom-0 left-0 drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)] mask-image-gradient"
+                />
+                 <Image
+                  src="https://i.imgur.com/YZAuNrG.png"
+                  alt="Black Shoppe Character"
+                  width={0}
+                  height={0}
+                  sizes="100vw"
+                  priority
+                  className="h-auto w-full absolute -bottom-8 left-0 drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)] mask-image-gradient-subtle animate-fade-in-up"
+                  style={{ animationDelay: '200ms' }}
                 />
               </div>
 
-              <p className="text-2xl md:text-3xl text-muted-foreground font-light tracking-wider -mt-8 mb-8 animate-fade-in-up" style={{animationDelay: '200ms'}}>
+              <p className="text-2xl md:text-3xl text-muted-foreground font-light tracking-wider mt-4 mb-8 animate-fade-in-up" style={{animationDelay: '300ms'}}>
                   ENTRE NO MARKETPLACE
               </p>
 

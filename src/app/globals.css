@@ -115,8 +115,12 @@
     animation-delay: 400ms;
   }
   .mask-image-gradient {
-    mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 60%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  }
+  .mask-image-gradient-subtle {
+    -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 60%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 60%, transparent 100%);
   }
 }
 
