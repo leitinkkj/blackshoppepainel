@@ -87,7 +87,7 @@
     color: hsl(var(--primary));
   }
   .dark .neon-orange-text {
-    text-shadow: 0 0 8px hsl(var(--primary)), 0 0 16px hsl(var(--primary) / 0.8), 0 0 24px hsl(var(--primary) / 0.5);
+    text-shadow: 0 0 8px hsl(var(--primary) / 0.8), 0 0 16px hsl(var(--primary) / 0.5);
   }
   .neon-orange-text-subtle {
     text-shadow: 0 0 6px hsl(var(--primary) / 0.8);
