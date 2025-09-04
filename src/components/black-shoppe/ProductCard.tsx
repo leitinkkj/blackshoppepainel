@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 
 type ProductCardProps = {
   product: Product & { currency?: string };
+  className?: string;
   variant?: 'default' | 'compact';
 };
 

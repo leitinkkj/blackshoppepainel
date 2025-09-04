@@ -8,6 +8,7 @@ import { ShowcaseCarousel } from '@/components/black-shoppe/ShowcaseCarousel';
 import { CategoryGrid } from '@/components/black-shoppe/CategoryGrid';
 import { products } from '@/lib/placeholder-data';
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 
 // Função para embaralhar o array de produtos
 const shuffleArray = (array: any[]) => {
@@ -59,10 +60,24 @@ export default function MarketplacePage() {
             <CategoryGrid categories={categoryImages} />
         </section>
 
-        {/* Vitrine de Produtos */}
-        <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-           <ShowcaseCarousel products={showcaseProducts} />
+        {/* Hero Section */}
+        <section className="px-4 md:px-8 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+            <div className="relative aspect-[16/6] w-full rounded-2xl overflow-hidden shadow-2xl shadow-primary/20">
+                <Image
+                    src="https://picsum.photos/seed/marketplace-hero/1600/600"
+                    alt="Marketplace Hero"
+                    fill
+                    className="object-cover"
+                    data-ai-hint="abstract technology"
+                />
+                <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
+                    <h2 className="text-5xl md:text-7xl font-headline font-bold text-white soft-glow text-center uppercase">
+                        Coleção <span className="neon-orange-text">CyberPunk</span>
+                    </h2>
+                </div>
+            </div>
         </section>
+
 
         {/* Todos os Produtos */}
         <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '600ms' }}>
