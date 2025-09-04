@@ -13,45 +13,34 @@ export default function Home() {
       <main className="flex-1 flex flex-col w-full overflow-y-auto">
         <div 
           className="flex-1 w-full bg-cover bg-center bg-no-repeat bg-fixed relative flex flex-col"
-          style={{ backgroundImage: "url('https://i.imgur.com/HlTsiin.png')" }}
+          style={{ backgroundImage: "url('https://i.imgur.com/jzdvhJ2.png')" }}
         >
           <div className="absolute inset-0 bg-black/50 z-0"></div>
           
           {/* Hero Section */}
-          <div className="relative z-10 flex flex-1 items-center justify-center p-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8 max-w-6xl w-full">
-                  <div className="relative w-full h-full min-h-[70vh] animate-fade-in-up">
-                     <Image
-                        src="https://i.imgur.com/BFcufSS.png"
-                        alt="Black Shoppe Personagem"
-                        fill
-                        priority
-                        className="object-contain object-bottom drop-shadow-[0_10px_30px_rgba(255,106,0,0.2)]"
-                        data-ai-hint="futuristic character"
-                      />
-                  </div>
-                  <div className="p-8 rounded-2xl glassmorphism border border-white/10 flex flex-col items-center gap-6 text-center animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-                      <h2 className="text-4xl md:text-5xl font-headline font-bold uppercase text-white neon-orange-text">
-                          Bem-vindo à Black Shoppe
-                      </h2>
-                      <p className="text-lg text-muted-foreground font-light tracking-wide">
-                          O futuro do B2B começa aqui. Conecte-se aos melhores fornecedores e produtos em um só lugar.
-                      </p>
-                      <Link href="/marketplace" passHref>
-                          <Button 
-                              size="lg" 
-                              className="font-bold text-lg w-full max-w-xs py-6 rounded-full bg-primary text-primary-foreground transition-all transform active:scale-95 hover:bg-primary/90 hover:neon-orange-box-shadow"
-                          >
-                              Entrar no Marketplace
-                              <ArrowRight className="ml-2 w-5 h-5"/>
-                          </Button>
-                      </Link>
-                  </div>
+          <div className="relative z-10 flex flex-col flex-grow items-center justify-center p-4 space-y-8 text-center">
+              <div className="animate-fade-in-up">
+                  <h1 className="text-5xl md:text-7xl font-headline font-bold uppercase text-white neon-orange-text">
+                      Bem-vindo à Black Shoppe
+                  </h1>
+                  <p className="mt-4 text-lg md:text-xl text-muted-foreground font-light tracking-wide max-w-2xl mx-auto">
+                      O futuro do B2B começa aqui.
+                  </p>
               </div>
+              <Link href="/marketplace" passHref>
+                  <Button 
+                      size="lg" 
+                      className="font-bold text-xl w-full max-w-xs py-7 rounded-full bg-primary text-primary-foreground transition-all transform active:scale-95 hover:bg-primary/90 hover:neon-orange-box-shadow animate-fade-in-up"
+                      style={{ animationDelay: '200ms' }}
+                  >
+                      Entrar no Marketplace
+                      <ArrowRight className="ml-2 w-6 h-6"/>
+                  </Button>
+              </Link>
           </div>
 
           {/* Other Content */}
-          <div className="relative z-10">
+          <div className="relative z-10 bg-background">
             <div className="w-full max-w-screen-2xl mx-auto">
               <HomePageContent />
             </div>
