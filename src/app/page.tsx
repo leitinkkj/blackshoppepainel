@@ -19,7 +19,7 @@ export default function Home() {
           
           {/* Hero Section */}
           <div className="relative z-10 flex flex-col flex-grow items-center justify-center text-center p-4">
-              <div className="relative animate-fade-in-up mb-4 w-full max-w-2xl">
+              <div className="relative animate-fade-in-up mb-4 w-full max-w-4xl">
                 <Image
                   src="https://i.imgur.com/a73pjj4.png"
                   alt="Black Shoppe Logo"
