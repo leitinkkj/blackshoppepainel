@@ -114,9 +114,9 @@ export function HomePageContent() {
     <div className="flex-1 w-full space-y-12 md:space-y-16 py-12 md:py-16">
       
       {/* CATEGORIAS */}
-      <section className="space-y-4">
+      <section className="space-y-4 animate-fade-in-up">
         <div className="px-4 md:px-8">
-            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
+            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text card-shine-effect">
                 Categorias
             </h1>
              <p className="text-lg text-muted-foreground font-light tracking-wide max-w-2xl">
@@ -127,9 +127,9 @@ export function HomePageContent() {
       </section>
 
       {/* GRUPOS NETWORKING DA BLACK SHOPPE */}
-      <section className="space-y-6">
+      <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
         <div className="px-4 md:px-8">
-            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
+            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text card-shine-effect">
                 GRUPOS NETWORKING DA BLACK SHOPPE
             </h1>
             <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
@@ -140,9 +140,9 @@ export function HomePageContent() {
       </section>
 
       {/* AULAS DA BLACK SHOPPE */}
-      <section className="space-y-6">
+      <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '300ms' }}>
         <div className="px-4 md:px-8">
-            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
+            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text card-shine-effect">
                 AULAS DA BLACK SHOPPE
             </h1>
             <p className="text-lg text-muted-foreground font-light tracking-wide max-w-2xl">
@@ -169,9 +169,9 @@ export function HomePageContent() {
       </section>
 
       {/* AULAS DO MÉTODO 6 */}
-      <section className="space-y-6">
+      <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '400ms' }}>
         <div className="px-4 md:px-8">
-            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
+            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text card-shine-effect">
                 O MÉTODO 6
             </h1>
             <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
@@ -199,7 +199,7 @@ export function HomePageContent() {
 
 
       {/* Produtos Premium */}
-      <section className="space-y-4">
+      <section className="space-y-4 animate-fade-in-up" style={{ animationDelay: '500ms' }}>
          <div className="px-4 md:px-8">
             <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow">🔥 Produtos Premium 🔥</h2>
             <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
@@ -210,7 +210,7 @@ export function HomePageContent() {
       </section>
 
       {/* Frenteiros */}
-      <section className="space-y-6">
+      <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '600ms' }}>
         <div className="px-4 md:px-8">
           <h2 className="text-3xl md:text-4xl font-headline font-bold mb-2 text-white soft-glow">🚛 Frenteiros Black Shoppe</h2>
            <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
@@ -242,7 +242,7 @@ export function HomePageContent() {
       </section>
 
       {/* Fornecedores Paraguay */}
-      <section className="space-y-4">
+      <section className="space-y-4 animate-fade-in-up" style={{ animationDelay: '700ms' }}>
         <div className="px-4 md:px-8">
             <div>
                 <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow">💵 Fornecedores Paraguay</h2>
@@ -255,7 +255,7 @@ export function HomePageContent() {
       </section>
       
       {/* Grupos de Networking Antigo - Removido */}
-       <section className="space-y-6 hidden">
+       <section className="space-y-6 hidden animate-fade-in-up" style={{ animationDelay: '800ms' }}>
         <div className="px-4 md:px-8">
             <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow">🤝 Networking Bombando</h2>
             <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
@@ -287,3 +287,5 @@ export function HomePageContent() {
     </div>
   );
 }
+
+    

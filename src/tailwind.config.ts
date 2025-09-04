@@ -1,5 +1,6 @@
 
 import type {Config} from 'tailwindcss';
+const plugin = require('tailwindcss/plugin')
 
 export default {
   darkMode: ['class'],
@@ -110,19 +111,39 @@ export default {
           '0%': { transform: 'translateX(0%)' },
           '100%': { transform: 'translateX(-50%)' },
         },
+        'shine': {
+          '0%': { backgroundPosition: '200% 0' },
+          '100%': { backgroundPosition: '-200% 0' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'fade-in-up': 'fade-in-up 0.4s cubic-bezier(0.21, 1.02, 0.73, 1) forwards',
+        'fade-in-up': 'fade-in-up 0.6s cubic-bezier(0.21, 1.02, 0.73, 1) both',
         'border-spin': 'border-spin 4s linear infinite',
         'slide-down-and-fade': 'slide-down-and-fade 280ms cubic-bezier(0.16, 1, 0.3, 1)',
         'slide-up-and-fade': 'slide-up-and-fade 280ms cubic-bezier(0.16, 1, 0.3, 1)',
         'slide-left-and-fade': 'slide-left-and-fade 280ms cubic-bezier(0.16, 1, 0.3, 1)',
         'slide-right-and-fade': 'slide-right-and-fade 280ms cubic-bezier(0.16, 1, 0.3, 1)',
         'marquee': 'marquee 40s linear infinite',
+        'shine': 'shine 5s linear infinite',
       },
     },
   },
-  plugins: [require('tailwindcss-animate'), require('tailwind-scrollbar-hide')],
+  plugins: [
+    require('tailwindcss-animate'), 
+    require('tailwind-scrollbar-hide'),
+    plugin(function({ matchUtilities, theme }: { matchUtilities: any, theme: any }) {
+      matchUtilities(
+        {
+          'animation-delay': (value: any) => ({
+            animationDelay: value,
+          }),
+        },
+        { values: theme('transitionDelay') }
+      )
+    }),
+  ],
 } satisfies Config;
+
+    
