@@ -8,11 +8,38 @@ import { cn } from "@/lib/utils";
 
 type ProductCardProps = {
   product: Product & { currency?: string };
-  className?: string;
+  variant?: 'default' | 'compact';
 };
 
-export function ProductCard({ product, className }: ProductCardProps) {
+export function ProductCard({ product, className, variant = 'default' }: ProductCardProps) {
   const currencySymbol = product.currency === 'USD' ? 'US$' : 'R$';
+  const isCompact = variant === 'compact';
+
+  if (isCompact) {
+    return (
+       <div className={cn(
+        "group relative overflow-hidden rounded-lg transition-all duration-300 ease-in-out w-48",
+        "bg-card/60 border border-transparent hover:border-primary/30 hover:shadow-lg",
+        className
+      )}>
+        <div className="relative mb-2 aspect-square w-full overflow-hidden rounded-md">
+            <Image
+                src={product.imageUrl}
+                alt={product.name}
+                fill
+                sizes="192px"
+                data-ai-hint={product.imageHint}
+                className="object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+        </div>
+        <div className="p-2">
+            <h3 className="font-headline text-sm font-bold text-foreground truncate">{product.name}</h3>
+            <p className="text-xs text-muted-foreground">{product.category}</p>
+            <p className="font-bold text-primary text-sm mt-1">{currencySymbol} {product.price.toFixed(2)}</p>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className={cn(

@@ -24,12 +24,12 @@ const shuffleArray = (array: any[]) => {
 };
 
 const categoryImages = [
-    { title: "Enjoy With Earphone", imageUrl: "https://i.imgur.com/sMpmxy2.png", size: "large", bgColor: "bg-gray-800" },
-    { title: "Best Gaming Console", imageUrl: "https://i.imgur.com/dj1wdlF.png", size: "large", bgColor: "bg-gray-200" },
-    { title: "New Wear Gad", imageUrl: "https://i.imgur.com/3dnzYi0.png", size: "small", bgColor: "bg-yellow-500" },
-    { title: "Trend Devices Laptop", imageUrl: "https://i.imgur.com/iEjYjVY.png", size: "small", bgColor: "bg-red-500" },
-    { title: "Play Game Oculus", imageUrl: "https://i.imgur.com/W6X3eCv.png", size: "small", bgColor: "bg-green-500" },
-    { title: "New Amazon Speaker", imageUrl: "https://i.imgur.com/sMpmxy2.png", size: "small", bgColor: "bg-blue-500" }
+    { title: "Enjoy With Earphone", imageUrl: "https://i.imgur.com/sMpmxy2.png", size: "large" as const, bgColor: "bg-gray-800" },
+    { title: "Best Gaming Console", imageUrl: "https://i.imgur.com/dj1wdlF.png", size: "large" as const, bgColor: "bg-gray-200" },
+    { title: "New Wear Gad", imageUrl: "https://i.imgur.com/3dnzYi0.png", size: "small" as const, bgColor: "bg-yellow-500" },
+    { title: "Trend Devices Laptop", imageUrl: "https://i.imgur.com/iEjYjVY.png", size: "small" as const, bgColor: "bg-red-500" },
+    { title: "Play Game Oculus", imageUrl: "https://i.imgur.com/W6X3eCv.png", size: "small" as const, bgColor: "bg-green-500" },
+    { title: "New Amazon Speaker", imageUrl: "https://i.imgur.com/sMpmxy2.png", size: "small" as const, bgColor: "bg-blue-500" }
 ];
 
 export default function MarketplacePage() {
@@ -59,7 +59,7 @@ export default function MarketplacePage() {
             <CategoryGrid categories={categoryImages} />
         </section>
 
-        {/* Vinheta de Produtos */}
+        {/* Vitrine de Produtos */}
         <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
            <ShowcaseCarousel products={showcaseProducts} />
         </section>

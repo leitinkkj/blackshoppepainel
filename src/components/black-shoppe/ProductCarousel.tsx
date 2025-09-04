@@ -16,11 +16,9 @@ import { cn } from "@/lib/utils"
 
 type ProductCarouselProps = {
   products: (Product & { currency?: string })[];
-  variant?: 'default' | 'compact';
 };
 
-export function ProductCarousel({ products, variant = 'default' }: ProductCarouselProps) {
-  const isCompact = variant === 'compact';
+export function ProductCarousel({ products }: ProductCarouselProps) {
   return (
     <div className="relative px-4 md:px-8">
       <Carousel
@@ -30,17 +28,11 @@ export function ProductCarousel({ products, variant = 'default' }: ProductCarous
         }}
         className="w-full"
       >
-        <CarouselContent className={cn(
-          !isCompact && "-ml-2 md:-ml-4",
-          isCompact && "-ml-1"
-          )}>
+        <CarouselContent className="-ml-1">
           {products.map((product, index) => (
-            <CarouselItem key={index} className={cn(
-              !isCompact && "pl-4 md:pl-6 basis-auto",
-              isCompact && "pl-2 basis-auto"
-            )}>
+            <CarouselItem key={index} className="pl-2 basis-auto">
               <div className="p-1">
-                <ProductCard product={{ ...product, id: index }} variant={variant} />
+                <ProductCard product={{ ...product, id: index }} variant="compact" />
               </div>
             </CarouselItem>
           ))}
