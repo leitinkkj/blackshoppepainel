@@ -119,7 +119,7 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'fade-in-up': 'fade-in-up 0.4s cubic-bezier(0.21, 1.02, 0.73, 1) both',
+        'fade-in-up': 'fade-in-up 0.4s cubic-bezier(0.21, 1.02, 0.73, 1) forwards',
         'border-spin': 'border-spin 4s linear infinite',
         'slide-down-and-fade': 'slide-down-and-fade 280ms cubic-bezier(0.16, 1, 0.3, 1)',
         'slide-up-and-fade': 'slide-up-and-fade 280ms cubic-bezier(0.16, 1, 0.3, 1)',
