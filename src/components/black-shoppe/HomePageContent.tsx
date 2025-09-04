@@ -13,11 +13,10 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { VideoCard } from "./VideoCard";
+import { ProductCarousel } from "./ProductCarousel";
 
 // Lazy load carousels
-const NicheCarousel = dynamic(() => import('./NicheCarousel').then(m => m.NicheCarousel), { ssr: false });
 const GroupCarousel = dynamic(() => import('./GroupCarousel').then(m => m.GroupCarousel), { ssr: false });
-const ProductCarousel = dynamic(() => import('./ProductCarousel').then(m => m.ProductCarousel), { ssr: false });
 
 
 const ProfileCard = ({ name, role, avatar }: { name: string; role: string; avatar: string }) => (
@@ -112,24 +111,10 @@ const networkingGroups = [
 ];
 
 export function HomePageContent() {
-  const nichesWithImages = niches.filter(niche => niche.imageUrl);
 
   return (
     <div className="flex-1 w-full space-y-12 md:space-y-16 py-12 md:py-16">
       
-      {/* CATEGORIAS */}
-      <section className="space-y-4 animate-fade-in-up">
-        <div className="px-4 md:px-8">
-            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
-                Categorias
-            </h1>
-             <p className="text-lg text-muted-foreground font-light tracking-wide max-w-2xl">
-                Explore os nichos mais lucrativos e encontre fornecedores exclusivos.
-            </p>
-        </div>
-        <NicheCarousel niches={nichesWithImages} />
-      </section>
-
       {/* GRUPOS NETWORKING DA BLACK SHOPPE */}
       <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
         <div className="px-4 md:px-8">
@@ -199,18 +184,6 @@ export function HomePageContent() {
                 <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2" />
             </Carousel>
         </div>
-      </section>
-
-
-      {/* Produtos Premium */}
-      <section className="space-y-4 animate-fade-in-up" style={{ animationDelay: '500ms' }}>
-         <div className="px-4 md:px-8">
-            <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow">🔥 Produtos Premium 🔥</h2>
-            <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
-                Os mais vendidos e desejados do mercado, escolhidos a dedo pela Black Shoppe.
-            </p>
-        </div>
-        <ProductCarousel products={products.slice(0, 8)} />
       </section>
 
       {/* Frenteiros */}
