@@ -2,10 +2,10 @@
 'use client';
 
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
-import { CategoryCarousel } from '@/components/black-shoppe/CategoryCarousel';
 import { ProductCarousel } from '@/components/black-shoppe/ProductCarousel';
 import { ProductGrid } from '@/components/black-shoppe/ProductGrid';
 import { ShowcaseCarousel } from '@/components/black-shoppe/ShowcaseCarousel';
+import { CategoryGrid } from '@/components/black-shoppe/CategoryGrid';
 import { products } from '@/lib/placeholder-data';
 import { useEffect, useState } from 'react';
 
@@ -24,11 +24,12 @@ const shuffleArray = (array: any[]) => {
 };
 
 const categoryImages = [
-    "https://i.imgur.com/sMpmxy2.png",
-    "https://i.imgur.com/3dnzYi0.png",
-    "https://i.imgur.com/iEjYjVY.png",
-    "https://i.imgur.com/dj1wdlF.png",
-    "https://i.imgur.com/W6X3eCv.png"
+    { title: "Enjoy With Earphone", imageUrl: "https://i.imgur.com/sMpmxy2.png", size: "large", bgColor: "bg-gray-800" },
+    { title: "New Wear Gad", imageUrl: "https://i.imgur.com/3dnzYi0.png", size: "small", bgColor: "bg-yellow-500" },
+    { title: "Trend Devices Laptop", imageUrl: "https://i.imgur.com/iEjYjVY.png", size: "small", bgColor: "bg-red-500" },
+    { title: "Best Gaming Console", imageUrl: "https://i.imgur.com/dj1wdlF.png", size: "large", bgColor: "bg-gray-200" },
+    { title: "Play Game Oculus", imageUrl: "https://i.imgur.com/W6X3eCv.png", size: "small", bgColor: "bg-green-500" },
+    { title: "New Amazon Speaker", imageUrl: "https://i.imgur.com/sMpmxy2.png", size: "small", bgColor: "bg-blue-500" }
 ];
 
 export default function MarketplacePage() {
@@ -57,7 +58,7 @@ export default function MarketplacePage() {
                     CATEGORIAS
                 </h2>
             </div>
-            <CategoryCarousel images={categoryImages} />
+            <CategoryGrid categories={categoryImages} />
         </section>
 
         {/* Vinheta de Produtos */}
