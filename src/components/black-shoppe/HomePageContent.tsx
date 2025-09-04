@@ -13,6 +13,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { VideoCard } from "./VideoCard";
+import { GroupCarousel } from "./GroupCarousel";
 
 
 const ProfileCard = ({ name, role, avatar }: { name: string; role: string; avatar: string }) => (
@@ -23,14 +24,6 @@ const ProfileCard = ({ name, role, avatar }: { name: string; role: string; avata
         </div>
         <h3 className="font-headline text-xl font-medium text-foreground">{name}</h3>
         <p className="text-sm text-muted-foreground">{role}</p>
-    </div>
-);
-
-const GroupCard = ({ name, members, icon }: { name: string, members: number, icon: React.ReactNode }) => (
-    <div className="bg-card/80 p-6 rounded-lg text-center flex flex-col items-center justify-center border border-white/10 w-72 flex-shrink-0">
-        {icon}
-        <h3 className="font-headline text-xl mt-3">{name}</h3>
-        <p className="text-sm text-muted-foreground">{members.toLocaleString('pt-BR')} membros</p>
     </div>
 );
 
@@ -100,6 +93,20 @@ const aulasMetodo6 = [
     }
 ];
 
+const networkingGroups = [
+  { imageUrl: "https://imgur.com/cTnbDvv.png", members: 12500, likes: 2300 },
+  { imageUrl: "https://imgur.com/pKdzFW8.png", members: 8900, likes: 1800 },
+  { imageUrl: "https://imgur.com/s2RYUUB.png", members: 23800, likes: 4200 },
+  { imageUrl: "https://imgur.com/WjETyn0.png", members: 17200, likes: 3100 },
+  { imageUrl: "https://imgur.com/6aEiV04.png", members: 5600, likes: 1200 },
+  { imageUrl: "https://imgur.com/4MMk4PO.png", members: 9400, likes: 1900 },
+  { imageUrl: "https://imgur.com/vUOfqXD.png", members: 11200, likes: 2500 },
+  { imageUrl: "https://imgur.com/3LIrFnv.png", members: 7800, likes: 1500 },
+  { imageUrl: "https://imgur.com/a1gMIpz.png", members: 32000, likes: 5800 },
+  { imageUrl: "https://imgur.com/4B7grlV.png", members: 15500, likes: 2900 },
+  { imageUrl: "https://imgur.com/o6PSZwA.png", members: 4200, likes: 950 },
+];
+
 export function HomePageContent() {
   const nichesWithImages = niches.filter(niche => niche.imageUrl);
 
@@ -117,6 +124,19 @@ export function HomePageContent() {
             </p>
         </div>
         <NicheCarousel niches={nichesWithImages} />
+      </section>
+
+      {/* GRUPOS NETWORKING DA BLACK SHOPPE */}
+      <section className="space-y-6">
+        <div className="px-4 md:px-8">
+            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
+                GRUPOS NETWORKING DA BLACK SHOPPE
+            </h1>
+            <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
+              Fornecedores, varejistas e atacadistas conversam entre si, compartilhando estratégias e oportunidades de mercado.
+            </p>
+        </div>
+        <GroupCarousel groups={networkingGroups} />
       </section>
 
       {/* AULAS DA BLACK SHOPPE */}
@@ -234,8 +254,8 @@ export function HomePageContent() {
          <ProductCarousel products={products.filter(p => p.category === 'Eletrônicos').slice(0, 4).map(p => ({...p, price: p.price / 5, currency: 'USD'}))} />
       </section>
       
-      {/* Grupos de Networking */}
-       <section className="space-y-6">
+      {/* Grupos de Networking Antigo - Removido */}
+       <section className="space-y-6 hidden">
         <div className="px-4 md:px-8">
             <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow">🤝 Networking Bombando</h2>
             <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
@@ -251,10 +271,10 @@ export function HomePageContent() {
                 className="w-full"
             >
                 <CarouselContent className="-ml-4">
-                    <CarouselItem className="pl-4 basis-auto"><GroupCard name="Eletrônicos Master" members={12500} icon={<Users className="w-10 h-10 text-primary" />} /></CarouselItem>
-                    <CarouselItem className="pl-4 basis-auto"><GroupCard name="Vapor & Pods Brasil" members={23800} icon={<Users className="w-10 h-10 text-primary" />} /></CarouselItem>
-                    <CarouselItem className="pl-4 basis-auto"><GroupCard name="Fashion Hub" members={8900} icon={<Users className="w-10 h-10 text-primary" />} /></CarouselItem>
-                    <CarouselItem className="pl-4 basis-auto"><GroupCard name="Importa Club" members={17200} icon={<Users className="w-10 h-10 text-primary" />} /></CarouselItem>
+                    <CarouselItem className="pl-4 basis-auto"><div className="bg-card/80 p-6 rounded-lg text-center flex flex-col items-center justify-center border border-white/10 w-72 flex-shrink-0"><Users className="w-10 h-10 text-primary" /><h3 className="font-headline text-xl mt-3">Eletrônicos Master</h3><p className="text-sm text-muted-foreground">12.500 membros</p></div></CarouselItem>
+                    <CarouselItem className="pl-4 basis-auto"><div className="bg-card/80 p-6 rounded-lg text-center flex flex-col items-center justify-center border border-white/10 w-72 flex-shrink-0"><Users className="w-10 h-10 text-primary" /><h3 className="font-headline text-xl mt-3">Vapor & Pods Brasil</h3><p className="text-sm text-muted-foreground">23.800 membros</p></div></CarouselItem>
+                    <CarouselItem className="pl-4 basis-auto"><div className="bg-card/80 p-6 rounded-lg text-center flex flex-col items-center justify-center border border-white/10 w-72 flex-shrink-0"><Users className="w-10 h-10 text-primary" /><h3 className="font-headline text-xl mt-3">Fashion Hub</h3><p className="text-sm text-muted-foreground">8.900 membros</p></div></CarouselItem>
+                    <CarouselItem className="pl-4 basis-auto"><div className="bg-card/80 p-6 rounded-lg text-center flex flex-col items-center justify-center border border-white/10 w-72 flex-shrink-0"><Users className="w-10 h-10 text-primary" /><h3 className="font-headline text-xl mt-3">Importa Club</h3><p className="text-sm text-muted-foreground">17.200 membros</p></div></CarouselItem>
                 </CarouselContent>
                 <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2" />
                 <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
