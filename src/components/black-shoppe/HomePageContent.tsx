@@ -116,7 +116,7 @@ export function HomePageContent() {
       {/* CATEGORIAS */}
       <section className="space-y-4 animate-fade-in-up">
         <div className="px-4 md:px-8">
-            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text card-shine-effect">
+            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
                 Categorias
             </h1>
              <p className="text-lg text-muted-foreground font-light tracking-wide max-w-2xl">
@@ -129,7 +129,7 @@ export function HomePageContent() {
       {/* GRUPOS NETWORKING DA BLACK SHOPPE */}
       <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
         <div className="px-4 md:px-8">
-            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text card-shine-effect">
+            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
                 GRUPOS NETWORKING DA BLACK SHOPPE
             </h1>
             <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
@@ -142,7 +142,7 @@ export function HomePageContent() {
       {/* AULAS DA BLACK SHOPPE */}
       <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '300ms' }}>
         <div className="px-4 md:px-8">
-            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text card-shine-effect">
+            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
                 AULAS DA BLACK SHOPPE
             </h1>
             <p className="text-lg text-muted-foreground font-light tracking-wide max-w-2xl">
@@ -171,7 +171,7 @@ export function HomePageContent() {
       {/* AULAS DO MÉTODO 6 */}
       <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '400ms' }}>
         <div className="px-4 md:px-8">
-            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text card-shine-effect">
+            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text">
                 O MÉTODO 6
             </h1>
             <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
