@@ -19,24 +19,27 @@ export default function Home() {
           
           {/* Hero Section */}
           <div className="relative z-10 flex flex-col flex-grow items-center justify-center text-center p-4">
-              <div className="relative animate-fade-in-up w-full max-w-4xl aspect-video min-h-[400px]">
-                <Image
-                  src="https://i.imgur.com/YZAuNrG.png"
-                  alt="Black Shoppe Character"
-                  fill
-                  sizes="100vw"
-                  priority
-                  className="object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)] mask-image-gradient-subtle animate-fade-in-up"
-                  style={{ animationDelay: '200ms' }}
-                />
-                 <Image
-                  src="https://i.imgur.com/3iYqRXp.png"
-                  alt="Black Shoppe Logo"
-                  fill
-                  sizes="100vw"
-                  priority
-                  className="object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)] mask-image-gradient"
-                />
+              <div className="flex flex-col items-center justify-center animate-fade-in-up">
+                <div className="relative w-full max-w-xl">
+                  <Image
+                    src="https://i.imgur.com/3iYqRXp.png"
+                    alt="Black Shoppe Logo"
+                    width={1000}
+                    height={300}
+                    priority
+                    className="object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)]"
+                  />
+                </div>
+                <div className="relative w-full max-w-md -mt-8 md:-mt-16">
+                  <Image
+                    src="https://i.imgur.com/YZAuNrG.png"
+                    alt="Black Shoppe Character"
+                    width={800}
+                    height={800}
+                    priority
+                    className="object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)] mask-image-gradient-subtle"
+                  />
+                </div>
               </div>
 
               <p className="text-2xl md:text-3xl text-muted-foreground font-light tracking-wider mt-4 mb-8 animate-fade-in-up" style={{animationDelay: '300ms'}}>
