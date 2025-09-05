@@ -29,68 +29,34 @@ const frenteiros = [
     { name: "Mariana Lima", role: "Importados Diversos", avatar: "https://picsum.photos/seed/frenteiro4/200/200" },
     { name: "Bruno Rocha", role: "Tecnologia e Vapes", avatar: "https://picsum.photos/seed/frenteiro5/200/200" },
 ];
-
-const aulasBlackShoppe = [
-    {
-      id: "aula-2",
-      slug: "copywriting-para-vendas",
-      title: "Copywriting para Vendas",
-      duration: "32:20",
-      thumbnail: "https://i.imgur.com/aew085y.png",
-    },
-    {
-      id: "aula-3",
-      slug: "trafego-pago-inteligente",
-      title: "Tráfego Pago Inteligente",
-      duration: "58:00",
-      thumbnail: "https://i.imgur.com/c9hbeGF.png",
-    },
-    {
-      id: "aula-4",
-      slug: "branding-e-identidade-visual",
-      title: "Branding e Identidade Visual",
-      duration: "28:45",
-      thumbnail: "https://i.imgur.com/IZx9rqa.png",
-    },
-    {
-      id: "aula-5",
-      slug: "destravando-o-instagram",
-      title: "Destravando o Instagram",
-      duration: "N/A",
-      thumbnail: "https://i.imgur.com/rVZC7BT.png",
-    },
-    {
-      id: "aula-6",
-      slug: "criacao-de-criativos",
-      title: "Criação de Criativos que Convertem",
-      duration: "N/A",
-      thumbnail: "https://i.imgur.com/iyl0dKB.png",
-    },
-];
   
 const aulasMetodo6 = [
     {
         id: "metodo-1",
         slug: "encontrando-fornecedores-lucrativos",
-        title: "Encontrando Fornecedores Lucrativos",
+        title: "Aula 1 – Encontrando Fornecedores Lucrativos",
+        description: "Como identificar fornecedores confiáveis no Brás, Paraguai e China.\nUso de buscadores de promoção e ferramentas online para descobrir ofertas escondidas.\nAvaliação de margem de lucro e qualidade do produto antes de comprar.",
         thumbnail: "https://picsum.photos/seed/metodo1/600/400",
     },
     {
         id: "metodo-2",
         slug: "automatizando-pesquisas-com-ias",
-        title: "Automatizando Pesquisas com IAs",
+        title: "Aula 2 – Automatizando Pesquisas com IAs",
+        description: "Como usar IAs para analisar tendências de mercado e produtos em alta.\nCriação de alertas automáticos para promoções e novos fornecedores.\nOtimização de tempo usando scripts e ferramentas inteligentes para rastrear preços.",
         thumbnail: "https://picsum.photos/seed/metodo2/600/400",
     },
     {
         id: "metodo-3",
         slug: "alavancando-estoque-e-vendas",
-        title: "Alavancando Estoque e Vendas",
+        title: "Aula 3 – Alavancando Estoque e Planejamento de Vendas",
+        description: "Estratégias de precificação rápida e inteligente para revenda.\nPlanejamento de estoque baseado em demanda e tendências de vendas.\nComo organizar logística e manter o fluxo de produtos sem risco de perda.",
         thumbnail: "https://picsum.photos/seed/metodo3/600/400",
     },
     {
         id: "metodo-4",
         slug: "estrategias-avancadas-de-venda",
-        title: "Estratégias Avançadas de Venda",
+        title: "Aula 4 – Estratégias Avançadas de Venda",
+        description: "Como cadastrar produtos rapidamente em marketplaces famosos e lojas próprias.\nTécnicas de marketing e tráfego para acelerar vendas de forma escalável.\nUso de anúncios pagos, Instagram, TikTok e redes sociais como suporte às vendas.",
         thumbnail: "https://picsum.photos/seed/metodo4/600/400",
     },
 ];
@@ -234,3 +200,5 @@ export function HomePageContent() {
     </div>
   );
 }
+
+    
