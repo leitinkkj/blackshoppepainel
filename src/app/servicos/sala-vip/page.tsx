@@ -64,7 +64,7 @@ export default function SalaVipPage() {
 
         <div className="relative z-10 flex flex-col items-center text-center w-full max-w-7xl">
             <div className="relative mb-8 animate-fade-in-up flex flex-col items-center">
-                <div className="relative w-48 h-48 md:w-56 md:h-56">
+                <div className="relative w-96 h-96 md:w-[448px] md:h-[448px]">
                      <Image 
                         src="https://i.imgur.com/GAivTbq.png"
                         fill
@@ -74,7 +74,7 @@ export default function SalaVipPage() {
                 </div>
                
                 <h1 
-                    className="-mt-12 md:-mt-16 text-6xl md:text-8xl font-headline font-bold uppercase text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500 animate-fade-in-up"
+                    className="-mt-24 md:-mt-32 text-6xl md:text-8xl font-headline font-bold uppercase text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500 animate-fade-in-up"
                     style={{ animationDelay: '100ms'}}
                 >
                     SALA VIP
