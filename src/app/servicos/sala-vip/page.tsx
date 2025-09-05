@@ -9,7 +9,7 @@ import Image from 'next/image';
 
 const FeatureCard = ({ icon: Icon, title, description, delay, tag }: { icon: React.ElementType, title: string, description: string, delay: number, tag?: string }) => (
     <div 
-        className="relative glassmorphism p-6 rounded-2xl border border-white/10 flex flex-col items-center text-center animate-fade-in-up h-full transition-all duration-300 hover:border-primary/50 hover:shadow-primary/20 hover:shadow-2xl"
+        className="relative group glassmorphism p-6 rounded-2xl border border-white/10 flex flex-col items-center text-center animate-fade-in-up h-full transition-all duration-300 hover:border-primary/50 hover:shadow-primary/20 hover:shadow-2xl"
         style={{ animationDelay: `${delay}ms`}}
     >
         {tag && (
@@ -49,18 +49,16 @@ export default function SalaVipPage() {
         className="flex-1 flex flex-col items-center p-4 md:p-8 w-full relative overflow-hidden"
       >
         {/* Background Effects */}
-        <div className="absolute inset-0 z-0">
-             <div 
-                className="absolute -inset-1/2 bg-grid-pattern opacity-5"
-             />
-             <div 
-                className="absolute top-0 left-0 w-1/2 h-1/2 bg-radial-gradient opacity-20"
-                style={{ '--gradient-color': 'hsl(var(--primary) / 0.5)' } as React.CSSProperties}
-            ></div>
-             <div 
-                className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-radial-gradient opacity-20"
-                style={{ '--gradient-color': 'hsl(210, 100%, 50%)' } as React.CSSProperties}
-            ></div>
+        <div 
+          className="absolute inset-0 bg-black/50 bg-blend-multiply"
+          style={{
+            backgroundImage: 'url(https://i.imgur.com/sTQSdvL.png)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+            zIndex: 0,
+          }}
+        >
              <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
         </div>
 
@@ -161,3 +159,5 @@ export default function SalaVipPage() {
     </div>
   );
 }
+
+    
