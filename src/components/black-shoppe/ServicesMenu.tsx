@@ -18,6 +18,7 @@ import {
   Search,
   Users,
   Swords,
+  Store,
 } from "lucide-react";
 import Link from "next/link";
 import { BlackShoppeLogo } from "./BlackShoppeLogo";
@@ -56,6 +57,12 @@ const services = [
   },
 ];
 
+const partnerService = {
+    name: "Seja um Parceiro",
+    href: "/servicos/seja-parceiro",
+    icon: Store,
+};
+
 export function ServicesMenu() {
   return (
     <Sheet>
@@ -92,6 +99,20 @@ export function ServicesMenu() {
               </Link>
             );
           })}
+        </div>
+        <Separator className="bg-white/10" />
+        <div className="p-6">
+             <Link href={partnerService.href} passHref>
+                <div className="group flex items-center justify-between p-3 rounded-lg bg-primary/10 hover:bg-primary/20 transition-colors duration-200 cursor-pointer border border-primary/20">
+                  <div className="flex items-center gap-4">
+                    <partnerService.icon className="w-6 h-6 text-primary" />
+                    <span className="font-headline text-lg text-primary soft-glow">
+                      {partnerService.name}
+                    </span>
+                  </div>
+                  <ChevronRight className="w-5 h-5 text-primary" />
+                </div>
+              </Link>
         </div>
       </SheetContent>
     </Sheet>
