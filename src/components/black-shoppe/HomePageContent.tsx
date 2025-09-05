@@ -202,20 +202,6 @@ export function HomePageContent() {
         </div>
       </section>
 
-      {/* Fornecedores Paraguay */}
-      <section className="space-y-8">
-        <div className="text-center px-4 md:px-8">
-            <div>
-                <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow animate-fade-in-up">💵 Fornecedores Paraguay</h2>
-                <p className="text-lg text-muted-foreground max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-                  Produtos a preços extremamente baixos em dólar. Para retirar, conte com os frenteiros.
-                </p>
-            </div>
-        </div>
-         <div className="animate-fade-in-up" style={{ animationDelay: '400ms' }}>
-          <ProductCarousel products={products.filter(p => p.category === 'Eletrônicos').slice(0, 4).map(p => ({...p, price: p.price / 5, currency: 'USD'}))} />
-        </div>
-      </section>
     </div>
   );
 }
