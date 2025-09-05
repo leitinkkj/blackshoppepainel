@@ -34,28 +34,28 @@ const aulasMetodo6 = [
     {
         id: "metodo-1",
         slug: "encontrando-fornecedores-lucrativos",
-        title: "Aula 1 – Encontrando Fornecedores Lucrativos",
+        title: "Encontrando Fornecedores Lucrativos",
         description: "Como identificar fornecedores confiáveis no Brás, Paraguai e China.\nUso de buscadores de promoção e ferramentas online para descobrir ofertas escondidas.\nAvaliação de margem de lucro e qualidade do produto antes de comprar.",
         thumbnail: "https://picsum.photos/seed/metodo1/600/400",
     },
     {
         id: "metodo-2",
         slug: "automatizando-pesquisas-com-ias",
-        title: "Aula 2 – Automatizando Pesquisas com IAs",
+        title: "Automatizando Pesquisas com IAs",
         description: "Como usar IAs para analisar tendências de mercado e produtos em alta.\nCriação de alertas automáticos para promoções e novos fornecedores.\nOtimização de tempo usando scripts e ferramentas inteligentes para rastrear preços.",
         thumbnail: "https://picsum.photos/seed/metodo2/600/400",
     },
     {
         id: "metodo-3",
         slug: "alavancando-estoque-e-vendas",
-        title: "Aula 3 – Alavancando Estoque e Planejamento de Vendas",
+        title: "Alavancando Estoque e Planejamento de Vendas",
         description: "Estratégias de precificação rápida e inteligente para revenda.\nPlanejamento de estoque baseado em demanda e tendências de vendas.\nComo organizar logística e manter o fluxo de produtos sem risco de perda.",
         thumbnail: "https://picsum.photos/seed/metodo3/600/400",
     },
     {
         id: "metodo-4",
         slug: "estrategias-avancadas-de-venda",
-        title: "Aula 4 – Estratégias Avançadas de Venda",
+        title: "Estratégias Avançadas de Venda",
         description: "Como cadastrar produtos rapidamente em marketplaces famosos e lojas próprias.\nTécnicas de marketing e tráfego para acelerar vendas de forma escalável.\nUso de anúncios pagos, Instagram, TikTok e redes sociais como suporte às vendas.",
         thumbnail: "https://picsum.photos/seed/metodo4/600/400",
     },
@@ -142,7 +142,7 @@ export function HomePageContent() {
                             <VideoCard
                                 title={aula.title}
                                 thumbnail={aula.thumbnail}
-                                href={`/servicos/aulas-black/${aula.slug}`}
+                                href={`/servicos/metodo-6`}
                             />
                         </CarouselItem>
                     ))}

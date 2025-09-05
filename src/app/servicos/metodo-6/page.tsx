@@ -18,7 +18,7 @@ const ModuleCard = ({ number, title, description, progress, isLocked, mascotPose
             </div>
         )}
         <div className="flex items-center justify-between mb-4">
-            <span className="font-headline text-primary text-xl">Aula {number}</span>
+            <span className="font-headline text-primary text-xl">Módulo {number}</span>
             {isLocked && <Lock className="w-5 h-5 text-muted-foreground" />}
         </div>
         <h3 className="font-headline text-2xl font-bold text-white mb-2">{title}</h3>
