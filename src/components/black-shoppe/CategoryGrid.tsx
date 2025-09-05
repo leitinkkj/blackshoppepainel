@@ -5,6 +5,7 @@ import { CategoryCard } from "./CategoryCard";
 
 type Category = {
     title: string;
+    slug: string;
     imageUrl: string;
     size: 'large' | 'small';
     bgColor: string;

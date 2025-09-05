@@ -31,6 +31,7 @@ const categoryImages = niches
   .filter(niche => niche.imageUrl)
   .map((niche, index) => ({
     title: niche.name,
+    slug: niche.slug,
     imageUrl: niche.imageUrl!,
     size: (index < 4) ? "large" as const : "small" as const, 
     bgColor: `bg-card`
