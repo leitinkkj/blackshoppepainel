@@ -38,10 +38,10 @@ const aulasBlackShoppe = [
     },
     {
       title: "Tráfego Pago Inteligente",
-      thumbnail: "https://i.imgur.com/FMFYgDB.png",
+      thumbnail: "https://i.imgur.com/c9hbeGF.png",
       duration: "58:00"
     },
-    {
+     {
         title: "Branding e Identidade Visual",
         thumbnail: "https://i.imgur.com/IZx9rqa.png",
         duration: "28:45"
