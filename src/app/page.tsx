@@ -26,20 +26,21 @@ export default function Home() {
         <div className="relative z-10 flex flex-col w-full">
             {/* Hero Section */}
             <div 
-              className="w-full relative flex flex-col items-center justify-center py-32"
+              className="w-full relative flex flex-col items-center justify-center py-24 md:py-32"
             >
               <div className="absolute inset-0 bg-black/50 z-0"></div>
               
               <div className="relative z-10 flex flex-col items-center justify-center p-4 text-center">
-                  <div className="relative animate-fade-in-up w-full max-w-6xl">
+                  <div className="relative animate-fade-in-up w-full max-w-sm md:max-w-6xl">
                       <Image 
                           src="https://i.imgur.com/BFcufSS.png"
                           alt="Faixa de Categorias"
                           width={1024}
                           height={87}
                           className="mx-auto"
+                          priority
                       />
-                      <div className="absolute -bottom-8 w-full flex justify-center">
+                      <div className="absolute -bottom-10 md:-bottom-8 w-full flex justify-center">
                           <Link href="/marketplace" passHref>
                               <Button 
                                   size="lg" 
@@ -56,7 +57,7 @@ export default function Home() {
             </div>
 
             {/* Other Content */}
-            <div className="relative w-full pt-16">
+            <div className="relative w-full pt-20 md:pt-16">
               <HomePageContent />
             </div>
         </div>
