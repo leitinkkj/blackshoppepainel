@@ -4,7 +4,7 @@
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { Crown, Users, Target, Wrench, ArrowRight, Video, MessageCircle, Zap, Palette, Flame } from 'lucide-react';
+import { Crown, Users, Target, Wrench, ArrowRight, Video, MessageCircle, Zap, Palette, Flame, Lock } from 'lucide-react';
 import Image from 'next/image';
 
 const FeatureCard = ({ icon: Icon, title, description, delay, tag }: { icon: React.ElementType, title: string, description: string, delay: number, tag?: string }) => (
@@ -149,10 +149,11 @@ export default function SalaVipPage() {
             <div className="mt-24 animate-fade-in-up" style={{ animationDelay: '900ms' }}>
                  <Button 
                     size="lg" 
-                    className="font-bold text-xl py-8 px-12 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-black shadow-[0_0_25px_#fBBF2480] transition-all transform hover:scale-105 active:scale-95 hover:shadow-[0_0_45px_#fBBF24]"
+                    disabled
+                    className="font-bold text-xl py-8 px-12 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-black shadow-[0_0_25px_#fBBF2480] transition-all transform disabled:opacity-70 disabled:cursor-not-allowed"
                 >
-                    Explorar Conteúdo VIP
-                    <ArrowRight className="ml-3 w-7 h-7"/>
+                    <Lock className="mr-3 w-7 h-7"/>
+                    Em Breve
                 </Button>
             </div>
         </div>
