@@ -14,21 +14,19 @@ import {
 } from "@/components/ui/carousel";
 import { VideoCard } from "./VideoCard";
 import { ProductCarousel } from "./ProductCarousel";
+import { FrenteiroCarousel } from "./FrenteiroCarousel";
 
 // Lazy load carousels
 const GroupCarousel = dynamic(() => import('./GroupCarousel').then(m => m.GroupCarousel), { ssr: false });
 
 
-const ProfileCard = ({ name, role, avatar }: { name: string; role: string; avatar: string }) => (
-    <div className="group relative flex flex-col items-center text-center p-6 bg-card/80 rounded-lg border border-white/10 transition-all duration-300 hover:bg-card hover:shadow-primary/20 w-60 flex-shrink-0">
-        <div className="relative h-24 w-24 rounded-full mb-4 border-2 border-primary/50 transition-all duration-300 group-hover:scale-110 group-hover:border-primary">
-            <div className="absolute top-1 right-1 h-3 w-3 rounded-full bg-green-500 border-2 border-background animate-pulse z-10" />
-            <Image src={avatar} alt={name} fill className="object-cover rounded-full" />
-        </div>
-        <h3 className="font-headline text-xl font-medium text-foreground">{name}</h3>
-        <p className="text-sm text-muted-foreground">{role}</p>
-    </div>
-);
+const frenteiros = [
+    { name: "Carlos Silva", role: "Especialista em Eletrônicos", avatar: "https://picsum.photos/seed/frenteiro1/200/200" },
+    { name: "Juliana Costa", role: "Moda e Acessórios", avatar: "https://picsum.photos/seed/frenteiro2/200/200" },
+    { name: "Ricardo Alves", role: "Cargas Pesadas", avatar: "https://picsum.photos/seed/frenteiro3/200/200" },
+    { name: "Mariana Lima", role: "Importados Diversos", avatar: "https://picsum.photos/seed/frenteiro4/200/200" },
+    { name: "Bruno Rocha", role: "Tecnologia e Vapes", avatar: "https://picsum.photos/seed/frenteiro5/200/200" },
+];
 
 const aulasBlackShoppe = [
     {
@@ -196,24 +194,8 @@ export function HomePageContent() {
             Eles são quem conectam você aos melhores negócios e trazem mercadorias direto para suas mãos.
           </p>
         </div>
-        <div className="relative px-4 md:px-8 animate-fade-in-up" style={{ animationDelay: '400ms' }}>
-            <Carousel
-                opts={{
-                align: "start",
-                dragFree: true,
-                }}
-                className="w-full"
-            >
-                <CarouselContent className="-ml-4">
-                    <CarouselItem className="pl-4 basis-auto"><ProfileCard name="Carlos Silva" role="Especialista em Eletrônicos" avatar="https://picsum.photos/seed/frenteiro1/200/200" /></CarouselItem>
-                    <CarouselItem className="pl-4 basis-auto"><ProfileCard name="Juliana Costa" role="Moda e Acessórios" avatar="https://picsum.photos/seed/frenteiro2/200/200" /></CarouselItem>
-                    <CarouselItem className="pl-4 basis-auto"><ProfileCard name="Ricardo Alves" role="Cargas Pesadas" avatar="https://picsum.photos/seed/frenteiro3/200/200" /></CarouselItem>
-                    <CarouselItem className="pl-4 basis-auto"><ProfileCard name="Mariana Lima" role="Importados Diversos" avatar="https://picsum.photos/seed/frenteiro4/200/200" /></CarouselItem>
-                    <CarouselItem className="pl-4 basis-auto"><ProfileCard name="Bruno Rocha" role="Tecnologia e Vapes" avatar="https://picsum.photos/seed/frenteiro5/200/200" /></CarouselItem>
-                </CarouselContent>
-                <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2" />
-                <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
-            </Carousel>
+        <div className="animate-fade-in-up" style={{ animationDelay: '400ms' }}>
+            <FrenteiroCarousel frenteiros={frenteiros} />
         </div>
         <div className="text-center px-4 md:px-8 animate-fade-in-up" style={{ animationDelay: '600ms' }}>
             <Button size="lg" className="font-bold bg-primary/10 text-primary border border-primary/50 transition-all transform active:scale-95 hover:bg-primary hover:text-primary-foreground hover:neon-orange-box-shadow">Ver todos os frenteiros <ChevronRight className="ml-2" /></Button>
