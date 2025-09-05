@@ -65,7 +65,7 @@ export default function SalaVipPage() {
         <div className="relative z-10 flex flex-col items-center text-center w-full max-w-7xl">
             <div className="relative mb-8 animate-fade-in-up flex flex-col items-center">
                 <Image 
-                    src="https://i.imgur.com/InDTaCa.png"
+                    src="https://i.imgur.com/GAivTbq.png"
                     width={150}
                     height={150}
                     alt="Mascote Black Shoppe Mentor"
@@ -159,5 +159,3 @@ export default function SalaVipPage() {
     </div>
   );
 }
-
-    
