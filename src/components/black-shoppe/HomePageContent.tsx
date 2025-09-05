@@ -32,11 +32,6 @@ const frenteiros = [
 
 const aulasBlackShoppe = [
     {
-      title: "Marketing de Influência",
-      thumbnail: "https://picsum.photos/seed/aula1/600/400",
-      duration: "45:10"
-    },
-    {
       title: "Copywriting para Vendas",
       thumbnail: "https://picsum.photos/seed/aula2/600/400",
       duration: "32:20"
