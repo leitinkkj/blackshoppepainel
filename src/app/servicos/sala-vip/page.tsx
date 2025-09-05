@@ -118,7 +118,7 @@ export default function SalaVipPage() {
                     <LessonCard title="Tráfego Pago Eficiente" description="Aprenda a rodar campanhas que convertem sem desperdiçar dinheiro." />
                     <LessonCard title="Criativos em Vídeo" description="Crie vídeos curtos e impactantes que vendem qualquer produto." />
                     <LessonCard title="Página de Vendas Matadora" description="Estruture uma página que quebra objeções e convence o cliente." />
-                    <Lesson_Card title="Precificação Estratégica" description="Técnicas para definir preços que maximizam seu lucro e competitividade." />
+                    <LessonCard title="Precificação Estratégica" description="Técnicas para definir preços que maximizam seu lucro e competitividade." />
                 </div>
 
                 {/* Grupos e Ofertas */}
@@ -158,8 +158,3 @@ export default function SalaVipPage() {
     </div>
   );
 }
-
-// Renomeei para evitar conflito de nome de variável, um erro comum em React.
-const Lesson_Card = LessonCard;
-
-    
