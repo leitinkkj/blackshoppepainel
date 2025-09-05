@@ -14,12 +14,12 @@ import {
 } from "@/components/ui/carousel";
 import { VideoCard } from "./VideoCard";
 import { ProductCarousel } from "./ProductCarousel";
-import { FrenteiroCarousel } from "./FrenteiroCarousel";
 import { ServiceCard } from "./ServiceCard";
 import { Bot, Search } from "lucide-react";
 
 // Lazy load carousels
 const GroupCarousel = dynamic(() => import('./GroupCarousel').then(m => m.GroupCarousel), { ssr: false });
+const FrenteiroCarousel = dynamic(() => import('./FrenteiroCarousel').then(m => m.FrenteiroCarousel), { ssr: false });
 
 
 const frenteiros = [
