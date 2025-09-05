@@ -10,7 +10,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
-import { ShowcaseCarousel } from '@/components/black-shoppe/ShowcaseCarousel';
+import { ImageCarousel } from '@/components/black-shoppe/ImageCarousel';
 
 // Função para embaralhar o array de produtos
 const shuffleArray = (array: any[]) => {
@@ -35,7 +35,13 @@ const categoryImages = niches
     bgColor: `bg-card`
   }));
 
-const showcaseProducts = products.filter(p => [2, 3, 6, 10, 11, 16, 18, 22, 23, 24].includes(p.id));
+const showcaseImages = products
+  .filter(p => [2, 3, 6, 10, 11, 16, 18, 22, 23, 24].includes(p.id))
+  .map(p => ({
+    src: p.imageUrl,
+    alt: p.name,
+    hint: p.imageHint,
+  }));
 
 
 export default function MarketplacePage() {
@@ -90,7 +96,9 @@ export default function MarketplacePage() {
                     Coleção <span className="neon-orange-text">CyberPunk</span>
                 </h2>
             </div>
-            <ShowcaseCarousel products={showcaseProducts} />
+            <div className="relative aspect-[16/6] w-full rounded-2xl overflow-hidden border-2 border-primary/30 shadow-[0_0_30px_hsl(var(--primary)/0.4)]">
+                <ImageCarousel images={showcaseImages} />
+            </div>
         </section>
 
 
