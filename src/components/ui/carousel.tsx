@@ -163,7 +163,6 @@ const CarouselContent = React.forwardRef<
         ref={ref}
         className={cn(
           "flex",
-          "scroll-snap-type-x-mandatory",
           orientation === "horizontal" ? "" : "flex-col",
           className
         )}
@@ -186,7 +185,7 @@ const CarouselItem = React.forwardRef<
       role="group"
       aria-roledescription="slide"
       className={cn(
-        "min-w-0 shrink-0 grow-0 basis-full scroll-snap-align-start",
+        "min-w-0 shrink-0 grow-0 basis-full",
         orientation === "horizontal" ? "pl-4" : "pt-4",
         className
       )}
@@ -208,7 +207,7 @@ const CarouselPrevious = React.forwardRef<
       variant={variant}
       size={size}
       className={cn(
-        "absolute h-12 w-12 rounded-full z-10 glassmorphism disabled:opacity-0 transition-all duration-300 hover:scale-105 hover:border-primary/50 hover:shadow-[0_0_15px_hsl(var(--primary)/0.5)]",
+        "absolute h-12 w-12 rounded-full z-10 group glassmorphism disabled:opacity-0 transition-all duration-300 hover:scale-105 hover:border-primary/50 hover:shadow-[0_0_15px_hsl(var(--primary)/0.5)]",
         orientation === "horizontal"
           ? "left-2 top-1/2 -translate-y-1/2"
           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -237,7 +236,7 @@ const CarouselNext = React.forwardRef<
       variant={variant}
       size={size}
       className={cn(
-        "absolute h-12 w-12 rounded-full z-10 glassmorphism disabled:opacity-0 transition-all duration-300 hover:scale-105 hover:border-primary/50 hover:shadow-[0_0_15px_hsl(var(--primary)/0.5)]",
+        "absolute h-12 w-12 rounded-full z-10 group glassmorphism disabled:opacity-0 transition-all duration-300 hover:scale-105 hover:border-primary/50 hover:shadow-[0_0_15px_hsl(var(--primary)/0.5)]",
         orientation === "horizontal"
           ? "right-2 top-1/2 -translate-y-1/2"
           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
