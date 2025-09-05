@@ -92,7 +92,7 @@ export const niches: Niche[] = [
     { name: "Automotivo", slug: "automotivo", iconName: 'Car', description: "Peças e acessórios para seu veículo." },
     { name: "Games", slug: "games", iconName: 'Gamepad2', description: "Consoles, jogos e acessórios para gamers." },
     { name: "Casa e Decoração", slug: "casa-decoracao", iconName: 'Home', description: "Tudo para deixar sua casa mais bonita e aconchegante." },
-    { name: "Brinquedos", slug: "brinquedos", iconName: 'ToyBrick', description: "Diversão para todas as idades.", imageUrl: "https://picsum.photos/seed/toys/800/600" },
+    { name: "Brinquedos", slug: "brinquedos", iconName: 'ToyBrick', description: "Diversão para todas as idades.", imageUrl: "https://i.imgur.com/K0WLTIM.png" },
     { name: "Fitness & Lazer", slug: "fitness-lazer", iconName: 'Ticket', description: "Equipamentos e acessórios para uma vida ativa e divertida." },
     { name: "Diversos", slug: "diversos", iconName: 'Sparkles', description: "Encontre produtos únicos e surpreendentes de todas as áreas." },
     { name: "Pods e Cigarros Eletronicos", slug: "pods-cigarros-eletronicos", iconName: 'Wind', description: "A maior variedade de pods e vapes do mercado.", imageUrl: "https://i.imgur.com/qQ7jKyA.png", isHot: true },
