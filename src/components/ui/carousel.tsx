@@ -208,7 +208,7 @@ const CarouselPrevious = React.forwardRef<
       variant={variant}
       size={size}
       className={cn(
-        "absolute h-10 w-10 rounded-full z-10 bg-background/50 backdrop-blur-sm hover:bg-primary/20 hover:text-primary-foreground disabled:opacity-0 transition-all",
+        "absolute h-12 w-12 rounded-full z-10 glassmorphism disabled:opacity-0 transition-all duration-300 hover:scale-105 hover:border-primary/50 hover:shadow-[0_0_15px_hsl(var(--primary)/0.5)]",
         orientation === "horizontal"
           ? "left-2 top-1/2 -translate-y-1/2"
           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -218,7 +218,7 @@ const CarouselPrevious = React.forwardRef<
       onClick={scrollPrev}
       {...props}
     >
-      <ArrowLeft className="h-5 w-5" />
+      <ArrowLeft className="h-6 w-6 text-foreground/80 group-hover:text-primary transition-colors" />
       <span className="sr-only">Previous slide</span>
     </Button>
   )
@@ -237,7 +237,7 @@ const CarouselNext = React.forwardRef<
       variant={variant}
       size={size}
       className={cn(
-        "absolute h-10 w-10 rounded-full z-10 bg-background/50 backdrop-blur-sm hover:bg-primary/20 hover:text-primary-foreground disabled:opacity-0 transition-all",
+        "absolute h-12 w-12 rounded-full z-10 glassmorphism disabled:opacity-0 transition-all duration-300 hover:scale-105 hover:border-primary/50 hover:shadow-[0_0_15px_hsl(var(--primary)/0.5)]",
         orientation === "horizontal"
           ? "right-2 top-1/2 -translate-y-1/2"
           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -247,7 +247,7 @@ const CarouselNext = React.forwardRef<
       onClick={scrollNext}
       {...props}
     >
-      <ArrowRight className="h-5 w-5" />
+      <ArrowRight className="h-6 w-6 text-foreground/80 group-hover:text-primary transition-colors" />
       <span className="sr-only">Next slide</span>
     </Button>
   )
