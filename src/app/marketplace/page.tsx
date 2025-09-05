@@ -11,6 +11,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import { ImageCarousel } from '@/components/black-shoppe/ImageCarousel';
+import { Pagination } from '@/components/ui/pagination';
 
 // Função para embaralhar o array de produtos
 const shuffleArray = (array: any[]) => {
@@ -43,21 +44,29 @@ const showcaseImages = products
     hint: p.imageHint,
   }));
 
+const PRODUCTS_PER_PAGE = 20;
 
 export default function MarketplacePage() {
-    const [shuffledProducts, setShuffledProducts] = useState<typeof products>([]);
+    const [allProducts, setAllProducts] = useState<typeof products>([]);
+    const [currentPage, setCurrentPage] = useState(1);
 
     useEffect(() => {
         // Multiplica e embaralha os produtos para criar uma grade maior
         const expandedProducts = Array(3).fill([...products]).flat();
-        setShuffledProducts(shuffleArray(expandedProducts));
+        setAllProducts(shuffleArray(expandedProducts));
     }, []);
+
+    const totalPages = Math.ceil(allProducts.length / PRODUCTS_PER_PAGE);
+    const currentProducts = allProducts.slice(
+        (currentPage - 1) * PRODUCTS_PER_PAGE,
+        currentPage * PRODUCTS_PER_PAGE
+    );
     
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       <AppHeader />
-      <main className="flex-1 flex flex-col w-full overflow-y-auto space-y-16 md:space-y-20">
+      <main className="flex-1 flex flex-col w-full overflow-y-auto space-y-16 md:space-y-20 pb-16">
         
         {/* Welcome Header */}
         <section className="relative w-full py-16 md:py-20 overflow-hidden">
@@ -111,8 +120,17 @@ export default function MarketplacePage() {
                 </p>
             </div>
             <div className="px-4 md:px-8">
-               <ProductGrid products={shuffledProducts} />
+               <ProductGrid products={currentProducts} />
             </div>
+             {totalPages > 1 && (
+                <div className="px-4 md:px-8 flex justify-center mt-8">
+                    <Pagination
+                        currentPage={currentPage}
+                        totalPages={totalPages}
+                        onPageChange={(page) => setCurrentPage(page)}
+                    />
+                </div>
+            )}
         </section>
       </main>
     </div>
