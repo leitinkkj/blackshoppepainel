@@ -19,9 +19,7 @@ export function VideoCard({ title, thumbnail, duration }: VideoCardProps) {
                 className="object-cover transition-transform duration-300 group-hover:scale-110"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-            <div className="absolute inset-0 flex items-center justify-center">
-                <PlayCircle className="w-16 h-16 text-white/70 transition-all duration-300 group-hover:text-white group-hover:scale-110 drop-shadow-[0_2px_10px_hsl(var(--primary)/0.5)]" />
-            </div>
+            
             <div className="absolute bottom-0 left-0 p-4 w-full">
                 <h3 className="font-headline text-xl text-white font-bold soft-glow truncate">{title}</h3>
             </div>
