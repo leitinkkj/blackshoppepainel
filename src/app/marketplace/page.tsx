@@ -27,11 +27,10 @@ const shuffleArray = (array: any[]) => {
 
 const categoryImages = niches
   .filter(niche => niche.imageUrl)
-  .slice(0, 10) // Limita a 10 categorias com imagem
   .map((niche, index) => ({
     title: niche.name,
     imageUrl: niche.imageUrl!,
-    size: (index < 4) ? "large" as const : "small" as const, // 4 grandes, 6 pequenas
+    size: (index < 4) ? "large" as const : "small" as const, 
     bgColor: `bg-card`
   }));
 
@@ -49,7 +48,24 @@ export default function MarketplacePage() {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       <AppHeader />
-      <main className="flex-1 flex flex-col w-full overflow-y-auto py-12 md:py-16 space-y-16 md:space-y-20">
+      <main className="flex-1 flex flex-col w-full overflow-y-auto space-y-16 md:space-y-20">
+        
+        {/* Welcome Header */}
+        <section className="relative w-full py-16 md:py-20 overflow-hidden">
+            <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
+            <div 
+                className="absolute inset-0 bg-radial-gradient"
+                style={{ '--gradient-color': 'hsl(var(--primary) / 0.15)' } as React.CSSProperties}
+            ></div>
+            <div className="relative z-10 flex flex-col items-center justify-center h-full p-4 sm:p-8 text-center">
+                <h1 className="text-4xl sm:text-5xl md:text-7xl font-headline font-bold uppercase neon-orange-text mb-4 animate-fade-in-up">
+                MARKETPLACE
+                </h1>
+                <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl animate-fade-in-up" style={{animationDelay: '200ms'}}>
+                Bem-vindo ao universo de oportunidades da Black Shoppe.
+                </p>
+            </div>
+        </section>
 
         {/* Categorias */}
         <section className="space-y-6 animate-fade-in-up">
