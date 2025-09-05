@@ -29,44 +29,70 @@ const frenteiros = [
     { name: "Mariana Lima", role: "Importados Diversos", avatar: "https://picsum.photos/seed/frenteiro4/200/200" },
     { name: "Bruno Rocha", role: "Tecnologia e Vapes", avatar: "https://picsum.photos/seed/frenteiro5/200/200" },
 ];
+
+const aulasBlackShoppe = [
+    {
+      id: "aula-2",
+      slug: "copywriting-para-vendas",
+      title: "Copywriting para Vendas",
+      duration: "32:20",
+      thumbnail: "https://i.imgur.com/aew085y.png",
+    },
+    {
+      id: "aula-3",
+      slug: "trafego-pago-inteligente",
+      title: "Tráfego Pago Inteligente",
+      duration: "58:00",
+      thumbnail: "https://i.imgur.com/c9hbeGF.png",
+    },
+    {
+      id: "aula-4",
+      slug: "branding-e-identidade-visual",
+      title: "Branding e Identidade Visual",
+      duration: "28:45",
+      thumbnail: "https://i.imgur.com/IZx9rqa.png",
+    },
+    {
+      id: "aula-5",
+      slug: "destravando-o-instagram",
+      title: "Destravando o Instagram",
+      duration: "N/A",
+      thumbnail: "https://i.imgur.com/rVZC7BT.png",
+    },
+    {
+      id: "aula-6",
+      slug: "criacao-de-criativos",
+      title: "Criação de Criativos que Convertem",
+      duration: "N/A",
+      thumbnail: "https://i.imgur.com/iyl0dKB.png",
+    },
+];
   
 const aulasMetodo6 = [
     {
         id: "metodo-1",
-        slug: "encontrando-fornecedores-com-ia",
-        title: "Encontrando Fornecedores com IA",
+        slug: "encontrando-fornecedores-lucrativos",
+        title: "Encontrando Fornecedores Lucrativos",
         thumbnail: "https://picsum.photos/seed/metodo1/600/400",
     },
     {
         id: "metodo-2",
-        slug: "escalabilidade-de-estoque-preditiva",
-        title: "Escalabilidade de Estoque Preditiva",
+        slug: "automatizando-pesquisas-com-ias",
+        title: "Automatizando Pesquisas com IAs",
         thumbnail: "https://picsum.photos/seed/metodo2/600/400",
     },
     {
         id: "metodo-3",
-        slug: "negociacao-automatizada-com-agentes-ia",
-        title: "Negociação Automatizada com Agentes IA",
+        slug: "alavancando-estoque-e-vendas",
+        title: "Alavancando Estoque e Vendas",
         thumbnail: "https://picsum.photos/seed/metodo3/600/400",
     },
     {
         id: "metodo-4",
-        slug: "buscadores-de-promocao-como-vantagem",
-        title: "Buscadores de Promoção como Vantagem",
+        slug: "estrategias-avancadas-de-venda",
+        title: "Estratégias Avançadas de Venda",
         thumbnail: "https://picsum.photos/seed/metodo4/600/400",
     },
-     {
-      id: "metodo-5",
-      slug: "funil-de-vendas-infalivel",
-      title: "Funil de Vendas Infalível",
-      thumbnail: "https://picsum.photos/seed/mkt4/600/400",
-    },
-    {
-      id: "metodo-6",
-      slug: "criando-uma-marca-forte",
-      title: "Criando uma Marca Forte",
-      thumbnail: "https://picsum.photos/seed/mkt5/600/400",
-    }
 ];
 
 const networkingGroups = [
@@ -150,7 +176,7 @@ export function HomePageContent() {
                             <VideoCard
                                 title={aula.title}
                                 thumbnail={aula.thumbnail}
-                                href={`/servicos/metodo-6/${aula.slug}`}
+                                href={`/servicos/metodo-6`}
                             />
                         </CarouselItem>
                     ))}

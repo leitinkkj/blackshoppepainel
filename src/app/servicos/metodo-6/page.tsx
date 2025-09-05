@@ -18,7 +18,7 @@ const ModuleCard = ({ number, title, description, progress, isLocked, mascotPose
             </div>
         )}
         <div className="flex items-center justify-between mb-4">
-            <span className="font-headline text-primary text-xl">Módulo {number}</span>
+            <span className="font-headline text-primary text-xl">Aula {number}</span>
             {isLocked && <Lock className="w-5 h-5 text-muted-foreground" />}
         </div>
         <h3 className="font-headline text-2xl font-bold text-white mb-2">{title}</h3>
@@ -26,7 +26,7 @@ const ModuleCard = ({ number, title, description, progress, isLocked, mascotPose
         <Progress value={progress} className="mb-6 h-2" />
         <Button className="w-full font-bold" disabled={isLocked}>
             {progress === 100 ? <CheckCircle className="mr-2"/> : <PlayCircle className="mr-2" />}
-            {progress === 100 ? 'Revisar Módulo' : 'Começar a Estudar'}
+            {progress === 100 ? 'Revisar Aula' : 'Começar a Estudar'}
         </Button>
     </div>
 )
@@ -53,11 +53,10 @@ export default function Metodo6Page() {
 
             <div className="w-full flex justify-center">
                 <div className="flex gap-8 pb-4 overflow-x-auto scrollbar-hide">
-                    <ModuleCard number={1} title="Mentalidade Empreendedora" description="Prepare sua mente para o sucesso." progress={100} isLocked={false} mascotPose="https://i.imgur.com/6SPCgVK.png" />
-                    <ModuleCard number={2} title="Identificando Oportunidades" description="Encontre os melhores nichos e produtos." progress={50} isLocked={false} />
-                    <ModuleCard number={3} title="Negociação com Fornecedores" description="Aprenda a conseguir os melhores preços." progress={0} isLocked={true} />
-                    <ModuleCard number={4} title="Logística e Importação" description="Domine o processo de trazer produtos." progress={0} isLocked={true} />
-                    <ModuleCard number={5} title="Marketing e Vendas" description="Escale seu negócio e venda mais." progress={0} isLocked={true} mascotPose="https://i.imgur.com/ivbGYOh.png" />
+                    <ModuleCard number={1} title="Encontrando Fornecedores Lucrativos" description="Identifique fornecedores confiáveis e avalie margens de lucro usando buscadores e ferramentas online." progress={100} isLocked={false} mascotPose="https://i.imgur.com/6SPCgVK.png" />
+                    <ModuleCard number={2} title="Automatizando Pesquisas com IAs" description="Use IAs para analisar tendências, criar alertas e rastrear preços, otimizando seu tempo." progress={50} isLocked={false} />
+                    <ModuleCard number={3} title="Alavancando Estoque e Vendas" description="Precificação inteligente, planejamento de estoque baseado em dados e logística eficiente." progress={0} isLocked={false} />
+                    <ModuleCard number={4} title="Estratégias Avançadas de Venda" description="Cadastre produtos em marketplaces, acelere vendas com tráfego pago e use as redes sociais a seu favor." progress={0} isLocked={false} mascotPose="https://i.imgur.com/ivbGYOh.png" />
                 </div>
             </div>
         </main>

@@ -1,6 +1,5 @@
 
 import Image from "next/image";
-import { PlayCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
