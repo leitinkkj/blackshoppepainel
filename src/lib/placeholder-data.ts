@@ -56,6 +56,26 @@ export type Product = {
   rating: number;
 };
 
+export type Course = {
+    id: string;
+    title: string;
+    slug: string;
+    description: string;
+    thumbnail: string;
+    instructor: {
+        name: string;
+        avatar: string;
+    };
+    modules: {
+        title: string;
+        lessons: {
+            title: string;
+            duration: string;
+            videoUrl: string;
+        }[];
+    }[];
+};
+
 export const iconMap = {
   Shirt,
   Gem,
@@ -130,4 +150,116 @@ export const products: Product[] = [
   { id: 22, supplierId: 12, name: 'Sneaker "Ghost"', category: 'Calçados', price: 1200.0, imageUrl: 'https://picsum.photos/seed/ghostsneaker/400/300', imageHint: 'white sneakers', isPromo: true, rating: 5 },
   { id: 23, supplierId: 13, name: 'Relógio "Quantum"', category: 'Relógios', price: 3500.0, imageUrl: 'https://picsum.photos/seed/quantumwatch/400/300', imageHint: 'luxury watch', isPromo: false, rating: 5 },
   { id: 24, supplierId: 14, name: 'Blazer de Linho Tech', category: 'Esporte Fino', price: 899.90, imageUrl: 'https://picsum.photos/seed/blazer/400/300', imageHint: 'linen blazer', isPromo: false, rating: 5 },
+];
+
+
+export const courses: Course[] = [
+    {
+      id: "course-1",
+      title: "Copywriting para Vendas",
+      slug: "copywriting-para-vendas",
+      description: "Aprenda técnicas de escrita persuasiva para anúncios, páginas de vendas e redes sociais que realmente convertem e vendem.",
+      thumbnail: "https://i.imgur.com/aew085y.png",
+      instructor: {
+        name: "Juliana Costa",
+        avatar: "https://picsum.photos/seed/frenteiro2/200/200"
+      },
+      modules: [
+        {
+          title: "Módulo 1: Fundamentos do Copywriting",
+          lessons: [
+            { title: "O que é Copywriting e por que é crucial?", duration: "08:15", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_1" },
+            { title: "Gatilhos Mentais: A Psicologia da Venda", duration: "12:30", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_2" },
+            { title: "Conhecendo seu Público-Alvo (Avatar)", duration: "11:55", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_3" },
+          ]
+        },
+        {
+          title: "Módulo 2: Escrevendo para Converter",
+          lessons: [
+            { title: "Títulos que Capturam a Atenção", duration: "10:05", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_4" },
+            { title: "A Estrutura de uma Copy Matadora", duration: "15:40", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_5" },
+          ]
+        }
+      ]
+    },
+    {
+      id: "course-2",
+      title: "Tráfego Pago Inteligente",
+      slug: "trafego-pago-inteligente",
+      description: "Domine as estratégias de anúncios pagos no Facebook, Instagram e TikTok. Aprenda sobre segmentação, otimização de ROI e crie campanhas de sucesso.",
+      thumbnail: "https://i.imgur.com/c9hbeGF.png",
+      instructor: {
+        name: "Carlos Silva",
+        avatar: "https://picsum.photos/seed/frenteiro1/200/200"
+      },
+      modules: [
+        {
+          title: "Módulo 1: Introdução ao Tráfego Pago",
+          lessons: [
+            { title: "O Ecossistema de Anúncios", duration: "09:20", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_6" },
+            { title: "Definindo Orçamento e Objetivos", duration: "14:00", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_7" },
+          ]
+        },
+      ]
+    },
+     {
+      id: "course-3",
+      title: "Branding e Identidade Visual",
+      slug: "branding-e-identidade-visual",
+      description: "Aprenda a construir uma marca forte, desde a criação do logotipo e paleta de cores até o posicionamento no mercado.",
+      thumbnail: "https://i.imgur.com/IZx9rqa.png",
+      instructor: {
+        name: "Mariana Lima",
+        avatar: "https://picsum.photos/seed/frenteiro4/200/200"
+      },
+      modules: [
+        {
+          title: "Módulo 1: Essência da Marca",
+          lessons: [
+            { title: "O que é Branding?", duration: "07:50", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_8" },
+            { title: "Definindo Missão, Visão e Valores", duration: "11:30", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_9" },
+          ]
+        }
+      ]
+    },
+     {
+      id: "course-4",
+      title: "Destravando o Instagram",
+      slug: "destravando-o-instagram",
+      description: "Descubra estratégias para crescer organicamente, engajar sua audiência e transformar seguidores em clientes no Instagram.",
+      thumbnail: "https://i.imgur.com/rVZC7BT.png",
+      instructor: {
+        name: "Bruno Rocha",
+        avatar: "https://picsum.photos/seed/frenteiro5/200/200"
+      },
+      modules: [
+        {
+            title: "Módulo 1: Fundamentos do Instagram",
+            lessons: [
+                { title: "Entendendo o Algoritmo", duration: "10:25", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_10" },
+                { title: "Perfil Otimizado para Vendas", duration: "13:10", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_11" },
+            ]
+        }
+      ]
+    },
+    {
+      id: "course-5",
+      title: "Criativos que Convertem",
+      slug: "criativos-que-convertem",
+      description: "Uma aula prática que ensina a criar imagens e vídeos para anúncios que geram vendas. Domine design, cores e copy visual.",
+      thumbnail: "https://i.imgur.com/iyl0dKB.png",
+      instructor: {
+        name: "Juliana Costa",
+        avatar: "https://picsum.photos/seed/frenteiro2/200/200"
+      },
+      modules: [
+        {
+            title: "Módulo 1: A Arte do Criativo",
+            lessons: [
+                { title: "Psicologia das Cores e Imagens", duration: "12:00", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_12" },
+                { title: "Ferramentas Essenciais (Canva, etc)", duration: "15:30", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_13" },
+            ]
+        }
+      ]
+    }
 ];

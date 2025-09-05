@@ -1,7 +1,7 @@
 
 "use client"
 import { Button } from "@/components/ui/button";
-import { products, niches } from "@/lib/placeholder-data";
+import { products, niches, courses } from "@/lib/placeholder-data";
 import { ChevronRight } from "lucide-react";
 import Image from "next/image";
 import dynamic from 'next/dynamic'
@@ -29,65 +29,43 @@ const frenteiros = [
     { name: "Mariana Lima", role: "Importados Diversos", avatar: "https://picsum.photos/seed/frenteiro4/200/200" },
     { name: "Bruno Rocha", role: "Tecnologia e Vapes", avatar: "https://picsum.photos/seed/frenteiro5/200/200" },
 ];
-
-const aulasBlackShoppe = [
-    {
-      title: "Copywriting para Vendas",
-      thumbnail: "https://i.imgur.com/aew085y.png",
-      duration: "32:20"
-    },
-    {
-      title: "Tráfego Pago Inteligente",
-      thumbnail: "https://i.imgur.com/c9hbeGF.png",
-      duration: "58:00"
-    },
-     {
-        title: "Branding e Identidade Visual",
-        thumbnail: "https://i.imgur.com/IZx9rqa.png",
-        duration: "28:45"
-    },
-     {
-      title: "Destravando o Instagram",
-      thumbnail: "https://i.imgur.com/rVZC7BT.png",
-      duration: "12:34"
-    },
-    {
-      title: "Criação de Criativos em Imagem que Convertem",
-      thumbnail: "https://i.imgur.com/iyl0dKB.png",
-      duration: "18:55"
-    }
-];
   
 const aulasMetodo6 = [
     {
+        id: "metodo-1",
+        slug: "encontrando-fornecedores-com-ia",
         title: "Encontrando Fornecedores com IA",
         thumbnail: "https://picsum.photos/seed/metodo1/600/400",
-        duration: "1:10:30"
     },
     {
+        id: "metodo-2",
+        slug: "escalabilidade-de-estoque-preditiva",
         title: "Escalabilidade de Estoque Preditiva",
         thumbnail: "https://picsum.photos/seed/metodo2/600/400",
-        duration: "48:15"
     },
     {
+        id: "metodo-3",
+        slug: "negociacao-automatizada-com-agentes-ia",
         title: "Negociação Automatizada com Agentes IA",
         thumbnail: "https://picsum.photos/seed/metodo3/600/400",
-        duration: "55:50"
     },
     {
+        id: "metodo-4",
+        slug: "buscadores-de-promocao-como-vantagem",
         title: "Buscadores de Promoção como Vantagem",
         thumbnail: "https://picsum.photos/seed/metodo4/600/400",
-        duration: "35:40"
     },
      {
+      id: "metodo-5",
+      slug: "funil-de-vendas-infalivel",
       title: "Funil de Vendas Infalível",
       thumbnail: "https://picsum.photos/seed/mkt4/600/400",
-      duration: "32:00"
     },
     {
+      id: "metodo-6",
+      slug: "criando-uma-marca-forte",
       title: "Criando uma Marca Forte",
       thumbnail: "https://picsum.photos/seed/mkt5/600/400",
-      duration: "21:40"
     }
 ];
 
@@ -138,12 +116,12 @@ export function HomePageContent() {
         <div className="relative animate-fade-in-up" style={{ animationDelay: '400ms' }}>
             <Carousel opts={{ align: "start", dragFree: true }} className="w-full">
                 <CarouselContent className="-ml-2">
-                    {aulasBlackShoppe.map((aula, index) => (
-                        <CarouselItem key={index} className="pl-4 basis-auto">
+                    {courses.map((course) => (
+                        <CarouselItem key={course.id} className="pl-4 basis-auto">
                             <VideoCard
-                                title={aula.title}
-                                thumbnail={aula.thumbnail}
-                                duration={aula.duration}
+                                title={course.title}
+                                thumbnail={course.thumbnail}
+                                href={`/servicos/aulas-black/${course.slug}`}
                             />
                         </CarouselItem>
                     ))}
@@ -167,12 +145,12 @@ export function HomePageContent() {
         <div className="relative animate-fade-in-up" style={{ animationDelay: '400ms' }}>
             <Carousel opts={{ align: "start", dragFree: true }} className="w-full">
                 <CarouselContent className="-ml-2">
-                    {aulasMetodo6.map((aula, index) => (
-                         <CarouselItem key={index} className="pl-4 basis-auto">
+                    {aulasMetodo6.map((aula) => (
+                         <CarouselItem key={aula.id} className="pl-4 basis-auto">
                             <VideoCard
                                 title={aula.title}
                                 thumbnail={aula.thumbnail}
-                                duration={aula.duration}
+                                href={`/servicos/metodo-6/${aula.slug}`}
                             />
                         </CarouselItem>
                     ))}
