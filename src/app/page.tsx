@@ -19,9 +19,6 @@ export default function Home() {
           
           <div className="relative z-10 flex flex-col items-center justify-center p-4 space-y-8 text-center">
               <div className="animate-fade-in-up">
-                  <h1 className="text-5xl md:text-7xl font-headline font-bold uppercase text-white neon-orange-text">
-                      Bem-vindo à Black Shoppe
-                  </h1>
                    <div className="mt-6 animate-fade-in-up" style={{ animationDelay: '100ms' }}>
                     <Image 
                         src="https://i.imgur.com/BFcufSS.png"
@@ -31,7 +28,7 @@ export default function Home() {
                         className="mx-auto"
                     />
                   </div>
-                  <p className="mt-6 text-lg md:text-xl text-muted-foreground font-light tracking-wide max-w-2xl mx-auto">
+                  <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
                       O futuro do B2B começa aqui.
                   </p>
               </div>
