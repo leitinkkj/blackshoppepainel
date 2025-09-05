@@ -33,27 +33,27 @@ const frenteiros = [
 const aulasBlackShoppe = [
     {
       title: "Copywriting para Vendas",
-      thumbnail: "https://picsum.photos/seed/aula2/600/400",
+      thumbnail: "https://i.imgur.com/aew085y.png",
       duration: "32:20"
     },
     {
       title: "Tráfego Pago Inteligente",
-      thumbnail: "https://picsum.photos/seed/aula3/600/400",
+      thumbnail: "https://i.imgur.com/FMFYgDB.png",
       duration: "58:00"
     },
     {
         title: "Branding e Identidade Visual",
-        thumbnail: "https://picsum.photos/seed/aula4/600/400",
+        thumbnail: "https://i.imgur.com/IZx9rqa.png",
         duration: "28:45"
     },
      {
       title: "Destravando o Instagram",
-      thumbnail: "https://picsum.photos/seed/mkt1/600/400",
+      thumbnail: "https://i.imgur.com/rVZC7BT.png",
       duration: "12:34"
     },
     {
-      title: "Anúncios no TikTok",
-      thumbnail: "https://picsum.photos/seed/mkt3/600/400",
+      title: "Criação de Criativos em Imagem que Convertem",
+      thumbnail: "https://i.imgur.com/iyl0dKB.png",
       duration: "18:55"
     }
 ];
