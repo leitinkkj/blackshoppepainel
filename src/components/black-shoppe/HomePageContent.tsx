@@ -15,7 +15,10 @@ import {
 import { VideoCard } from "./VideoCard";
 import { ProductCarousel } from "./ProductCarousel";
 import { ServiceCard } from "./ServiceCard";
-import { Bot, Search } from "lucide-react";
+import { Bot, Search, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
+import { Input } from "../ui/input";
 
 // Lazy load carousels
 const GroupCarousel = dynamic(() => import('./GroupCarousel').then(m => m.GroupCarousel), { ssr: false });
@@ -170,29 +173,64 @@ export function HomePageContent() {
       </section>
 
       {/* Ferramentas Black Shoppe */}
-      <section className="space-y-8">
-        <div className="text-center px-4 md:px-8">
-          <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow animate-fade-in-up">Ferramentas Black Shoppe</h2>
-           <p className="text-lg text-muted-foreground max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-            Serviços exclusivos para potencializar suas estratégias e maximizar seus resultados.
-          </p>
+      <section className="w-full max-w-7xl mx-auto px-4 md:px-8 space-y-12">
+        <div className="text-center">
+            <h2 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text animate-fade-in-up">
+                Nossas Ferramentas
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+                Serviços exclusivos para potencializar suas estratégias e maximizar seus resultados.
+            </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 px-4 md:px-8 max-w-5xl mx-auto">
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+            {/* Assistente Virtual Card */}
             <div className="animate-fade-in-up" style={{ animationDelay: '400ms' }}>
-                <ServiceCard 
-                    icon={Search}
-                    title="Buscador de Promoções"
-                    description="A rua dos maiores centros de comercialização na palma da sua mão. Encontre a melhor promoção em mais de 300 locais."
-                    href="/servicos/buscador-promocoes"
-                />
+                <Link href="/servicos/assistente-virtual" className="group h-full flex">
+                    <div className="relative glassmorphism rounded-2xl p-8 border border-white/10 flex flex-col flex-grow transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
+                        <div className="flex items-start gap-4 mb-4">
+                            <div className="p-3 rounded-full bg-primary/10 border-2 border-primary/30 shadow-[0_0_15px_hsl(var(--primary)/0.4)]">
+                                <Bot className="w-8 h-8 text-primary" />
+                            </div>
+                            <div>
+                                <h3 className="font-headline text-2xl font-bold text-white neon-orange-text-subtle">Assistente Virtual</h3>
+                                <p className="text-muted-foreground">Seu coach de IA para resolver qualquer problema em sua empresa.</p>
+                            </div>
+                        </div>
+                        
+                        <div className="flex-grow space-y-3 rounded-lg bg-black/20 p-4 border border-white/5">
+                            <p className="text-sm text-foreground">Como posso melhorar meu fluxo de caixa?</p>
+                            <p className="text-sm text-foreground p-3 rounded-lg bg-primary/10 text-right self-end w-fit ml-auto">Me dê ideias para uma campanha de marketing.</p>
+                             <p className="text-sm text-foreground">Qual a melhor forma de negociar com fornecedores?</p>
+                        </div>
+
+                        <div className="mt-6 flex items-center justify-between gap-4 rounded-full p-2 bg-input border border-border">
+                            <p className="text-sm text-muted-foreground ml-4">Comece com uma pergunta...</p>
+                            <Button size="icon" className="rounded-full bg-primary flex-shrink-0 neon-orange-box-shadow">
+                                <ArrowRight className="w-5 h-5" />
+                            </Button>
+                        </div>
+                    </div>
+                </Link>
             </div>
+
+            {/* Buscador de Promoções Card */}
             <div className="animate-fade-in-up" style={{ animationDelay: '600ms' }}>
-                <ServiceCard 
-                    icon={Bot}
-                    title="Assistente Virtual"
-                    description="Seu coach de IA para ajudar a resolver qualquer problema em sua empresa. Comece com uma pergunta ou escolha uma dica rápida."
-                    href="/servicos/assistente-virtual"
-                />
+                <Link href="/servicos/buscador-promocoes" className="group h-full flex">
+                    <div className="relative glassmorphism rounded-2xl p-8 border border-white/10 flex flex-col flex-grow justify-between text-center items-center transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
+                        <div className="p-4 rounded-full bg-primary/10 border-2 border-primary/30 shadow-[0_0_20px_hsl(var(--primary)/0.5)]">
+                            <Search className="w-12 h-12 text-primary" />
+                        </div>
+                        <div className="my-6">
+                            <h3 className="font-headline text-2xl font-bold text-white neon-orange-text-subtle">Buscador de Promoções</h3>
+                            <p className="text-muted-foreground mt-2 max-w-sm">A rua dos maiores centros de comercialização na palma da sua mão. Encontre a melhor promoção em mais de 300 locais.</p>
+                        </div>
+                        <Button className="w-full font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/50 transition-all transform group-hover:bg-primary group-hover:text-primary-foreground group-hover:neon-orange-box-shadow active:scale-95">
+                            Acessar Agora
+                            <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                        </Button>
+                    </div>
+                </Link>
             </div>
         </div>
       </section>
