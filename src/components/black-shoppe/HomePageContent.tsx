@@ -121,7 +121,7 @@ export function HomePageContent() {
             <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text animate-fade-in-up">
                 GRUPOS NETWORKING DA BLACK SHOPPE
             </h1>
-            <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
               Fornecedores, varejistas e atacadistas conversam entre si, compartilhando estratégias e oportunidades de mercado.
             </p>
         </div>
@@ -136,7 +136,7 @@ export function HomePageContent() {
             <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text animate-fade-in-up">
                 AULAS DA BLACK SHOPPE
             </h1>
-            <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
                 Estratégias de marketing, vendas e branding para sua marca decolar.
             </p>
         </div>
@@ -165,7 +165,7 @@ export function HomePageContent() {
             <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text animate-fade-in-up">
                 O MÉTODO 6
             </h1>
-            <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
                 A estratégia exclusiva da Black Shoppe que ensina você a virar fornecedor em menos de 4 meses, usando IAs e buscadores de promoção como suporte para alavancar seu estoque.
             </p>
         </div>
@@ -192,7 +192,7 @@ export function HomePageContent() {
       <section className="space-y-8">
         <div className="text-center px-4 md:px-8">
           <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow animate-fade-in-up">🚛 Frenteiros Black Shoppe</h2>
-           <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+           <p className="text-lg text-muted-foreground max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
             Eles são quem conectam você aos melhores negócios e trazem mercadorias direto para suas mãos.
           </p>
         </div>
@@ -225,7 +225,7 @@ export function HomePageContent() {
         <div className="text-center px-4 md:px-8">
             <div>
                 <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow animate-fade-in-up">💵 Fornecedores Paraguay</h2>
-                <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+                <p className="text-lg text-muted-foreground max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
                   Produtos a preços extremamente baixos em dólar. Para retirar, conte com os frenteiros.
                 </p>
             </div>
