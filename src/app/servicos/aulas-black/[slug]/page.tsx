@@ -23,6 +23,7 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
 
   const totalLessons = course.modules.reduce((acc, module) => acc + module.lessons.length, 0);
   const completedLessons = 5; // Exemplo estático
+  const defaultAccordionValue = course.modules.map((_, index) => `item-${index}`);
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
@@ -74,7 +75,7 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
                 </div>
             </div>
             <div className="flex-1 overflow-y-auto">
-                 <Accordion type="single" collapsible defaultValue="item-0" className="w-full">
+                 <Accordion type="multiple" defaultValue={defaultAccordionValue} className="w-full">
                     {course.modules.map((module, moduleIndex) => (
                         <AccordionItem value={`item-${moduleIndex}`} key={moduleIndex} className="border-b-white/10">
                             <AccordionTrigger className="px-6 py-4 text-base font-bold hover:no-underline hover:bg-white/5">
