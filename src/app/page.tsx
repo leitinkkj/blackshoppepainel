@@ -31,7 +31,7 @@ export default function Home() {
               <div className="absolute inset-0 bg-black/50 z-0"></div>
               
               <div className="relative z-10 flex flex-col items-center justify-center p-4 text-center">
-                  <div className="relative animate-fade-in-up w-full max-w-4xl">
+                  <div className="relative animate-fade-in-up w-full max-w-6xl">
                       <Image 
                           src="https://i.imgur.com/BFcufSS.png"
                           alt="Faixa de Categorias"
