@@ -15,6 +15,8 @@ import {
 import { VideoCard } from "./VideoCard";
 import { ProductCarousel } from "./ProductCarousel";
 import { FrenteiroCarousel } from "./FrenteiroCarousel";
+import { ServiceCard } from "./ServiceCard";
+import { Bot, Search } from "lucide-react";
 
 // Lazy load carousels
 const GroupCarousel = dynamic(() => import('./GroupCarousel').then(m => m.GroupCarousel), { ssr: false });
@@ -199,6 +201,34 @@ export function HomePageContent() {
         </div>
         <div className="text-center px-4 md:px-8 animate-fade-in-up" style={{ animationDelay: '600ms' }}>
             <Button size="lg" className="font-bold bg-primary/10 text-primary border border-primary/50 transition-all transform active:scale-95 hover:bg-primary hover:text-primary-foreground hover:neon-orange-box-shadow">Ver todos os frenteiros <ChevronRight className="ml-2" /></Button>
+        </div>
+      </section>
+
+      {/* Ferramentas Black Shoppe */}
+      <section className="space-y-8">
+        <div className="text-center px-4 md:px-8">
+          <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow animate-fade-in-up">Ferramentas Black Shoppe</h2>
+           <p className="text-lg text-muted-foreground max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+            Serviços exclusivos para potencializar suas estratégias e maximizar seus resultados.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 px-4 md:px-8 max-w-5xl mx-auto">
+            <div className="animate-fade-in-up" style={{ animationDelay: '400ms' }}>
+                <ServiceCard 
+                    icon={Search}
+                    title="Buscador de Promoções"
+                    description="A rua dos maiores centros de comercialização na palma da sua mão. Encontre a melhor promoção em mais de 300 locais."
+                    href="/servicos/buscador-promocoes"
+                />
+            </div>
+            <div className="animate-fade-in-up" style={{ animationDelay: '600ms' }}>
+                <ServiceCard 
+                    icon={Bot}
+                    title="Assistente Virtual"
+                    description="Seu coach de IA para ajudar a resolver qualquer problema em sua empresa. Comece com uma pergunta ou escolha uma dica rápida."
+                    href="/servicos/assistente-virtual"
+                />
+            </div>
         </div>
       </section>
 
