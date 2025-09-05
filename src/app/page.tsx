@@ -23,7 +23,16 @@ export default function Home() {
                   <h1 className="text-5xl md:text-7xl font-headline font-bold uppercase text-white neon-orange-text">
                       Bem-vindo à Black Shoppe
                   </h1>
-                  <p className="mt-4 text-lg md:text-xl text-muted-foreground font-light tracking-wide max-w-2xl mx-auto">
+                   <div className="mt-6 animate-fade-in-up" style={{ animationDelay: '100ms' }}>
+                    <Image 
+                        src="https://i.imgur.com/BFcufSS.png"
+                        alt="Faixa de Categorias"
+                        width={800}
+                        height={68}
+                        className="mx-auto"
+                    />
+                  </div>
+                  <p className="mt-6 text-lg md:text-xl text-muted-foreground font-light tracking-wide max-w-2xl mx-auto">
                       O futuro do B2B começa aqui.
                   </p>
               </div>
@@ -42,7 +51,7 @@ export default function Home() {
 
         {/* Other Content */}
         <div
-          className="relative w-full bg-center"
+          className="relative w-full bg-center bg-no-repeat"
           style={{ backgroundImage: "url('https://i.imgur.com/HlTsiin.png')" }}
         >
             <div className="w-full max-w-screen-2xl mx-auto bg-black/50">
