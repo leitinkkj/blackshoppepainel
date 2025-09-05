@@ -26,14 +26,14 @@ const shuffleArray = (array: any[]) => {
 };
 
 const categoryImages = niches
-    .filter(niche => niche.imageUrl) // Filtra apenas nichos que têm imagem
-    .map((niche, index) => ({
-        title: niche.name,
-        imageUrl: niche.imageUrl!,
-        // Define o tamanho baseado no índice para ter variedade (4 grandes, resto pequeno)
-        size: (index < 4) ? "large" as const : "small" as const,
-        bgColor: `bg-card`
-    }));
+  .filter(niche => niche.imageUrl)
+  .slice(0, 10) // Limita a 10 categorias com imagem
+  .map((niche, index) => ({
+    title: niche.name,
+    imageUrl: niche.imageUrl!,
+    size: (index < 4) ? "large" as const : "small" as const, // 4 grandes, 6 pequenas
+    bgColor: `bg-card`
+  }));
 
 
 export default function MarketplacePage() {
