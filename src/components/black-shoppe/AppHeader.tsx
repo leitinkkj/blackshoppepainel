@@ -9,12 +9,14 @@ import { CategoryBar } from "./CategoryBar";
 import { BlackShoppeLogo } from "./BlackShoppeLogo";
 import { ServicesMenu } from "./ServicesMenu";
 import { ThemeToggle } from "../ThemeToggle";
+import { BackButton } from "./BackButton";
 
 export function AppHeader() {
   return (
     <header className="sticky top-0 z-40 flex flex-col border-b border-black/10 dark:border-white/10 bg-background/80 shadow-sm">
       <div className="flex h-16 items-center gap-4 px-4 sm:px-6">
         <div className="flex-1 flex items-center justify-start gap-4">
+            <BackButton />
             <ServicesMenu />
             <BlackShoppeLogo />
         </div>
