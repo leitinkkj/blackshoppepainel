@@ -28,9 +28,6 @@ export default function Home() {
                         className="mx-auto"
                     />
                   </div>
-                  <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-                      O futuro do B2B começa aqui.
-                  </p>
               </div>
               <Link href="/marketplace" passHref>
                   <Button 
@@ -46,10 +43,20 @@ export default function Home() {
         </div>
 
         {/* Other Content */}
-        <div
-          className="relative w-full"
-        >
-          <HomePageContent />
+        <div className="relative w-full bg-background">
+          <div
+            className="absolute inset-0 bg-black/50 bg-blend-multiply"
+            style={{
+              backgroundImage: 'url(https://i.imgur.com/HlTsiin.png)',
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat',
+              zIndex: 0,
+            }}
+          ></div>
+          <div className="relative z-10">
+            <HomePageContent />
+          </div>
         </div>
       </main>
     </div>
