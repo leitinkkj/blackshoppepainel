@@ -17,17 +17,14 @@ export function CategoryCard({ title, imageUrl, size, bgColor }: CategoryCardPro
     return (
         <div className={cn(
             "relative rounded-2xl overflow-hidden group transition-all duration-300 ease-in-out hover:scale-[1.02] hover:shadow-2xl cursor-pointer",
-            size === 'large' ? "aspect-square" : "aspect-[4/3]",
+            size === 'large' ? "aspect-[3/4]" : "aspect-[4/3]",
             bgColor
         )}>
             <Image
                 src={imageUrl}
                 alt={title}
                 fill
-                className={cn(
-                    "object-cover object-center group-hover:scale-105 transition-transform duration-500",
-                    size === 'large' && "scale-125"
-                )}
+                className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
             />
         </div>
     );

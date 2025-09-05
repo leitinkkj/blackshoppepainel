@@ -30,12 +30,10 @@ const categoryImages = niches
     .map((niche, index) => ({
         title: niche.name,
         imageUrl: niche.imageUrl!,
-        // Define o tamanho baseado no índice para ter variedade
-        size: (index < 2) ? "large" as const : "small" as const,
-        // Você pode querer adicionar lógicas de cores diferentes aqui
+        // Define o tamanho baseado no índice para ter variedade (4 grandes, resto pequeno)
+        size: (index < 4) ? "large" as const : "small" as const,
         bgColor: `bg-card`
-    }))
-    .slice(0, 6); // Limita a 6 categorias para o grid
+    }));
 
 
 export default function MarketplacePage() {
@@ -89,7 +87,7 @@ export default function MarketplacePage() {
         <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '600ms' }}>
             <div className="px-4 md:px-8">
                 <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow">Explore a Black Shoppe</h2>
-                <p className="text-lg text-muted-foreground font-light tracking-wide max-w-3xl">
+                <p className="text-lg text-muted-foreground max-w-3xl">
                     Navegue por um universo de produtos e encontre exatamente o que você precisa.
                 </p>
             </div>
