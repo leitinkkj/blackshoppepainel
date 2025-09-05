@@ -13,8 +13,7 @@ export default function Home() {
       <main className="flex-1 flex flex-col w-full overflow-y-auto">
         {/* Hero Section */}
         <div 
-          className="w-full bg-cover bg-center bg-no-repeat relative flex flex-col items-center justify-center py-48"
-          style={{ backgroundImage: "url('https://i.imgur.com/jzdvhJ2.png')" }}
+          className="w-full relative flex flex-col items-center justify-center py-48 bg-card"
         >
           <div className="absolute inset-0 bg-black/50 z-0"></div>
           
@@ -51,12 +50,9 @@ export default function Home() {
 
         {/* Other Content */}
         <div
-          className="relative w-full bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('https://i.imgur.com/HlTsiin.png')" }}
+          className="relative w-full"
         >
-            <div className="w-full max-w-screen-2xl mx-auto bg-black/50">
-                <HomePageContent />
-            </div>
+          <HomePageContent />
         </div>
       </main>
     </div>
