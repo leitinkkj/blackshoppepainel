@@ -19,6 +19,7 @@ import {
   Users,
   Swords,
   Store,
+  Crown,
 } from "lucide-react";
 import Link from "next/link";
 import { BlackShoppeLogo } from "./BlackShoppeLogo";
@@ -63,6 +64,12 @@ const partnerService = {
     icon: Store,
 };
 
+const vipService = {
+    name: "Sala VIP",
+    href: "/servicos/sala-vip",
+    icon: Crown,
+};
+
 export function ServicesMenu() {
   return (
     <Sheet>
@@ -101,7 +108,7 @@ export function ServicesMenu() {
           })}
         </div>
         <Separator className="bg-white/10" />
-        <div className="p-6">
+        <div className="p-6 space-y-4">
              <Link href={partnerService.href} passHref>
                 <div className="group flex items-center justify-between p-3 rounded-lg bg-primary/10 hover:bg-primary/20 transition-colors duration-200 cursor-pointer border border-primary/20">
                   <div className="flex items-center gap-4">
@@ -111,6 +118,17 @@ export function ServicesMenu() {
                     </span>
                   </div>
                   <ChevronRight className="w-5 h-5 text-primary" />
+                </div>
+              </Link>
+             <Link href={vipService.href} passHref>
+                <div className="group relative flex items-center justify-between p-3 rounded-lg bg-gradient-to-r from-amber-500/10 to-orange-500/10 hover:to-orange-500/20 transition-all duration-300 cursor-pointer border-2 border-amber-400/50 hover:border-amber-400/80 shadow-[0_0_20px_#fBBF2440]">
+                  <div className="flex items-center gap-4">
+                    <vipService.icon className="w-6 h-6 text-amber-400 drop-shadow-[0_0_5px_#fBBF24]" />
+                    <span className="font-headline text-lg text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-400 font-bold">
+                      {vipService.name}
+                    </span>
+                  </div>
+                  <ChevronRight className="w-5 h-5 text-amber-400" />
                 </div>
               </Link>
         </div>
