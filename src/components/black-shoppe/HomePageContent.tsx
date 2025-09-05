@@ -77,8 +77,6 @@ const networkingGroups = [
 
 export function HomePageContent() {
 
-  const allCourses = [...courses, ...aulasMetodo6];
-
   return (
     <div className="flex-1 w-full space-y-16 md:space-y-24 py-16 md:py-24">
       
@@ -139,7 +137,7 @@ export function HomePageContent() {
         <div className="relative animate-fade-in-up" style={{ animationDelay: '400ms' }}>
             <Carousel opts={{ align: "start", dragFree: true }} className="w-full">
                 <CarouselContent className="-ml-2">
-                    {allCourses.map((aula) => (
+                    {aulasMetodo6.map((aula) => (
                          <CarouselItem key={aula.id} className="pl-4 basis-auto">
                             <VideoCard
                                 title={aula.title}
@@ -202,6 +200,3 @@ export function HomePageContent() {
     </div>
   );
 }
-
-    
-    
