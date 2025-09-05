@@ -17,9 +17,12 @@ import { Pagination } from '@/components/ui/pagination';
 const shuffleArray = (array: any[]) => {
   let currentIndex = array.length, randomIndex;
 
+  // While there remain elements to shuffle.
   while (currentIndex !== 0) {
+    // Pick a remaining element.
     randomIndex = Math.floor(Math.random() * currentIndex);
     currentIndex--;
+    // And swap it with the current element.
     [array[currentIndex], array[randomIndex]] = [
       array[randomIndex], array[currentIndex]];
   }
@@ -48,7 +51,7 @@ const showcaseImages = products
 const PRODUCTS_PER_PAGE = 20;
 
 export default function MarketplacePage() {
-    const [allProducts, setAllProducts] = useState<typeof products>([]);
+    const [allProducts, setAllProducts] = useState<(typeof products)>([]);
     const [currentPage, setCurrentPage] = useState(1);
 
     useEffect(() => {

@@ -60,10 +60,12 @@ export function SupplierCard({ supplier, index }: SupplierCardProps) {
             </div>
         </div>
 
-        <div className="w-full mt-8 pt-6 border-t border-white/10">
-            <h4 className="font-headline text-lg text-white soft-glow mb-4">Produtos em Destaque</h4>
-            <ProductCarousel products={supplier.products} />
-        </div>
+        {supplier.products.length > 0 && (
+          <div className="w-full mt-8 pt-6 border-t border-white/10">
+              <h4 className="font-headline text-lg text-white soft-glow mb-4">Produtos em Destaque</h4>
+              <ProductCarousel products={supplier.products} />
+          </div>
+        )}
 
       </div>
     </div>
