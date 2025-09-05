@@ -4,7 +4,7 @@
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { Crown, Users, Target, Palette, Wrench, ArrowRight, Video, MessageCircle, Zap } from 'lucide-react';
+import { Crown, Users, Target, Wrench, ArrowRight, Video, MessageCircle, Zap } from 'lucide-react';
 import Image from 'next/image';
 
 const FeatureCard = ({ icon: Icon, title, description, delay, tag }: { icon: React.ElementType, title: string, description: string, delay: number, tag?: string }) => (
@@ -79,7 +79,7 @@ export default function SalaVipPage() {
             </p>
 
             <div 
-                className="my-12 w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+                className="my-12 w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
             >
                 <FeatureCard 
                     icon={Users} 
@@ -93,12 +93,6 @@ export default function SalaVipPage() {
                     description="Painel com produtos em alta, oportunidades de lucro e tendências de mercado."
                     delay={500}
                     tag="EXCLUSIVO"
-                />
-                <FeatureCard 
-                    icon={Palette} 
-                    title="Banco de Criativos" 
-                    description="Templates e vídeos de alta conversão para seus anúncios, prontos para usar e vender."
-                    delay={600}
                 />
                  <FeatureCard 
                     icon={Wrench} 
