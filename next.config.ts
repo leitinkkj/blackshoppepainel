@@ -1,7 +1,10 @@
 
-import type {NextConfig} from 'next';
+const {
+  NextFederationPlugin,
+} = require('@module-federation/nextjs-mf');
 
-const nextConfig: NextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   /* config options here */
   experimental: {
     serverActions: {
@@ -44,4 +47,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+module.exports = nextConfig;
