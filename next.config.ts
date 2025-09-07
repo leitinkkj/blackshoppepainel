@@ -1,7 +1,4 @@
 
-const {
-  NextFederationPlugin,
-} = require('@module-federation/nextjs-mf');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
