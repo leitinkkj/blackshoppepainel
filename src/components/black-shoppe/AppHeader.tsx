@@ -11,6 +11,7 @@ import { ServicesMenu } from "./ServicesMenu";
 import { ThemeToggle } from "../ThemeToggle";
 import { BackButton } from "./BackButton";
 import { GlobalChat } from "./GlobalChat";
+import Link from "next/link";
 
 export function AppHeader() {
   return (
@@ -49,10 +50,12 @@ export function AppHeader() {
               <Star className="h-5 w-5"/>
               <span className="sr-only">Favoritos</span>
             </Button>
-            <Button variant="ghost" size="icon" className="rounded-full">
-              <User className="h-5 w-5"/>
-              <span className="sr-only">Perfil</span>
-            </Button>
+            <Link href="/conta" passHref>
+                <Button variant="ghost" size="icon" className="rounded-full">
+                  <User className="h-5 w-5"/>
+                  <span className="sr-only">Perfil</span>
+                </Button>
+            </Link>
         </div>
       </div>
       <CategoryBar />
