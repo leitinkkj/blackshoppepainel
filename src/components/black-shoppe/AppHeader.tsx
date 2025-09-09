@@ -10,6 +10,7 @@ import { BlackShoppeLogo } from "./BlackShoppeLogo";
 import { ServicesMenu } from "./ServicesMenu";
 import { ThemeToggle } from "../ThemeToggle";
 import { BackButton } from "./BackButton";
+import { GlobalChat } from "./GlobalChat";
 
 export function AppHeader() {
   return (
@@ -43,6 +44,7 @@ export function AppHeader() {
         </div>
         <div className="flex-1 flex items-center justify-end gap-2">
             <ThemeToggle />
+            <GlobalChat />
             <Button variant="ghost" size="icon" className="rounded-full">
               <Star className="h-5 w-5"/>
               <span className="sr-only">Favoritos</span>
