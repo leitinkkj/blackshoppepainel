@@ -186,3 +186,17 @@
   0%, 100% { clip-path: polygon(0 20%, 100% 20%, 100% 30%, 0 30%); }
   50% { clip-path: polygon(0 5%, 100% 5%, 100% 15%, 0 15%); }
 }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes break-and-shake {
+  0% { transform: rotate(45deg) translateY(-20px); opacity: 0; }
+  25% { transform: rotate(-35deg) translateY(0); opacity: 1; }
+  50% { transform: rotate(25deg); }
+  75% { transform: rotate(-15deg); }
+  100% { transform: rotate(0deg); opacity: 1; }
+}

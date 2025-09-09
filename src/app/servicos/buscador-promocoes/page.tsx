@@ -54,16 +54,14 @@ export default function BuscadorPromocoesPage() {
             {state === 'idle' && (
                  <div className={cn("w-full max-w-xl flex flex-col items-center animate-fade-in-up")}>
                     <div className="relative mb-6">
-                        <Image 
-                            src="https://i.imgur.com/lO3ZXD8.png"
-                            alt="Mascote Black Shoppe com Picareta"
-                            width={180}
-                            height={180}
-                            className="drop-shadow-[0_5px_15px_rgba(0,0,0,0.6)]"
-                        />
+                        <div className="relative animate-[break-and-shake_1s_ease-out_forwards]">
+                            <Pickaxe className="w-16 h-16 text-primary drop-shadow-[0_0_10px_hsl(var(--primary)/0.8)]" />
+                        </div>
                     </div>
-                    <h1 className="text-4xl md:text-5xl font-bold font-headline uppercase neon-orange-text mb-4">Mineire as Melhores</h1>
-                    <h2 className="text-4xl md:text-5xl font-bold font-headline uppercase text-white soft-glow -mt-4 mb-4">Promoções</h2>
+                    <div className="animate-[shake_0.5s_ease-in-out_5_forwards]">
+                        <h1 className="text-4xl md:text-5xl font-bold font-headline uppercase neon-orange-text mb-4">Mineire as Melhores</h1>
+                        <h2 className="text-4xl md:text-5xl font-bold font-headline uppercase text-white soft-glow -mt-4 mb-4">Promoções</h2>
+                    </div>
                     <p className="text-muted-foreground mt-2 max-w-xl mb-8">
                         Digite um produto ou nicho e nossa IA irá garimpar as melhores ofertas nos maiores centros de comercialização do país.
                     </p>
@@ -95,3 +93,4 @@ export default function BuscadorPromocoesPage() {
     </div>
   );
 }
+
