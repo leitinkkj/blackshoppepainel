@@ -10,7 +10,7 @@ import Image from 'next/image';
 import { MiningAnimation } from '@/components/black-shoppe/MiningAnimation';
 import { cn } from '@/lib/utils';
 
-type PageState = 'idle' | 'mining' | 'success';
+type PageState = 'idle' | 'mining';
 
 export default function BuscadorPromocoesPage() {
   const [state, setState] = React.useState<PageState>('idle');
@@ -18,14 +18,17 @@ export default function BuscadorPromocoesPage() {
 
   const handleMineClick = () => {
     if (inputValue.trim() === '') {
-        // Optional: Add some feedback for empty input
         return;
     }
     setState('mining');
-    // Simulate mining time
+    
+    // Animação dura 4 segundos
     setTimeout(() => {
-      setState('success');
-    }, 4000); // Animation duration
+      const searchQuery = `melhores promoções de fornecedores ${inputValue.trim()}`;
+      const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(searchQuery)}`;
+      window.open(googleSearchUrl, '_blank');
+      setState('idle'); // Reseta o estado após a busca
+    }, 4000);
   };
   
   const handleReset = () => {
@@ -70,6 +73,7 @@ export default function BuscadorPromocoesPage() {
                             placeholder="Ex: iPhone 15, Tênis Nike, Perfumes..."
                             value={inputValue}
                             onChange={(e) => setInputValue(e.target.value)}
+                            onKeyDown={(e) => e.key === 'Enter' && handleMineClick()}
                             className="w-full rounded-full pl-16 pr-44 py-8 text-xl border-2 border-primary/80 bg-input focus:border-primary shadow-[0_0_25px_hsl(var(--primary)/0.3)] focus:shadow-[0_0_25px_hsl(var(--primary)/0.7)] transition-all"
                         />
                         <Button 
@@ -86,25 +90,6 @@ export default function BuscadorPromocoesPage() {
             
             {state === 'mining' && <MiningAnimation />}
 
-            {state === 'success' && (
-                 <div className={cn("glassmorphism p-8 rounded-2xl border-2 border-amber-400 shadow-[0_0_40px_#fBBF2440] flex flex-col items-center text-center animate-fade-in-up w-full max-w-md")}>
-                    <Sparkles className="w-16 h-16 text-amber-400 drop-shadow-[0_0_10px_#fBBF24]" />
-                    <h2 className="text-3xl font-headline font-bold text-white mt-4">Tesouro Encontrado!</h2>
-                    <p className="text-muted-foreground mt-2 mb-6">Encontramos uma oferta incrível para <span className="text-amber-400 font-bold">{`"${inputValue}"`}</span>.</p>
-                    
-                    <div className="bg-background/50 rounded-lg p-4 w-full text-left space-y-2">
-                        <p><span className="font-bold text-white">Produto:</span> Smartwatch V9 Pro</p>
-                        <p><span className="font-bold text-white">Preço:</span> <span className="line-through text-muted-foreground">R$499,90</span> <span className="text-primary font-bold text-lg ml-2">R$249,90</span></p>
-                        <p><span className="font-bold text-white">Local:</span> Galeria Pagé - Stand 23</p>
-                        <p><span className="font-bold text-white">Fornecedor:</span> Tech Imports BR</p>
-                    </div>
-
-                    <Button onClick={handleReset} className="mt-8 w-full font-bold text-lg py-6 neon-orange-box-shadow">
-                        <Search className="mr-2 h-5 w-5"/>
-                        Mineirar Novamente
-                    </Button>
-                </div>
-            )}
         </div>
       </main>
     </div>
