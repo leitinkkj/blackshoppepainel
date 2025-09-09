@@ -33,37 +33,6 @@ const frenteiros = [
     { name: "Bruno Rocha", role: "Tecnologia e Vapes", avatar: "https://picsum.photos/seed/frenteiro5/200/200" },
 ];
   
-const aulasMetodo6 = [
-    {
-        id: "metodo-1",
-        slug: "encontrando-fornecedores-lucrativos",
-        title: "Encontrando Fornecedores Lucrativos",
-        description: "Como identificar fornecedores confiáveis no Brás, Paraguai e China.\nUso de buscadores de promoção e ferramentas online para descobrir ofertas escondidas.\nAvaliação de margem de lucro e qualidade do produto antes de comprar.",
-        thumbnail: "https://picsum.photos/seed/metodo1/600/400",
-    },
-    {
-        id: "metodo-2",
-        slug: "automatizando-pesquisas-com-ias",
-        title: "Automatizando Pesquisas com IAs",
-        description: "Como usar IAs para analisar tendências de mercado e produtos em alta.\nCriação de alertas automáticos para promoções e novos fornecedores.\nOtimização de tempo usando scripts e ferramentas inteligentes para rastrear preços.",
-        thumbnail: "https://picsum.photos/seed/metodo2/600/400",
-    },
-    {
-        id: "metodo-3",
-        slug: "alavancando-estoque-e-vendas",
-        title: "Alavancando Estoque e Planejamento de Vendas",
-        description: "Estratégias de precificação rápida e inteligente para revenda.\nPlanejamento de estoque baseado em demanda e tendências de vendas.\nComo organizar logística e manter o fluxo de produtos sem risco de perda.",
-        thumbnail: "https://picsum.photos/seed/metodo3/600/400",
-    },
-    {
-        id: "metodo-4",
-        slug: "estrategias-avancadas-de-venda",
-        title: "Estratégias Avançadas de Venda",
-        description: "Como cadastrar produtos rapidamente em marketplaces famosos e lojas próprias.\nTécnicas de marketing e tráfego para acelerar vendas de forma escalável.\nUso de anúncios pagos, Instagram, TikTok e redes sociais como suporte às vendas.",
-        thumbnail: "https://picsum.photos/seed/metodo4/600/400",
-    },
-];
-
 const networkingGroups = [
   { imageUrl: "https://imgur.com/cTnbDvv.png", members: 12500, likes: 2300, whatsappLink: "https://chat.whatsapp.com/" },
   { imageUrl: "https://imgur.com/pKdzFW8.png", members: 8900, likes: 1800, whatsappLink: "https://chat.whatsapp.com/" },
@@ -95,64 +64,6 @@ export function HomePageContent() {
         </div>
         <div className="animate-fade-in-up" style={{ animationDelay: '400ms' }}>
           <GroupCarousel groups={networkingGroups} />
-        </div>
-      </section>
-
-      {/* AULAS DA BLACK SHOPPE */}
-      <section className="space-y-8">
-        <div className="text-center px-4 md:px-8">
-            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text animate-fade-in-up">
-                AULAS DA BLACK SHOPPE
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-                Estratégias de marketing, vendas e branding para sua marca decolar.
-            </p>
-        </div>
-        <div className="relative animate-fade-in-up" style={{ animationDelay: '400ms' }}>
-            <Carousel opts={{ align: "start", dragFree: true }} className="w-full">
-                <CarouselContent className="-ml-2">
-                    {courses.map((course) => (
-                        <CarouselItem key={course.id} className="pl-4 basis-auto">
-                            <VideoCard
-                                title={course.title}
-                                thumbnail={course.thumbnail}
-                                href={`/servicos/aulas-black/${course.slug}`}
-                            />
-                        </CarouselItem>
-                    ))}
-                </CarouselContent>
-                <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2" />
-                <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2" />
-            </Carousel>
-        </div>
-      </section>
-
-      {/* AULAS DO MÉTODO 6 */}
-      <section className="space-y-8">
-        <div className="text-center px-4 md:px-8">
-            <h1 className="text-4xl md:text-5xl font-headline font-bold uppercase neon-orange-text animate-fade-in-up">
-                O MÉTODO 6
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto mt-4 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-                A estratégia exclusiva da Black Shoppe que ensina você a virar fornecedor em menos de 4 meses, usando IAs e buscadores de promoção como suporte para alavancar seu estoque.
-            </p>
-        </div>
-        <div className="relative animate-fade-in-up" style={{ animationDelay: '400ms' }}>
-            <Carousel opts={{ align: "start", dragFree: true }} className="w-full">
-                <CarouselContent className="-ml-2">
-                    {aulasMetodo6.map((aula) => (
-                         <CarouselItem key={aula.id} className="pl-4 basis-auto">
-                            <VideoCard
-                                title={aula.title}
-                                thumbnail={aula.thumbnail}
-                                href={`/servicos/metodo-6`}
-                            />
-                        </CarouselItem>
-                    ))}
-                </CarouselContent>
-                <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2" />
-                <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2" />
-            </Carousel>
         </div>
       </section>
 

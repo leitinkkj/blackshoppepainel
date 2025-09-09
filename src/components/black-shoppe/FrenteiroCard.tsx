@@ -29,7 +29,7 @@ export function FrenteiroCard({ frenteiro, isActive }: FrenteiroCardProps) {
       <div
         className={cn(
           "absolute -inset-1 rounded-2xl bg-gradient-to-br from-primary via-purple-500 to-cyan-400 opacity-0 transition-opacity duration-500",
-          isActive ? "opacity-75 animate-pulse" : ""
+          isActive ? "opacity-75" : ""
         )}
       />
 
