@@ -15,7 +15,8 @@ import { Progress } from '@/components/ui/progress';
 
 type Lesson = Course['modules'][0]['lessons'][0];
 
-export default function CoursePage({ params: { slug } }: { params: { slug: string } }) {
+export default function CoursePage({ params }: { params: { slug: string } }) {
+  const { slug } = params;
   const currentCourse = courses.find((c) => c.slug === slug);
   const [activeLesson, setActiveLesson] = React.useState<Lesson | undefined>(currentCourse?.modules[0]?.lessons[0]);
 
