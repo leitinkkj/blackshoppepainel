@@ -1,6 +1,7 @@
 
 'use client';
 
+import * as React from 'react';
 import {
   Sheet,
   SheetContent,
@@ -14,7 +15,32 @@ import { MessageCircle, Send } from 'lucide-react';
 import { ChatBubble } from './ChatBubble';
 import { ScrollArea } from '../ui/scroll-area';
 
-const chatMessages = [
+const mockUsers = [
+  { name: 'Carlos Silva', avatar: 'https://picsum.photos/seed/user1/40/40' },
+  { name: 'Juliana Costa', avatar: 'https://picsum.photos/seed/user2/40/40' },
+  { name: 'Bruno Rocha', avatar: 'https://picsum.photos/seed/user3/40/40' },
+  { name: 'Mariana Lima', avatar: 'https://picsum.photos/seed/user4/40/40' },
+  { name: 'Ricardo Alves', avatar: 'https://picsum.photos/seed/user5/40/40' },
+  { name: 'Fernanda Dias', avatar: 'https://picsum.photos/seed/user6/40/40' },
+  { name: 'Lucas Martins', avatar: 'https://picsum.photos/seed/user7/40/40' },
+];
+
+const mockMessages = [
+  "Alguém sabe um bom fornecedor de eletrônicos na Santa Ifigênia?",
+  "Eu conheço um! A TechGadgets BR tem os melhores preços.",
+  "Opa, valeu pela dica! Vou conferir.",
+  "Falando em dicas, alguém tem contato de fornecedor de perfumes importados?",
+  "Tenho sim, a Aroma & Cia é a melhor. Mando o contato no privado.",
+  "Show de bola, pessoal!",
+  "Qual a melhor transportadora pra enviar pro Nordeste?",
+  "To procurando uns sneakers da moda, alguma sugestão?",
+  "A Kickz Society tem uns modelos exclusivos, vale a pena ver.",
+  "Alguém já comprou na VaporZone? É confiável?",
+  "Sim, super confiável! Chegou tudo certo pra mim.",
+  "Esse grupo aqui é o melhor pra fazer networking!",
+];
+
+const initialChatMessages = [
   {
     avatar: 'https://picsum.photos/seed/user1/40/40',
     name: 'Carlos Silva',
@@ -25,30 +51,45 @@ const chatMessages = [
     name: 'Juliana Costa',
     message: 'Eu conheço um! A TechGadgets BR tem os melhores preços.',
   },
-  {
-    avatar: 'https://picsum.photos/seed/user3/40/40',
-    name: 'Bruno Rocha',
-    message: 'Opa, valeu pela dica! Vou conferir.',
-  },
-  {
-    avatar: 'https://picsum.photos/seed/user4/40/40',
-    name: 'Mariana Lima',
-    message: 'Falando em dicas, alguém tem contato de fornecedor de perfumes importados?',
-  },
-  {
-    avatar: 'https://picsum.photos/seed/user5/40/40',
-    name: 'Ricardo Alves',
-    message: 'Tenho sim, a Aroma & Cia é a melhor. Mando o contato no privado.',
-  },
-  {
-    avatar: 'https://picsum.photos/seed/user1/40/40',
-    name: 'Carlos Silva',
-    message: 'Show de bola, pessoal!',
-  },
 ];
 
-
 export function GlobalChat() {
+    const [messages, setMessages] = React.useState(initialChatMessages);
+    const scrollAreaRef = React.useRef<HTMLDivElement>(null);
+
+    const scrollToBottom = () => {
+        if (scrollAreaRef.current) {
+            scrollAreaRef.current.scrollTo({
+                top: scrollAreaRef.current.scrollHeight,
+                behavior: 'smooth'
+            });
+        }
+    };
+    
+    React.useEffect(() => {
+        const addRandomMessage = () => {
+            const randomUser = mockUsers[Math.floor(Math.random() * mockUsers.length)];
+            const randomMessage = mockMessages[Math.floor(Math.random() * mockMessages.length)];
+            
+            setMessages(prevMessages => [
+                ...prevMessages,
+                {
+                    ...randomUser,
+                    message: randomMessage
+                }
+            ]);
+        };
+
+        const interval = setInterval(addRandomMessage, Math.random() * (180000 - 120000) + 120000); // Entre 2 e 3 minutos
+
+        return () => clearInterval(interval);
+    }, []);
+
+    React.useEffect(() => {
+        scrollToBottom();
+    }, [messages]);
+
+
   return (
     <Sheet>
       <SheetTrigger asChild>
@@ -60,6 +101,7 @@ export function GlobalChat() {
       <SheetContent
         side="right"
         className="w-full max-w-md p-0 flex flex-col glassmorphism"
+        onOpenAutoFocus={(e) => e.preventDefault()}
       >
         <SheetHeader className="p-4 border-b border-white/10">
           <SheetTitle className="flex items-center gap-2">
@@ -67,9 +109,9 @@ export function GlobalChat() {
             <span className="font-headline text-xl text-white">Chat Global</span>
           </SheetTitle>
         </SheetHeader>
-        <ScrollArea className="flex-1 p-4">
+        <ScrollArea className="flex-1 p-4" viewportRef={scrollAreaRef}>
             <div className="space-y-6">
-                {chatMessages.map((msg, index) => (
+                {messages.map((msg, index) => (
                     <ChatBubble key={index} {...msg} />
                 ))}
             </div>
@@ -89,3 +131,4 @@ export function GlobalChat() {
     </Sheet>
   );
 }
+
