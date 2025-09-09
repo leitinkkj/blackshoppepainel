@@ -25,30 +25,32 @@ const placeholderMessages = [
 
 export function GlobalChat() {
     const isMobile = useIsMobile();
-    const [isOpen, setIsOpen] = React.useState(false);
+    const [isOpen, setIsOpen] = React.useState(true); // Aberto por padrão no desktop
+    const [isSheetOpen, setIsSheetOpen] = React.useState(false);
 
     if (isMobile) {
         return (
-            <Sheet open={isOpen} onOpenChange={setIsOpen}>
+            <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
                 <SheetTrigger asChild>
                     <Button className="fixed bottom-4 right-4 rounded-full h-16 w-16 shadow-lg neon-orange-box-shadow z-50">
                         <MessageSquare className="h-8 w-8" />
                     </Button>
                 </SheetTrigger>
-                <SheetContent side="bottom" className="h-full p-0 flex flex-col glassmorphism">
-                   <ChatContent onClose={() => setIsOpen(false)}/>
+                <SheetContent side="bottom" className="h-full p-0 flex flex-col glassmorphism border-t-2 border-primary/50">
+                   <ChatContent onClose={() => setIsSheetOpen(false)}/>
                 </SheetContent>
             </Sheet>
         )
     }
 
     return (
-        <div className="hidden md:block sticky top-0 h-screen">
+        <aside className="hidden md:flex sticky top-0 h-screen">
              <div className={cn(
-                "h-full flex flex-col bg-card border-l border-border transition-all duration-300 ease-in-out relative",
+                "h-full flex flex-col bg-card/80 backdrop-blur-md border-l border-white/10 transition-all duration-300 ease-in-out relative",
                 isOpen ? 'w-80 lg:w-96' : 'w-0'
             )}>
                  <Button 
+                    variant="ghost"
                     size="icon" 
                     onClick={() => setIsOpen(!isOpen)} 
                     className="absolute top-1/2 -left-5 -translate-y-1/2 rounded-full h-10 w-10 border-2 border-border bg-card hover:bg-accent text-foreground z-20"
@@ -56,18 +58,21 @@ export function GlobalChat() {
                     {isOpen ? <ChevronRight /> : <ChevronLeft />}
                 </Button>
 
-                <div className={cn("flex flex-col h-full transition-opacity duration-200", isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none')}>
+                <div className={cn(
+                    "flex flex-col h-full transition-opacity duration-200", 
+                    isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                )}>
                    <ChatContent onClose={() => setIsOpen(false)} />
                 </div>
             </div>
-        </div>
+        </aside>
     )
 }
 
 
 const ChatContent = ({ onClose }: { onClose: () => void }) => (
      <>
-        <header className="p-4 border-b border-border flex items-center justify-between flex-shrink-0">
+        <header className="p-4 border-b border-white/10 flex items-center justify-between flex-shrink-0">
             <div className="flex items-center gap-3">
                 <Users className="w-6 h-6 text-primary" />
                 <h2 className="font-headline text-xl font-bold text-white">Chat Global</h2>
@@ -83,7 +88,7 @@ const ChatContent = ({ onClose }: { onClose: () => void }) => (
             </div>
         </ScrollArea>
 
-        <footer className="p-4 border-t border-border mt-auto flex-shrink-0">
+        <footer className="p-4 border-t border-white/10 mt-auto flex-shrink-0 bg-background/50">
              <div className="relative flex items-center">
                 <Input 
                     placeholder="Digite sua mensagem..."
