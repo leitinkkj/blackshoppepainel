@@ -3,6 +3,7 @@ import { AppHeader } from '@/components/black-shoppe/AppHeader';
 import { VideoCard } from '@/components/black-shoppe/VideoCard';
 import { courses } from '@/lib/placeholder-data';
 import Image from 'next/image';
+import { RefreshCw, BookOpenCheck } from 'lucide-react';
 
 export default function AulasBlackPage() {
   return (
@@ -30,7 +31,7 @@ export default function AulasBlackPage() {
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
                 {courses.map((course) => (
                     <VideoCard 
                         key={course.id} 
@@ -39,6 +40,15 @@ export default function AulasBlackPage() {
                         href={`/servicos/aulas-black/${course.slug}`}
                     />
                 ))}
+                 {/* Card de aviso de novas aulas */}
+                <div className="group relative aspect-video w-full max-w-sm mx-auto sm:max-w-none sm:w-80 flex-shrink-0 overflow-hidden rounded-lg shadow-lg flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-primary/10 via-card to-secondary/10 border border-primary/30">
+                    <div className="relative mb-4">
+                        <RefreshCw className="w-12 h-12 text-primary animate-spin" style={{ animationDuration: '3s' }}/>
+                        <BookOpenCheck className="w-6 h-6 text-white absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+                    </div>
+                    <h3 className="font-headline text-xl text-white font-bold soft-glow">Novas aulas em atualização!</h3>
+                    <p className="text-muted-foreground mt-1 text-sm">Estamos preparando mais conteúdo para você.</p>
+                </div>
             </div>
             
         </main>

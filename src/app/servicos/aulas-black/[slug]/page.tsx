@@ -9,7 +9,7 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { BookUser, CheckCircle, Clock, PlayCircle, Video, BookCopy } from 'lucide-react';
+import { BookUser, CheckCircle, Clock, PlayCircle, Video, BookCopy, PlusCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Progress } from '@/components/ui/progress';
 
@@ -121,6 +121,10 @@ export default function CoursePage({ params: { slug } }: { params: { slug: strin
                                               </button>
                                           </li>
                                       ))}
+                                       <li className="flex items-center gap-3 px-6 py-3 text-sm text-muted-foreground/70 cursor-not-allowed">
+                                            <PlusCircle className="w-5 h-5 flex-shrink-0" />
+                                            <span className="flex-grow">Novas aulas em breve...</span>
+                                        </li>
                                   </ul>
                               </AccordionContent>
                           </AccordionItem>
