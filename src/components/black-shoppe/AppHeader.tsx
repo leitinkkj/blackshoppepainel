@@ -78,11 +78,6 @@ export function AppHeader() {
                     <span>Ver Perfil</span>
                   </DropdownMenuItem>
                 </Link>
-                <DropdownMenuSeparator />
-                 <DropdownMenuItem onClick={() => signOut()} className="cursor-pointer text-red-500 focus:bg-red-500/10 focus:text-red-500">
-                    <LogOut className="mr-2 h-4 w-4" />
-                    <span>Sair</span>
-                  </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
         </div>
