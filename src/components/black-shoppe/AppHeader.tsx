@@ -3,7 +3,7 @@
 
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Search, Star, User } from "lucide-react";
+import { LogOut, Search, Star, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CategoryBar } from "./CategoryBar";
 import { BlackShoppeLogo } from "./BlackShoppeLogo";
@@ -12,8 +12,19 @@ import { ThemeToggle } from "../ThemeToggle";
 import { BackButton } from "./BackButton";
 import { GlobalChat } from "./GlobalChat";
 import Link from "next/link";
+import { useAuth } from "@/hooks/use-auth";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 export function AppHeader() {
+  const { signOut } = useAuth();
+
   return (
     <header className="sticky top-0 z-40 flex flex-col border-b border-black/10 dark:border-white/10 bg-background/80 shadow-sm">
       <div className="flex h-16 items-center gap-4 px-4 sm:px-6">
@@ -50,12 +61,30 @@ export function AppHeader() {
               <Star className="h-5 w-5"/>
               <span className="sr-only">Favoritos</span>
             </Button>
-            <Link href="/conta" passHref>
+            
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="rounded-full">
                   <User className="h-5 w-5"/>
                   <span className="sr-only">Perfil</span>
                 </Button>
-            </Link>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>Minha Conta</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <Link href="/conta" passHref>
+                  <DropdownMenuItem className="cursor-pointer">
+                    <User className="mr-2 h-4 w-4" />
+                    <span>Ver Perfil</span>
+                  </DropdownMenuItem>
+                </Link>
+                <DropdownMenuSeparator />
+                 <DropdownMenuItem onClick={() => signOut()} className="cursor-pointer text-red-500 focus:bg-red-500/10 focus:text-red-500">
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Sair</span>
+                  </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
         </div>
       </div>
       <CategoryBar />
