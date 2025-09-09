@@ -55,14 +55,11 @@ const initialChatMessages = [
 
 export function GlobalChat() {
     const [messages, setMessages] = React.useState(initialChatMessages);
-    const scrollAreaRef = React.useRef<HTMLDivElement>(null);
+    const viewportRef = React.useRef<HTMLDivElement>(null);
 
     const scrollToBottom = () => {
-        if (scrollAreaRef.current) {
-            scrollAreaRef.current.scrollTo({
-                top: scrollAreaRef.current.scrollHeight,
-                behavior: 'smooth'
-            });
+        if (viewportRef.current) {
+            viewportRef.current.scrollTo({ top: viewportRef.current.scrollHeight, behavior: 'smooth' });
         }
     };
     
@@ -80,13 +77,17 @@ export function GlobalChat() {
             ]);
         };
 
-        const interval = setInterval(addRandomMessage, Math.random() * (180000 - 120000) + 120000); // Entre 2 e 3 minutos
+        const intervalId = setInterval(addRandomMessage, Math.random() * (180000 - 120000) + 120000); // Entre 2 e 3 minutos
 
-        return () => clearInterval(interval);
+        return () => clearInterval(intervalId);
     }, []);
 
     React.useEffect(() => {
-        scrollToBottom();
+        // A short delay ensures the DOM has updated before we try to scroll
+        const timer = setTimeout(() => {
+            scrollToBottom();
+        }, 100);
+        return () => clearTimeout(timer);
     }, [messages]);
 
 
@@ -109,7 +110,7 @@ export function GlobalChat() {
             <span className="font-headline text-xl text-white">Chat Global</span>
           </SheetTitle>
         </SheetHeader>
-        <ScrollArea className="flex-1 p-4" viewportRef={scrollAreaRef}>
+        <ScrollArea className="flex-1 p-4" viewportRef={viewportRef}>
             <div className="space-y-6">
                 {messages.map((msg, index) => (
                     <ChatBubble key={index} {...msg} />
@@ -131,4 +132,3 @@ export function GlobalChat() {
     </Sheet>
   );
 }
-
