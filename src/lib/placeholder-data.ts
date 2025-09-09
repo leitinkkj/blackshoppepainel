@@ -166,18 +166,10 @@ export const courses: Course[] = [
       },
       modules: [
         {
-          title: "Módulo 1: Fundamentos do Copywriting",
+          title: "Módulo 1: Aulas Essenciais",
           lessons: [
-            { title: "O que é Copywriting e por que é crucial?", duration: "08:15", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_1" },
-            { title: "Gatilhos Mentais: A Psicologia da Venda", duration: "12:30", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_2" },
-            { title: "Conhecendo seu Público-Alvo (Avatar)", duration: "11:55", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_3" },
-          ]
-        },
-        {
-          title: "Módulo 2: Escrevendo para Converter",
-          lessons: [
-            { title: "Títulos que Capturam a Atenção", duration: "10:05", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_4" },
-            { title: "A Estrutura de uma Copy Matadora", duration: "15:40", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_5" },
+            { title: "Como falar do jeito certo e atingir o público correto", duration: "10:45", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_1" },
+            { title: "Gatilhos Mentais", duration: "14:20", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_2" },
           ]
         }
       ]
@@ -194,10 +186,9 @@ export const courses: Course[] = [
       },
       modules: [
         {
-          title: "Módulo 1: Introdução ao Tráfego Pago",
+          title: "Módulo 1: Aula Essencial",
           lessons: [
-            { title: "O Ecossistema de Anúncios", duration: "09:20", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_6" },
-            { title: "Definindo Orçamento e Objetivos", duration: "14:00", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_7" },
+            { title: "Como subir campanhas que realmente convertem", duration: "18:30", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_6" },
           ]
         },
       ]
@@ -214,10 +205,9 @@ export const courses: Course[] = [
       },
       modules: [
         {
-          title: "Módulo 1: Essência da Marca",
+          title: "Módulo 1: Aula Essencial",
           lessons: [
-            { title: "O que é Branding?", duration: "07:50", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_8" },
-            { title: "Definindo Missão, Visão e Valores", duration: "11:30", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_9" },
+            { title: "Como decidir as cores e logos da sua marca", duration: "15:10", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_8" },
           ]
         }
       ]
@@ -234,10 +224,9 @@ export const courses: Course[] = [
       },
       modules: [
         {
-            title: "Módulo 1: Fundamentos do Instagram",
+            title: "Módulo 1: Aula Essencial",
             lessons: [
-                { title: "Entendendo o Algoritmo", duration: "10:25", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_10" },
-                { title: "Perfil Otimizado para Vendas", duration: "13:10", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_11" },
+                { title: "Como estruturar o perfil do jeito certo", duration: "16:45", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_10" },
             ]
         }
       ]
@@ -254,10 +243,9 @@ export const courses: Course[] = [
       },
       modules: [
         {
-            title: "Módulo 1: A Arte do Criativo",
+            title: "Módulo 1: Aula Essencial",
             lessons: [
-                { title: "Psicologia das Cores e Imagens", duration: "12:00", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_12" },
-                { title: "Ferramentas Essenciais (Canva, etc)", duration: "15:30", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_13" },
+                { title: "Usando IA para fazer os melhores criativos possíveis", duration: "20:00", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_12" },
             ]
         }
       ]
