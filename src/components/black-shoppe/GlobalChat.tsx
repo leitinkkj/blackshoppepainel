@@ -24,7 +24,6 @@ const chatMessages = [
     avatar: 'https://picsum.photos/seed/user2/40/40',
     name: 'Juliana Costa',
     message: 'Eu conheço um! A TechGadgets BR tem os melhores preços.',
-    isOwnMessage: true,
   },
   {
     avatar: 'https://picsum.photos/seed/user3/40/40',
