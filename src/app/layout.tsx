@@ -5,7 +5,6 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { Inter, Oswald } from 'next/font/google'
 import { ThemeProvider } from '@/hooks/use-theme';
-import { GlobalChat } from '@/components/black-shoppe/GlobalChat';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -30,20 +29,17 @@ export default function RootLayout({
         <meta name="description" content="A futuristic and impactful B2B marketplace." />
       </head>
       <body>
-        <div className="relative flex min-h-screen">
-          <ThemeProvider
-              attribute="class"
-              defaultTheme="dark"
-              enableSystem
-              disableTransitionOnChange
-          >
-            <main className="flex-1">
-              {children}
-            </main>
-            <GlobalChat />
-            <Toaster />
-          </ThemeProvider>
-        </div>
+        <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem
+            disableTransitionOnChange
+        >
+          <main>
+            {children}
+          </main>
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   );
