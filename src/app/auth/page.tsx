@@ -52,7 +52,7 @@ const createAccessStep2Schema = z.object({
 
 export default function AuthPage() {
   const searchParams = useSearchParams();
-  const redirect = searchParams.get('redirect') || '/';
+  const redirect = searchParams.get('redirect') || '/marketplace';
   
   const [step, setStep] = React.useState(1);
   const [emailForRegistration, setEmailForRegistration] = React.useState("");
@@ -118,11 +118,11 @@ export default function AuthPage() {
   }
 
   return (
-    <div className="relative flex flex-col items-center justify-center p-4">
+    <div className="relative flex flex-col items-center justify-center min-h-screen p-4 bg-background">
       <div className="absolute top-8">
         <BlackShoppeLogo />
       </div>
-      <Tabs defaultValue="login" className="w-[400px]">
+      <Tabs defaultValue="login" className="w-full max-w-md">
         <TabsList className="grid w-full grid-cols-2">
           <TabsTrigger value="login">Entrar</TabsTrigger>
           <TabsTrigger value="create-access">Criar Acesso</TabsTrigger>
@@ -264,3 +264,5 @@ export default function AuthPage() {
     </div>
   );
 }
+
+    

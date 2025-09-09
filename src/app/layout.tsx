@@ -28,13 +28,11 @@ function AppContent({ children }: { children: React.ReactNode }) {
     return <LoadingScreen />;
   }
   
-  /*
   // Permite o acesso à página de autenticação mesmo se o usuário ainda não estiver carregado
   if (!user && pathname !== '/auth') {
     // O middleware deve ter redirecionado, mas como uma segurança extra, mostramos o loading.
     return <LoadingScreen />;
   }
-  */
 
   return <>{children}</>;
 }
@@ -67,3 +65,5 @@ export default function RootLayout({
     </html>
   );
 }
+
+    

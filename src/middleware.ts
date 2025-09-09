@@ -3,8 +3,6 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
 export function middleware(request: NextRequest) {
-  return NextResponse.next();
-  /*
   const token = request.cookies.get('firebaseIdToken');
   const { pathname } = request.nextUrl;
 
@@ -20,11 +18,10 @@ export function middleware(request: NextRequest) {
   // Se o usuário está autenticado e tenta acessar a página de autenticação,
   // redirecione-o para a página principal (ou a última página visitada, se aplicável).
   if (token && pathname === '/auth') {
-    return NextResponse.redirect(new URL('/', request.url));
+    return NextResponse.redirect(new URL('/marketplace', request.url));
   }
 
   return NextResponse.next();
-  */
 }
 
 export const config = {
@@ -34,3 +31,5 @@ export const config = {
     '/((?!api|_next/static|_next/image|favicon.ico|.*\\.png$).*)'
   ],
 }
+
+    
