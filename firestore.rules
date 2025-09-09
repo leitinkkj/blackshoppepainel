@@ -1,39 +1,30 @@
 
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Helper functions
     function isSignedIn() { 
       return request.auth != null; 
     }
-
+    
     function isOwner(uid) { 
       return isSignedIn() && request.auth.uid == uid; 
     }
 
-    // `users` collection
-    // Os usuários só podem ler e escrever seus próprios perfis.
-    match /users/{userId} {
-      allow read, write: if isOwner(userId);
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
     }
 
-    // `allowlist` collection
-    // Apenas o backend (Cloud Functions com Admin SDK) pode ler ou escrever.
-    // Ninguém do lado do cliente pode acessar esta lista diretamente.
-    match /allowlist/{email} {
-      allow read, write: if false;
+    match /allowlist/{doc} {
+      // Ninguém pode ler ou escrever diretamente na allowlist. Apenas o backend (Admin SDK)
+      allow read, write: if false; 
     }
 
-    // `usernames` collection
-    // A leitura pode ser pública para verificar a disponibilidade de nomes de usuário
-    // em tempo real durante o cadastro.
-    // A escrita é bloqueada para o cliente, só pode ser feita via Cloud Function
-    // para garantir a atomicidade da operação (transação).
     match /usernames/{username} {
-      allow read: if isSignedIn(); // Permitir leitura para usuários logados que estão se cadastrando
-      allow write: if false; // Apenas via Admin SDK (Functions)
+      // Permitir leitura pública pode ser útil para verificar a disponibilidade do nome de usuário no cliente.
+      // A escrita é bloqueada para garantir a integridade através da Cloud Function.
+      allow read: if true; 
+      allow write: if false; 
     }
   }
 }
