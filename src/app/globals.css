@@ -155,7 +155,33 @@
     -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 60%, transparent 100%);
     mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 60%, transparent 100%);
   }
+  /* Animation for the chat sidebar */
+  .chat-sidebar-slide-in {
+    animation: slide-in 0.3s ease-out forwards;
+  }
+  .chat-sidebar-slide-out {
+    animation: slide-out 0.3s ease-in forwards;
+  }
 }
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
 
 @keyframes shine {
   to {
