@@ -9,7 +9,7 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { BookUser, CheckCircle, Clock, PlayCircle, Video, BookCopy, PlusCircle } from 'lucide-react';
+import { BookUser, CheckCircle, Clock, PlayCircle, Video, BookCopy, PlusCircle, RefreshCw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Progress } from '@/components/ui/progress';
 
@@ -26,7 +26,7 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
   
   // Calculate total lessons for the current course for progress bar
   const totalLessons = currentCourse.modules.reduce((acc, module) => acc + module.lessons.length, 0);
-  const completedLessons = 5; // Static example
+  const completedLessons = 0; // Static example, as lessons are not available
 
   // Generate default values to keep all accordions open
   const defaultAccordionValue = courses.flatMap((course, courseIndex) => 
@@ -34,9 +34,6 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
   );
 
   const handleLessonClick = (lesson: Lesson, course: Course) => {
-    // Note: In a real app, you might want to update the URL with next/router
-    // to reflect the new course slug if the lesson is from a different course.
-    // For now, we just update the player and highlight the active lesson.
     setActiveLesson(lesson);
   }
 
@@ -47,22 +44,15 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
         
         {/* Main Content - Video Player */}
         <div className="flex-1 flex flex-col bg-black">
-          <div className="relative aspect-video bg-black flex items-center justify-center">
-            {activeLesson.videoUrl ? (
-                <iframe 
-                    src={activeLesson.videoUrl} 
-                    title={activeLesson.title} 
-                    frameBorder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowFullScreen
-                    className="w-full h-full"
-                ></iframe>
-            ) : (
-                <div className='text-center text-muted-foreground'>
-                    <Video className="w-16 h-16 mx-auto mb-2"/>
-                    <p>Selecione uma aula para começar.</p>
+          <div className="relative aspect-video bg-black flex items-center justify-center p-8">
+            <div className='text-center text-muted-foreground glassmorphism p-10 rounded-2xl border border-primary/20 flex flex-col items-center gap-4'>
+                <div className="relative mb-2">
+                    <RefreshCw className="w-16 h-16 text-primary animate-spin" style={{ animationDuration: '3s' }}/>
+                    <BookCopy className="w-8 h-8 text-white absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
                 </div>
-            )}
+                <h2 className="text-2xl font-headline font-bold text-white soft-glow">Conteúdo em atualização</h2>
+                <p>Esta aula estará disponível em breve. Estamos preparando o melhor para você!</p>
+            </div>
           </div>
           <div className="p-6 space-y-4">
             <h1 className="text-3xl font-headline font-bold text-white">{activeLesson.title}</h1>
@@ -122,14 +112,14 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
                                               </button>
                                           </li>
                                       ))}
-                                       <li className="flex items-center gap-3 px-6 py-3 text-sm text-muted-foreground/70 cursor-not-allowed">
-                                            <PlusCircle className="w-5 h-5 flex-shrink-0" />
-                                            <span className="flex-grow">Novas aulas em breve...</span>
-                                        </li>
                                   </ul>
                               </AccordionContent>
                           </AccordionItem>
                         ))}
+                        <div className="flex items-center gap-3 px-6 py-4 text-sm text-muted-foreground/70">
+                            <PlusCircle className="w-5 h-5 flex-shrink-0" />
+                            <span className="flex-grow">Novas aulas em breve...</span>
+                        </div>
                       </div>
                     ))}
                  </Accordion>

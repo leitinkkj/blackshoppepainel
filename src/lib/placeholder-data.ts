@@ -168,8 +168,8 @@ export const courses: Course[] = [
         {
           title: "Módulo 1: Aulas Essenciais",
           lessons: [
-            { title: "Como falar do jeito certo e atingir o público correto", duration: "10:45", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_1" },
-            { title: "Gatilhos Mentais", duration: "14:20", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_2" },
+            { title: "Como falar do jeito certo e atingir o público correto", duration: "10:45", videoUrl: "" },
+            { title: "Gatilhos Mentais", duration: "14:20", videoUrl: "" },
           ]
         }
       ]
@@ -188,7 +188,7 @@ export const courses: Course[] = [
         {
           title: "Módulo 1: Aula Essencial",
           lessons: [
-            { title: "Como subir campanhas que realmente convertem", duration: "18:30", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_6" },
+            { title: "Como subir campanhas que realmente convertem", duration: "18:30", videoUrl: "" },
           ]
         },
       ]
@@ -207,7 +207,7 @@ export const courses: Course[] = [
         {
           title: "Módulo 1: Aula Essencial",
           lessons: [
-            { title: "Como decidir as cores e logos da sua marca", duration: "15:10", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_8" },
+            { title: "Como decidir as cores e logos da sua marca", duration: "15:10", videoUrl: "" },
           ]
         }
       ]
@@ -226,7 +226,7 @@ export const courses: Course[] = [
         {
             title: "Módulo 1: Aula Essencial",
             lessons: [
-                { title: "Como estruturar o perfil do jeito certo", duration: "16:45", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_10" },
+                { title: "Como estruturar o perfil do jeito certo", duration: "16:45", videoUrl: "" },
             ]
         }
       ]
@@ -245,7 +245,7 @@ export const courses: Course[] = [
         {
             title: "Módulo 1: Aula Essencial",
             lessons: [
-                { title: "Usando IA para fazer os melhores criativos possíveis", duration: "20:00", videoUrl: "https://www.youtube.com/embed/VIDEO_ID_12" },
+                { title: "Usando IA para fazer os melhores criativos possíveis", duration: "20:00", videoUrl: "" },
             ]
         }
       ]
