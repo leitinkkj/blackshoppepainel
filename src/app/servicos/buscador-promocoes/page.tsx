@@ -5,8 +5,7 @@ import * as React from 'react';
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Pickaxe, Search, Sparkles } from 'lucide-react';
-import Image from 'next/image';
+import { Pickaxe, Search } from 'lucide-react';
 import { MiningAnimation } from '@/components/black-shoppe/MiningAnimation';
 import { cn } from '@/lib/utils';
 
@@ -93,4 +92,3 @@ export default function BuscadorPromocoesPage() {
     </div>
   );
 }
-
