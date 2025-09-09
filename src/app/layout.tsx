@@ -29,19 +29,21 @@ export default function RootLayout({
         <title>BLACK SHOPPE</title>
         <meta name="description" content="A futuristic and impactful B2B marketplace." />
       </head>
-      <body className="flex">
-        <ThemeProvider
-            attribute="class"
-            defaultTheme="dark"
-            enableSystem
-            disableTransitionOnChange
-        >
-          <div className="flex-1">
-            {children}
-          </div>
-          <GlobalChat />
-          <Toaster />
-        </ThemeProvider>
+      <body>
+        <div className="relative flex min-h-screen">
+          <ThemeProvider
+              attribute="class"
+              defaultTheme="dark"
+              enableSystem
+              disableTransitionOnChange
+          >
+            <main className="flex-1">
+              {children}
+            </main>
+            <GlobalChat />
+            <Toaster />
+          </ThemeProvider>
+        </div>
       </body>
     </html>
   );

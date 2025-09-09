@@ -8,7 +8,6 @@ import { MessageSquare, Send, X, Users, ChevronLeft, ChevronRight } from 'lucide
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import Image from 'next/image';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { Separator } from '@/components/ui/separator';
 import { ChatBubble } from './ChatBubble';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from '../ui/scroll-area';
@@ -44,19 +43,22 @@ export function GlobalChat() {
     }
 
     return (
-        <div className="hidden md:flex relative">
-            {isOpen && (
-                 <div className={cn(
-                    "h-screen w-80 lg:w-96 flex flex-col bg-card border-l border-border transition-transform duration-300 ease-in-out",
-                    isOpen ? 'chat-sidebar-slide-in' : 'chat-sidebar-slide-out'
-                )}>
-                   <ChatContent onClose={() => setIsOpen(false)} />
-                </div>
-            )}
-            <div className="absolute top-1/2 -left-5 -translate-y-1/2">
-                <Button size="icon" onClick={() => setIsOpen(!isOpen)} className="rounded-full h-10 w-10 border-2 border-border bg-card hover:bg-accent text-foreground">
+        <div className="hidden md:block sticky top-0 h-screen">
+             <div className={cn(
+                "h-full flex flex-col bg-card border-l border-border transition-all duration-300 ease-in-out relative",
+                isOpen ? 'w-80 lg:w-96' : 'w-0'
+            )}>
+                 <Button 
+                    size="icon" 
+                    onClick={() => setIsOpen(!isOpen)} 
+                    className="absolute top-1/2 -left-5 -translate-y-1/2 rounded-full h-10 w-10 border-2 border-border bg-card hover:bg-accent text-foreground z-20"
+                >
                     {isOpen ? <ChevronRight /> : <ChevronLeft />}
                 </Button>
+
+                <div className={cn("flex flex-col h-full transition-opacity duration-200", isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none')}>
+                   <ChatContent onClose={() => setIsOpen(false)} />
+                </div>
             </div>
         </div>
     )
@@ -65,7 +67,7 @@ export function GlobalChat() {
 
 const ChatContent = ({ onClose }: { onClose: () => void }) => (
      <>
-        <header className="p-4 border-b border-border flex items-center justify-between">
+        <header className="p-4 border-b border-border flex items-center justify-between flex-shrink-0">
             <div className="flex items-center gap-3">
                 <Users className="w-6 h-6 text-primary" />
                 <h2 className="font-headline text-xl font-bold text-white">Chat Global</h2>
@@ -81,7 +83,7 @@ const ChatContent = ({ onClose }: { onClose: () => void }) => (
             </div>
         </ScrollArea>
 
-        <footer className="p-4 border-t border-border mt-auto">
+        <footer className="p-4 border-t border-border mt-auto flex-shrink-0">
              <div className="relative flex items-center">
                 <Input 
                     placeholder="Digite sua mensagem..."
