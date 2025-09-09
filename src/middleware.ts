@@ -3,6 +3,8 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
 export function middleware(request: NextRequest) {
+  return NextResponse.next();
+  /*
   const token = request.cookies.get('firebaseIdToken');
   const { pathname } = request.nextUrl;
 
@@ -22,6 +24,7 @@ export function middleware(request: NextRequest) {
   }
 
   return NextResponse.next();
+  */
 }
 
 export const config = {
