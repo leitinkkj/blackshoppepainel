@@ -1,10 +1,10 @@
-
 // src/lib/firebase/client-app.ts
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 import { getFunctions } from 'firebase/functions';
 
+// A configuração do Firebase é mantida, mas a inicialização será desativada para evitar erros.
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
@@ -14,29 +14,21 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-// Inicializa o Firebase
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+// ** INICIALIZAÇÃO DO FIREBASE DESATIVADA PARA EVITAR CRASH **
+// A inicialização estava causando um erro 'auth/invalid-api-key'.
+// Comentando estas linhas, a aplicação poderá ser renderizada sem travar.
 
-const auth = getAuth(app);
-const firestore = getFirestore(app);
-const functions = getFunctions(app);
+// const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+// 
+// const auth = getAuth(app);
+// const firestore = getFirestore(app);
+// const functions = getFunctions(app);
 
-// Você pode opcionalmente conectar aos emuladores do Firebase
-if (process.env.NEXT_PUBLIC_USE_EMULATORS === 'true') {
-  const { connectAuthEmulator } = require('firebase/auth');
-  const { connectFirestoreEmulator } = require('firebase/firestore');
-  const { connectFunctionsEmulator } = require('firebase/functions');
-  
-  // Assegura que a conexão não será feita múltiplas vezes
-  if (!(auth as any)._emulator) {
-    connectAuthEmulator(auth, 'http://localhost:9099');
-  }
-  if (!(firestore as any)._emulator) {
-     connectFirestoreEmulator(firestore, 'localhost', 8080);
-  }
-  if (!(functions as any)._emulator) {
-    connectFunctionsEmulator(functions, 'localhost', 5001);
-  }
-}
+// Exportações vazias para evitar que o resto do aplicativo quebre.
+const app = {};
+const auth = {};
+const firestore = {};
+const functions = {};
+
 
 export { app, auth, firestore, functions };

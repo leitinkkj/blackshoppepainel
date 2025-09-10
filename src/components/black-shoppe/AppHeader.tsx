@@ -23,7 +23,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 
 export function AppHeader() {
-  const { signOut } = useAuth();
+  const { signOut, user } = useAuth();
 
   return (
     <header className="sticky top-0 z-40 flex flex-col border-b border-black/10 dark:border-white/10 bg-background/80 shadow-sm">

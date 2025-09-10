@@ -3,9 +3,12 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { onAuthStateChanged, User, signOut as firebaseSignOut } from 'firebase/auth';
-import { auth } from '@/lib/firebase/client-app';
-import { deleteCookie, setCookie } from 'cookies-next';
+// import { onAuthStateChanged, User, signOut as firebaseSignOut } from 'firebase/auth';
+// import { auth } from '@/lib/firebase/client-app';
+// import { deleteCookie, setCookie } from 'cookies-next';
+
+// Tipo 'User' simplificado para evitar dependência do Firebase
+type User = object;
 
 interface AuthContextType {
   user: User | null;
@@ -16,33 +19,16 @@ interface AuthContextType {
 const AuthContext = React.createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = React.useState<User | null>(null);
-  const [loading, setLoading] = React.useState(true);
+  // A autenticação está desativada, então o usuário é sempre nulo e o carregamento é sempre falso.
+  const user: User | null = null;
+  const loading = false;
   const router = useRouter();
 
-  React.useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      setUser(user);
-      setLoading(false);
-      
-      if (user) {
-        // Define o cookie quando o usuário está logado
-        const token = await user.getIdToken();
-        setCookie('firebaseIdToken', token, { path: '/' });
-      } else {
-        // Remove o cookie quando o usuário faz logout
-        deleteCookie('firebaseIdToken', { path: '/' });
-      }
-    });
-
-    return () => unsubscribe();
-  }, []);
 
   const signOut = async () => {
-    await firebaseSignOut(auth);
-    deleteCookie('firebaseIdToken', { path: '/' });
-    // O middleware cuidará do redirecionamento
-    router.push('/auth'); 
+    // A função de logout não fará nada, mas é mantida para não quebrar chamadas.
+    console.log("Autenticação desativada. Logout não é necessário.");
+    // router.push('/'); // Redireciona para a home
   };
 
   const value = { user, loading, signOut };
