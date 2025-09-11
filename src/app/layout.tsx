@@ -2,8 +2,7 @@
 import './globals.css';
 import { Inter, Orbitron, Audiowide } from 'next/font/google';
 import { cn } from '@/lib/utils';
-import { Sidebar } from '@/components/launcher/Sidebar';
-import { ParticleBackground } from '@/components/launcher/ParticleBackground';
+import { Toaster } from '@/components/ui/toaster';
 
 const orbitron = Orbitron({
   subsets: ['latin'],
@@ -40,20 +39,15 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <title>BLACK SHOPPE LAUNCHER</title>
+        <title>BLACK SHOPPE</title>
         <meta
           name="description"
-          content="A futuristic and premium launcher experience."
+          content="A sua central de negócios para encontrar os melhores fornecedores, produtos e estratégias para decolar sua loja."
         />
       </head>
-      <body className="font-sans overflow-hidden">
-        <div className="relative w-full h-screen flex bg-background">
-          <ParticleBackground />
-          <Sidebar />
-          <div className="flex-1 flex flex-col overflow-hidden">
-            <main className="flex-1 overflow-y-auto p-5">{children}</main>
-          </div>
-        </div>
+      <body className="font-sans bg-background">
+        {children}
+        <Toaster />
       </body>
     </html>
   );

@@ -9,15 +9,43 @@ import {
   X,
   Zap,
   Star,
+  Rocket,
 } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { Button } from "@/components/ui/button"
+import Link from 'next/link';
+
+const servicesNavItems = [
+    { label: 'Aulas Black', href: '/servicos/aulas-black' },
+    { label: 'Assistente Virtual', href: '/servicos/assistente-virtual' },
+    { label: 'Buscador de Promoções', href: '/servicos/buscador-promocoes' },
+    { label: 'Sala VIP', href: '/servicos/sala-vip' },
+]
 
 export function TopBar() {
   return (
     <div className="h-12 flex items-center justify-between px-5">
       <div className="flex items-center gap-3">
-        <Twitter className="w-5 h-5 text-muted-foreground hover:text-primary cursor-pointer transition-colors" />
-        <Instagram className="w-5 h-5 text-muted-foreground hover:text-primary cursor-pointer transition-colors" />
-        <Disc className="w-5 h-5 text-muted-foreground hover:text-primary cursor-pointer transition-colors" />
+         <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button variant="outline">Serviços</Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+                {servicesNavItems.map((item) => (
+                    <Link href={item.href} key={item.label}>
+                        <DropdownMenuItem>
+                            <Rocket className="mr-2 h-4 w-4" />
+                            {item.label}
+                        </DropdownMenuItem>
+                    </Link>
+                ))}
+            </DropdownMenuContent>
+        </DropdownMenu>
       </div>
 
       <div className="flex items-center gap-4">
