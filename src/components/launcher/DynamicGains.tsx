@@ -57,7 +57,7 @@ export const DynamicGains = () => {
   const Icon = currentGain.icon;
 
   return (
-    <div className="w-full h-16 md:h-20 rounded-xl glassmorphism border border-primary/20 p-2 overflow-hidden">
+    <div className="w-fit mb-2 glassmorphism border border-primary/20 p-2 rounded-xl overflow-hidden">
       <div
         className={cn(
           'flex items-center gap-3 w-full h-full transition-all duration-500',
