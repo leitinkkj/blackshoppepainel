@@ -14,7 +14,7 @@ const gainsData = [
   { icon: Trophy, user: 'Marcos', action: 'garantiu', item: 'Teclado Gamer por R$99' },
 ];
 
-const MAX_BALLOONS = 3;
+const MAX_BALLOONS = 2;
 const NOTIFICATION_INTERVAL = 3000; // 3 seconds
 
 type Gain = {
