@@ -13,23 +13,33 @@ import { cn } from '@/lib/utils';
 import Link from 'next/link';
 
 const sidebarItems = [
-  { icon: Play, label: 'Launch' },
-  { icon: User, label: 'Profile' },
+  { icon: Play, label: 'Launch', href: '/' },
+  { icon: User, label: 'Profile', href: '/conta' },
   { icon: LayoutGrid, label: 'Dashboard' },
-  { icon: ShoppingBag, label: 'Marketplace' },
+  { icon: ShoppingBag, label: 'Marketplace', href: '/marketplace' },
 ];
 
 const SidebarButton = ({
   icon: Icon,
   label,
+  href,
 }: {
   icon: React.ElementType;
   label: string;
-}) => (
-  <button className="group relative w-12 h-12 flex items-center justify-center rounded-[14px] transition-all duration-med ease-out hover:bg-white/5 hover:shadow-glow hover:scale-110">
-    <Icon className="w-8 h-8 text-muted-foreground transition-colors duration-med group-hover:text-primary" />
-  </button>
-);
+  href?: string;
+}) => {
+  const buttonContent = (
+      <div className="group relative w-12 h-12 flex items-center justify-center rounded-[14px] transition-all duration-med ease-out hover:bg-white/5 hover:shadow-glow hover:scale-110">
+        <Icon className="w-8 h-8 text-muted-foreground transition-colors duration-med group-hover:text-primary" />
+      </div>
+  );
+
+  if (href) {
+    return <Link href={href}>{buttonContent}</Link>;
+  }
+
+  return <button>{buttonContent}</button>
+};
 
 export function Sidebar() {
   return (
@@ -43,7 +53,7 @@ export function Sidebar() {
 
         <div className="flex flex-col items-center gap-4">
           {sidebarItems.map((item) => (
-            <SidebarButton key={item.label} icon={item.icon} label={item.label} />
+            <SidebarButton key={item.label} icon={item.icon} label={item.label} href={item.href} />
           ))}
         </div>
 
