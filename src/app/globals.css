@@ -83,15 +83,15 @@
 
   /* Hero Card Animations */
   @keyframes hero-glitch {
-    2%,64% { transform: translate(2px,0) skew(0deg); }
-    4%,60% { transform: translate(-2px,0) skew(0deg); }
-    62% { transform: translate(0,0) skew(5deg); }
+    2%,64% { transform: translate(1px,0) skew(0deg); }
+    4%,60% { transform: translate(-1px,0) skew(0deg); }
+    62% { transform: translate(0,0) skew(0.5deg); }
   }
 
   @keyframes hero-glitch-2 {
-    2%,64% { transform: translate(0, 2px) skew(0deg); }
-    4%,60% { transform: translate(0,-2px) skew(0deg); }
-    62% { transform: translate(0,0) skew(0, 5deg); }
+    2%,64% { transform: translate(0, 1px) skew(0deg); }
+    4%,60% { transform: translate(0,-1px) skew(0deg); }
+    62% { transform: translate(0,0) skew(0, 0.2deg); }
   }
   
   @keyframes hero-card-glitch {
@@ -119,7 +119,7 @@
 
   .hero-glitch-text {
     position: relative;
-    animation: hero-glitch 1s infinite linear alternate-reverse;
+    animation: hero-glitch 2s infinite linear alternate-reverse;
   }
 
   .hero-glitch-text::before,
@@ -135,15 +135,15 @@
   }
 
   .hero-glitch-text::before {
-    left: 2px;
-    text-shadow: -2px 0 #FF3B3B;
+    left: 1px;
+    text-shadow: -1px 0 hsla(0, 100%, 50%, 0.7);
     animation: hero-glitch-2 1.5s infinite linear alternate-reverse;
     mix-blend-mode: color-dodge;
   }
 
   .hero-glitch-text::after {
-    left: -2px;
-    text-shadow: -2px 0 #22C55E, 2px 2px #6C5CE7;
+    left: -1px;
+    text-shadow: -1px 0 hsla(142, 71%, 45%, 0.5), 1px 1px hsla(258, 77%, 62%, 0.5);
     animation: hero-glitch 2s infinite linear alternate-reverse;
     mix-blend-mode: screen;
   }
@@ -162,8 +162,8 @@
       bottom: 0;
       background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
       z-index: 2;
-      background-size: 100% 4px, 6px 100%;
+      background-size: 100% 2px, 3px 100%;
       pointer-events: none;
-      animation: scanlines 2s infinite linear;
+      animation: scanlines 4s infinite linear;
   }
 }
