@@ -13,6 +13,7 @@ import {
 } from 'react-resizable-panels';
 import { ParticleBackground } from '@/components/launcher/ParticleBackground';
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
+import { NicheCarousel } from '@/components/launcher/NicheCarousel';
 
 export default function LauncherPage() {
   const [isMobile, setIsMobile] = React.useState(false);
@@ -44,6 +45,9 @@ export default function LauncherPage() {
               <ChatPanel />
             </Panel>
           </PanelGroup>
+          <div className="mt-5">
+            <NicheCarousel />
+          </div>
           <div className="mt-5">
             <FeaturedCarousel />
           </div>
