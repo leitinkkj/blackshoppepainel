@@ -1,6 +1,5 @@
 
-import { Bell, Minus, Square, Star, X, Zap } from 'lucide-react';
-import { Button } from '../ui/button';
+import { Bell, Zap } from 'lucide-react';
 
 export function TopBar() {
   return (
@@ -27,10 +26,6 @@ export function TopBar() {
             6
           </div>
         </div>
-        <div className="w-px h-6 bg-border mx-2" />
-        <Minus className="w-6 h-6 text-muted-foreground hover:text-primary cursor-pointer transition-colors" />
-        <Square className="w-5 h-5 text-muted-foreground hover:text-primary cursor-pointer transition-colors" />
-        <X className="w-6 h-6 text-muted-foreground hover:text-primary cursor-pointer transition-colors" />
       </div>
     </div>
   );
