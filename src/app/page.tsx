@@ -9,10 +9,10 @@ export default function LauncherPage() {
     <div className="w-full max-w-[1280px] mx-auto">
       <TopBar />
       <div className="grid grid-cols-12 gap-5 mt-4">
-        <div className="col-span-12 lg:col-span-9">
+        <div className="col-span-9">
           <HeroCard />
         </div>
-        <div className="col-span-12 lg:col-span-3">
+        <div className="col-span-3">
           <ChatPanel />
         </div>
         <div className="col-span-12 mt-5">
