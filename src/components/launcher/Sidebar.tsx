@@ -64,7 +64,7 @@ const SidebarButton = ({
 
 export function Sidebar() {
   return (
-    <aside className="h-full w-16 sm:w-[72px] lg:w-[84px] flex-shrink-0 bg-card/80 border-r border-border rounded-r-2xl shadow-lg">
+    <aside className="h-full w-16 sm:w-[72px] lg:w-[84px] flex-shrink-0 bg-card/80 border-r border-border rounded-r-2xl shadow-lg z-20">
       <div className="flex flex-col items-center justify-between h-full py-5">
         <Link href="/">
           <div className="w-12 h-12 lg:w-16 lg:h-16 rounded-full flex items-center justify-center bg-background border-2 border-primary shadow-glow cursor-pointer">
