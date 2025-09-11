@@ -11,7 +11,7 @@ import {
   Bot,
   Pickaxe,
   Gem,
-  SeparatorHorizontal,
+  MessageSquare,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
@@ -21,6 +21,7 @@ import { Separator } from '../ui/separator';
 const mainNavItems = [
   { icon: Play, label: 'Launch', href: '/' },
   { icon: ShoppingBag, label: 'Marketplace', href: '/marketplace' },
+  { icon: MessageSquare, label: 'Chats', href: '/chats' },
   { icon: User, label: 'Profile', href: '/conta' },
 ];
 
