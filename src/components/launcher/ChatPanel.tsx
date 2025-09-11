@@ -17,9 +17,9 @@ const mockMessages = [
 
 export function ChatPanel() {
   return (
-    <div className="relative w-full h-[360px] rounded-xl bg-card border border-border shadow-default flex flex-col animate-fade-in-up" style={{animationDelay: '150ms'}}>
-      <div className="flex items-center justify-between p-4 border-b border-border">
-        <h2 className="font-orbitron font-bold text-white">Chat Global</h2>
+    <div className="relative w-full h-[360px] rounded-xl flex flex-col animate-fade-in-up chat-panel-premium" style={{animationDelay: '150ms'}}>
+      <div className="flex items-center justify-between p-4 border-b border-white/10">
+        <h2 className="font-orbitron font-bold text-white chat-header-glitch" data-text="Chat Global">Chat Global</h2>
         <div className="flex items-center gap-1.5 h-6 px-2 rounded-full bg-secondary">
           <Zap className="w-3 h-3 text-bk-success" />
           <span className="text-xs font-semibold text-muted-foreground">
@@ -36,11 +36,11 @@ export function ChatPanel() {
         </div>
       </ScrollArea>
 
-      <div className="p-3 border-t border-border mt-auto">
+      <div className="p-3 border-t border-white/10 mt-auto">
         <div className="relative">
           <Input
             placeholder="Escreva aqui..."
-            className="h-10 rounded-md bg-input border-border pr-10"
+            className="h-10 rounded-md bg-input/80 border-border pr-10"
           />
           <Button
             size="icon"
