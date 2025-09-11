@@ -197,4 +197,82 @@
       pointer-events: none;
       animation: scanlines 4s infinite linear;
   }
+
+  /* Dynamic Gains Notification Balloon */
+  .notification-balloon {
+    @apply bg-black/70 backdrop-blur-sm border border-primary/40 shadow-[0_0_15px_hsl(var(--primary)/0.3)];
+    animation: neon-border-pulse-subtle 2s infinite ease-in-out;
+  }
+  .notification-balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid hsl(var(--primary) / 0.4);
+  }
+
+  @keyframes neon-border-pulse-subtle {
+    0%, 100% { box-shadow: 0 0 15px hsl(var(--primary) / 0.3), inset 0 0 5px hsl(var(--primary) / 0.2); }
+    50% { box-shadow: 0 0 20px hsl(var(--primary) / 0.5), inset 0 0 8px hsl(var(--primary) / 0.3); }
+  }
+
+  @keyframes balloon-enter {
+    0% { opacity: 0; transform: translateY(30px) scale(0.8); }
+    60% { opacity: 1; transform: translateY(-5px) scale(1.05); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes float-idle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  @keyframes glitch-dissolve {
+    0% { opacity: 1; transform: scale(1); filter: none; }
+    50% { opacity: 0.5; transform: scale(1.05) skewX(5deg); filter: contrast(200%); }
+    100% { opacity: 0; transform: scale(0.9) skewX(-5deg); filter: contrast(200%); }
+  }
+  
+  @keyframes icon-pulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 3px hsl(var(--primary))); }
+    50% { transform: scale(1.1); filter: drop-shadow(0 0 6px hsl(var(--primary))); }
+  }
+
+  .animate-balloon-enter { animation: balloon-enter 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+  .animate-float-idle { animation: float-idle 3s ease-in-out infinite; }
+  .animate-glitch-dissolve { animation: glitch-dissolve 0.8s forwards; }
+  .animate-icon-pulse { animation: icon-pulse 1.5s ease-in-out infinite; }
+  
+  /* Subtle Glitch Text for Notifications */
+  .gain-glitch-text-subtle {
+    position: relative;
+  }
+  .gain-glitch-text-subtle::before,
+  .gain-glitch-text-subtle::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+    clip: rect(0, 900px, 0, 0);
+  }
+  .gain-glitch-text-subtle::before {
+    left: 1px;
+    text-shadow: -1px 0 hsla(26, 100%, 50%, 0.5);
+    animation: gain-glitch 5s infinite cubic-bezier(.25,.46,.45,.94) reverse;
+  }
+  .gain-glitch-text-subtle::after {
+    left: -1px;
+    text-shadow: -1px 0 hsla(210, 100%, 50%, 0.3);
+    animation: gain-glitch 5s infinite cubic-bezier(.25,.46,.45,.94);
+  }
+
 }

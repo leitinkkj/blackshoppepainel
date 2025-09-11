@@ -31,21 +31,23 @@ export default function LauncherPage() {
     <div className="relative min-h-screen flex flex-col sm:flex-row bg-background overflow-hidden">
       <ParticleBackground />
       <Sidebar />
-      <main className="flex-1 flex flex-col p-4 sm:p-5 overflow-y-auto">
+      <main className="flex-1 flex flex-col p-4 sm:p-5 overflow-hidden">
         <TopBar />
         <div className="flex-1 flex flex-col gap-5 mt-4">
           <DynamicGains />
-          <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'}>
-            <Panel defaultSize={75} minSize={30} className="overflow-hidden">
-              <HeroCard />
-            </Panel>
-            <PanelResizeHandle className={isMobile ? 'h-4 w-full flex justify-center' : 'w-4 flex items-center justify-center bg-transparent group'}>
-              <div className={isMobile ? 'h-1 w-10 mx-auto rounded-full bg-border group-hover:bg-primary transition-colors' : "w-1 h-10 rounded-full bg-border group-hover:bg-primary transition-colors"} />
-            </PanelResizeHandle>
-            <Panel defaultSize={25} minSize={20} className="overflow-hidden">
-              <ChatPanel />
-            </Panel>
-          </PanelGroup>
+          <div className="flex-1 overflow-hidden">
+            <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="h-full">
+              <Panel defaultSize={75} minSize={30} className="overflow-hidden">
+                <HeroCard />
+              </Panel>
+              <PanelResizeHandle className={isMobile ? 'h-4 w-full flex justify-center' : 'w-4 flex items-center justify-center bg-transparent group'}>
+                <div className={isMobile ? 'h-1 w-10 mx-auto rounded-full bg-border group-hover:bg-primary transition-colors' : "w-1 h-10 rounded-full bg-border group-hover:bg-primary transition-colors"} />
+              </PanelResizeHandle>
+              <Panel defaultSize={25} minSize={20} className="overflow-hidden">
+                <ChatPanel />
+              </Panel>
+            </PanelGroup>
+          </div>
           <div className="mt-5">
             <FeaturedCarousel />
           </div>
