@@ -83,24 +83,14 @@
 
   /* Hero Card Animations */
   @keyframes hero-glitch {
-    2%,64% { transform: translate(1px,0) skew(0deg); }
-    4%,60% { transform: translate(-1px,0) skew(0deg); }
-    62% { transform: translate(0,0) skew(0.5deg); }
-  }
-
-  @keyframes hero-glitch-2 {
-    2%,64% { transform: translate(0, 1px) skew(0deg); }
-    4%,60% { transform: translate(0,-1px) skew(0deg); }
-    62% { transform: translate(0,0) skew(0, 0.2deg); }
-  }
-  
-  @keyframes hero-card-glitch {
-    0%, 100% { transform: translate(0, 0); }
-    2% { transform: translate(-2px, 2px); }
-    4% { transform: translate(2px, -2px); }
-    6% { transform: translate(-2px, -2px); }
-    8% { transform: translate(2px, 2px); }
-    10% { transform: translate(0, 0); }
+    0%, 2%, 100% {
+      transform: none;
+      opacity: 1;
+    }
+    1% {
+      transform: translate(-0.5px, 0.5px) skewX(0.5deg);
+      opacity: 0.8;
+    }
   }
 
   @keyframes neon-border-pulse {
@@ -114,12 +104,12 @@
   }
 
   .hero-card-container {
-    animation: hero-card-glitch 8s infinite steps(1, end), neon-border-pulse 4s infinite ease-in-out;
+    animation: neon-border-pulse 4s infinite ease-in-out;
   }
 
   .hero-glitch-text {
     position: relative;
-    animation: hero-glitch 2s infinite linear alternate-reverse;
+    animation: hero-glitch 2s infinite steps(1, end);
   }
 
   .hero-glitch-text::before,
@@ -132,20 +122,19 @@
     height: 100%;
     background: transparent;
     overflow: hidden;
+    clip: rect(0, 900px, 0, 0);
   }
 
   .hero-glitch-text::before {
     left: 1px;
     text-shadow: -1px 0 hsla(0, 100%, 50%, 0.7);
-    animation: hero-glitch-2 1.5s infinite linear alternate-reverse;
-    mix-blend-mode: color-dodge;
+    animation: hero-glitch 2s infinite steps(1, end) reverse;
   }
 
   .hero-glitch-text::after {
     left: -1px;
-    text-shadow: -1px 0 hsla(142, 71%, 45%, 0.5), 1px 1px hsla(258, 77%, 62%, 0.5);
-    animation: hero-glitch 2s infinite linear alternate-reverse;
-    mix-blend-mode: screen;
+    text-shadow: -1px 0 hsla(240, 100%, 50%, 0.6);
+    animation: hero-glitch 2s infinite steps(1, end) reverse;
   }
 
   .hero-card-container:hover .hero-glitch-text {
