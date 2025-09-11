@@ -1,15 +1,16 @@
+
 'use client';
 import { Rocket, Trophy, Gem, Gift, Zap } from 'lucide-react';
 import React, { useState, useEffect, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 
 const gainsData = [
-  { icon: Gem, user: 'Ruan', action: 'minerou promoção de', item: 'iPhone 16 por 1499' },
-  { icon: Trophy, user: 'Camila', action: 'achou', item: 'Nike Air Force por 199 no atacado' },
-  { icon: Rocket, user: 'Pedro', action: 'garantiu', item: 'Macbook Pro por 2k' },
-  { icon: Gift, user: 'Ana', action: 'minerou promo exclusiva de', item: 'perfume Dior por 250' },
-  { icon: Zap, user: 'Thiago', action: 'encontrou', item: "TV 65' por 1200 no varejo" },
-  { icon: Gem, user: 'Julia', action: 'achou oferta relâmpago de', item: 'Smartwatch V9 com 30% OFF' },
+  { icon: Gem, user: 'Ruan', action: 'minerou', item: 'iPhone 16 por R$1499' },
+  { icon: Trophy, user: 'Camila', action: 'achou', item: 'Nike Air Force por R$199' },
+  { icon: Rocket, user: 'Pedro', action: 'garantiu', item: 'Macbook Pro por R$2k' },
+  { icon: Gift, user: 'Ana', action: 'minerou', item: 'perfume Dior por R$250' },
+  { icon: Zap, user: 'Thiago', action: 'encontrou', item: "TV 65' por R$1200" },
+  { icon: Gem, user: 'Julia', action: 'achou', item: 'Smartwatch V9 com 30% OFF' },
   { icon: Trophy, user: 'Marcos', action: 'garantiu', item: 'Teclado Gamer por R$99' },
 ];
 
@@ -102,7 +103,7 @@ export const DynamicGains = () => {
               <div className="flex items-center justify-center">
                   <Icon className="w-6 h-6 text-primary animate-icon-pulse" />
               </div>
-              <div className="flex flex-col md:flex-row md:items-center text-sm">
+              <div className="flex flex-col sm:flex-row sm:items-center text-sm">
                 <span className="font-bold text-white mr-1.5">{gain.user}</span>
                 <span className="text-muted-foreground mr-1.5">{gain.action}</span>
                 <span className="font-bold text-primary relative gain-glitch-text-subtle" data-text={gain.item}>
