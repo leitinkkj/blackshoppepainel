@@ -1,41 +1,27 @@
 
-"use client";
-
 import './globals.css';
-import { Toaster } from "@/components/ui/toaster";
-import { Inter, Oswald } from 'next/font/google'
-import { ThemeProvider } from '@/hooks/use-theme';
-import { AuthProvider, useAuth } from '@/hooks/use-auth';
-import { usePathname } from 'next/navigation';
-import LoadingScreen from './loading';
+import { Inter, Orbitron, Audiowide } from 'next/font/google';
+import { cn } from '@/lib/utils';
+import { Sidebar } from '@/components/launcher/Sidebar';
+import { ParticleBackground } from '@/components/launcher/ParticleBackground';
+
+const orbitron = Orbitron({
+  subsets: ['latin'],
+  weight: ['700'],
+  variable: '--font-orbitron',
+});
+
+const audiowide = Audiowide({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-audiowide',
+});
 
 const inter = Inter({
   subsets: ['latin'],
+  weight: ['400', '600'],
   variable: '--font-inter',
-})
-
-const oswald = Oswald({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-oswald',
-})
-
-function AppContent({ children }: { children: React.ReactNode }) {
-  const { user, loading } = useAuth();
-  const pathname = usePathname();
-
-  // Lógica de autenticação e tela de loading desativada para permitir acesso direto.
-  // if (loading) {
-  //   return <LoadingScreen />;
-  // }
-  
-  // if (!user && pathname !== '/auth') {
-  //   return <LoadingScreen />;
-  // }
-
-  return <>{children}</>;
-}
-
+});
 
 export default function RootLayout({
   children,
@@ -43,23 +29,31 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${oswald.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={cn(
+        'dark',
+        orbitron.variable,
+        audiowide.variable,
+        inter.variable
+      )}
+      suppressHydrationWarning
+    >
       <head>
-        <title>BLACK SHOPPE</title>
-        <meta name="description" content="A futuristic and impactful B2B marketplace." />
+        <title>BLACK SHOPPE LAUNCHER</title>
+        <meta
+          name="description"
+          content="A futuristic and premium launcher experience."
+        />
       </head>
-      <body>
-        <AuthProvider>
-          <ThemeProvider
-              attribute="class"
-              defaultTheme="dark"
-              enableSystem
-              disableTransitionOnChange
-          >
-            <AppContent>{children}</AppContent>
-            <Toaster />
-          </ThemeProvider>
-        </AuthProvider>
+      <body className="font-sans overflow-hidden">
+        <div className="relative w-full h-screen flex bg-background">
+          <ParticleBackground />
+          <Sidebar />
+          <div className="flex-1 flex flex-col overflow-hidden">
+            <main className="flex-1 overflow-y-auto p-5">{children}</main>
+          </div>
+        </div>
       </body>
     </html>
   );

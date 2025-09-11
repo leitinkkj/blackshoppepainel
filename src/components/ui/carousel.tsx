@@ -199,7 +199,7 @@ const CarouselPrevious = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<typeof Button>
 >(({ className, variant = "ghost", size = "icon", ...props }, ref) => {
-  const { orientation, scrollPrev, canScrollPrev } = useCarousel()
+  const { scrollPrev, canScrollPrev } = useCarousel()
 
   return (
     <Button
@@ -207,17 +207,14 @@ const CarouselPrevious = React.forwardRef<
       variant={variant}
       size={size}
       className={cn(
-        "absolute h-12 w-12 rounded-full z-10 group glassmorphism disabled:opacity-0 transition-all duration-300 hover:scale-105 hover:border-primary/50 hover:shadow-[0_0_15px_hsl(var(--primary)/0.5)]",
-        orientation === "horizontal"
-          ? "left-2 top-1/2 -translate-y-1/2"
-          : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
+        "absolute h-11 w-11 rounded-full z-10 group bg-card/80 border border-border disabled:opacity-0 transition-all duration-300 hover:scale-105 hover:border-primary/50 hover:shadow-glow",
         className
       )}
       disabled={!canScrollPrev}
       onClick={scrollPrev}
       {...props}
     >
-      <ArrowLeft className="h-6 w-6 text-foreground/80 group-hover:text-primary transition-colors" />
+      <ArrowLeft className="h-6 w-6 text-muted-foreground group-hover:text-primary transition-colors" />
       <span className="sr-only">Previous slide</span>
     </Button>
   )
@@ -228,7 +225,7 @@ const CarouselNext = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<typeof Button>
 >(({ className, variant = "ghost", size = "icon", ...props }, ref) => {
-  const { orientation, scrollNext, canScrollNext } = useCarousel()
+  const { scrollNext, canScrollNext } = useCarousel()
 
   return (
     <Button
@@ -236,17 +233,14 @@ const CarouselNext = React.forwardRef<
       variant={variant}
       size={size}
       className={cn(
-        "absolute h-12 w-12 rounded-full z-10 group glassmorphism disabled:opacity-0 transition-all duration-300 hover:scale-105 hover:border-primary/50 hover:shadow-[0_0_15px_hsl(var(--primary)/0.5)]",
-        orientation === "horizontal"
-          ? "right-2 top-1/2 -translate-y-1/2"
-          : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
+        "absolute h-11 w-11 rounded-full z-10 group bg-card/80 border border-border disabled:opacity-0 transition-all duration-300 hover:scale-105 hover:border-primary/50 hover:shadow-glow",
         className
       )}
       disabled={!canScrollNext}
       onClick={scrollNext}
       {...props}
     >
-      <ArrowRight className="h-6 w-6 text-foreground/80 group-hover:text-primary transition-colors" />
+      <ArrowRight className="h-6 w-6 text-muted-foreground group-hover:text-primary transition-colors" />
       <span className="sr-only">Next slide</span>
     </Button>
   )
