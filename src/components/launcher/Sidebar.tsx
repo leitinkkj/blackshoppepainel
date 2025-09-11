@@ -4,20 +4,32 @@
 import {
   Play,
   User,
-  LayoutGrid,
   ShoppingBag,
   Settings,
   Flame,
+  BookOpen,
+  Bot,
+  Pickaxe,
+  Gem,
+  SeparatorHorizontal,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
+import { Separator } from '../ui/separator';
 
-const sidebarItems = [
+const mainNavItems = [
   { icon: Play, label: 'Launch', href: '/' },
-  { icon: User, label: 'Profile', href: '/conta' },
-  { icon: LayoutGrid, label: 'Dashboard' },
   { icon: ShoppingBag, label: 'Marketplace', href: '/marketplace' },
+  { icon: User, label: 'Profile', href: '/conta' },
 ];
+
+const servicesNavItems = [
+    { icon: BookOpen, label: 'Aulas Black', href: '/servicos/aulas-black' },
+    { icon: Bot, label: 'Assistente Virtual', href: '/servicos/assistente-virtual' },
+    { icon: Pickaxe, label: 'Buscador de Promoções', href: '/servicos/buscador-promocoes' },
+    { icon: Gem, label: 'Sala VIP', href: '/servicos/sala-vip' },
+]
 
 const SidebarButton = ({
   icon: Icon,
@@ -30,15 +42,24 @@ const SidebarButton = ({
 }) => {
   const buttonContent = (
       <div className="group relative w-12 h-12 flex items-center justify-center rounded-[14px] transition-all duration-med ease-out hover:bg-white/5 hover:shadow-glow hover:scale-110">
-        <Icon className="w-8 h-8 text-muted-foreground transition-colors duration-med group-hover:text-primary" />
+        <Icon className="w-7 h-7 text-muted-foreground transition-colors duration-med group-hover:text-primary" />
       </div>
   );
+  
+  const buttonWithTooltip = (
+     <TooltipProvider delayDuration={100}>
+        <Tooltip>
+            <TooltipTrigger asChild>
+                {href ? <Link href={href}>{buttonContent}</Link> : <button>{buttonContent}</button>}
+            </TooltipTrigger>
+            <TooltipContent side="right" className="ml-2">
+                <p>{label}</p>
+            </TooltipContent>
+        </Tooltip>
+    </TooltipProvider>
+  )
 
-  if (href) {
-    return <Link href={href}>{buttonContent}</Link>;
-  }
-
-  return <button>{buttonContent}</button>
+  return buttonWithTooltip;
 };
 
 export function Sidebar() {
@@ -51,13 +72,19 @@ export function Sidebar() {
           </div>
         </Link>
 
-        <div className="flex flex-col items-center gap-4">
-          {sidebarItems.map((item) => (
+        <div className="flex flex-col items-center gap-2">
+          {mainNavItems.map((item) => (
+            <SidebarButton key={item.label} icon={item.icon} label={item.label} href={item.href} />
+          ))}
+
+          <div className="w-8 h-px bg-border my-2" />
+          
+           {servicesNavItems.map((item) => (
             <SidebarButton key={item.label} icon={item.icon} label={item.label} href={item.href} />
           ))}
         </div>
 
-        <SidebarButton icon={Settings} label="Settings" />
+        <SidebarButton icon={Settings} label="Settings" href="/conta" />
       </div>
     </aside>
   );
