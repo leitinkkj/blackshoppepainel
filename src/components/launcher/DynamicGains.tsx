@@ -9,7 +9,7 @@ const gainsData = [
   { icon: Trophy, user: 'Camila', action: 'achou', item: 'Nike Air Force por R$199' },
   { icon: Rocket, user: 'Pedro', action: 'garantiu', item: 'Macbook Pro por R$2k' },
   { icon: Gift, user: 'Ana', action: 'minerou', item: 'perfume Dior por R$250' },
-  { icon: Zap, user: 'Thiago', action: 'encontrou', item: "TV 65' por R$1200" },
+  { icon: Zap, user: 'Thiago', action: 'encontrou', item: 'TV 65\' por R$1200' },
   { icon: Gem, user: 'Julia', action: 'achou', item: 'Smartwatch V9 com 30% OFF' },
   { icon: Trophy, user: 'Marcos', action: 'garantiu', item: 'Teclado Gamer por R$99' },
 ];
@@ -53,7 +53,7 @@ export const DynamicGains = () => {
 
   const scheduleNextGain = useCallback(() => {
      setActiveGains(currentGains => {
-        if (currentGains.length >= MAX_BALLOONS) {
+        if (currentGains.length > 0) {
             return currentGains.map((gain, index) => 
                 index === 0 ? { ...gain, state: 'exiting' as const } : gain
             );
@@ -65,13 +65,13 @@ export const DynamicGains = () => {
   useEffect(() => {
     if (!isClient) return;
 
-    if(activeGains.length === 0) {
+    if(activeGains.length < MAX_BALLOONS) {
         addNewGain();
     }
 
     const interval = setInterval(scheduleNextGain, NOTIFICATION_INTERVAL);
     return () => clearInterval(interval);
-  }, [activeGains.length, addNewGain, scheduleNextGain, isClient]);
+  }, [isClient, activeGains.length, addNewGain, scheduleNextGain]);
 
   useEffect(() => {
     if (!isClient) return;
@@ -89,11 +89,7 @@ export const DynamicGains = () => {
       if (gain.state === 'exiting') {
         const t2 = setTimeout(() => {
           setActiveGains(current => {
-            const nextGains = current.filter(g => g.id !== gain.id);
-            if (nextGains.length < MAX_BALLOONS) {
-                addNewGain();
-            }
-            return nextGains;
+            return current.filter(g => g.id !== gain.id);
           });
         }, 800); 
         timers.push(t2);
@@ -101,7 +97,7 @@ export const DynamicGains = () => {
     });
 
     return () => timers.forEach(clearTimeout);
-  }, [activeGains, addNewGain, isClient]);
+  }, [activeGains, isClient]);
 
 
   if (!isClient) {
@@ -109,7 +105,7 @@ export const DynamicGains = () => {
   }
 
   return (
-    <div className="relative w-full h-24 md:h-20 flex flex-col md:flex-row items-center justify-center gap-4 py-2 overflow-hidden">
+    <div className="relative w-full h-24 md:h-20 flex flex-col md:flex-row items-start justify-center md:justify-start gap-4 py-2 overflow-hidden px-4 md:px-0">
       {activeGains.map((gain, index) => {
         const Icon = gain.icon;
         return (
