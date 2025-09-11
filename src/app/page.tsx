@@ -25,7 +25,7 @@ export default function LauncherPage() {
             <Panel defaultSize={75} minSize={30}>
               <HeroCard />
             </Panel>
-            <PanelResizeHandle className="w-2 mx-1.5 flex items-center justify-center bg-transparent rounded-full group">
+            <PanelResizeHandle className="w-4 px-1.5 flex items-center justify-center bg-transparent rounded-full group">
               <div className="w-1 h-10 rounded-full bg-border group-hover:bg-primary transition-colors duration-med" />
             </PanelResizeHandle>
             <Panel defaultSize={25} minSize={20}>
