@@ -38,3 +38,4 @@ export function ChatBubble({ avatarURL, name, text, role = 'user' }: ChatBubbleP
   );
 }
 
+    
