@@ -1,11 +1,10 @@
-
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Play } from 'lucide-react';
 
 export function HeroCard() {
   return (
-    <div className="relative aspect-[840/360] w-full h-full min-h-[360px] rounded-xl bg-card border border-border shadow-default overflow-hidden group animate-fade-in-up">
+    <div className="relative aspect-[840/360] w-full h-full min-h-[360px] rounded-xl bg-card border border-border shadow-default overflow-hidden group animate-fade-in-up hero-card-container">
       <Image
         src="https://i.imgur.com/HlTsiin.png"
         alt="Black Shoppe Hero"
@@ -14,9 +13,14 @@ export function HeroCard() {
         priority
       />
       <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
+      
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0 hero-card-noise" />
+      <div className="absolute inset-0 hero-card-fog" />
+
       <div className="absolute inset-0 flex flex-col justify-center p-6 md:p-8">
-        <h1 className="font-orbitron font-bold text-4xl md:text-5xl text-white neon-glow animate-glitch">
-          BLACK SHOPPE
+        <h1 className="font-orbitron font-bold text-4xl md:text-5xl text-white">
+          <span className="hero-glitch-text" data-text="BLACK SHOPPE">BLACK SHOPPE</span>
         </h1>
         <p className="mt-4 text-sm md:text-base text-muted-foreground max-w-md">
           A sua central de negócios para encontrar os melhores fornecedores,
