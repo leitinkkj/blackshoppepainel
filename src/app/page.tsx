@@ -13,6 +13,7 @@ import {
   PanelGroup,
   PanelResizeHandle,
 } from 'react-resizable-panels';
+import { DynamicGains } from '@/components/launcher/DynamicGains';
 
 export default function LauncherPage() {
   const [isMobile, setIsMobile] = React.useState(false);
@@ -33,6 +34,7 @@ export default function LauncherPage() {
       <main className="flex-1 flex flex-col p-4 sm:p-5 overflow-y-auto">
         <TopBar />
         <div className="flex-1 flex flex-col gap-5 mt-4">
+          <DynamicGains />
           <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'}>
             <Panel defaultSize={75} minSize={30} className="overflow-hidden">
               <HeroCard />
