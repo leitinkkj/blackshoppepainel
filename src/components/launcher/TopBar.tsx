@@ -1,63 +1,26 @@
 
-import {
-  Twitter,
-  Instagram,
-  Disc,
-  Bell,
-  Minus,
-  Square,
-  X,
-  Zap,
-  Star,
-  Rocket,
-} from 'lucide-react';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Button } from "@/components/ui/button"
-import Link from 'next/link';
-
-const servicesNavItems = [
-    { label: 'Aulas Black', href: '/servicos/aulas-black' },
-    { label: 'Assistente Virtual', href: '/servicos/assistente-virtual' },
-    { label: 'Buscador de Promoções', href: '/servicos/buscador-promocoes' },
-    { label: 'Sala VIP', href: '/servicos/sala-vip' },
-]
+import { Bell, Minus, Square, Star, X, Zap } from 'lucide-react';
+import { Button } from '../ui/button';
 
 export function TopBar() {
   return (
     <div className="h-12 flex items-center justify-between px-5">
       <div className="flex items-center gap-3">
-         <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-                <Button variant="outline">Serviços</Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-                {servicesNavItems.map((item) => (
-                    <Link href={item.href} key={item.label}>
-                        <DropdownMenuItem>
-                            <Rocket className="mr-2 h-4 w-4" />
-                            {item.label}
-                        </DropdownMenuItem>
-                    </Link>
-                ))}
-            </DropdownMenuContent>
-        </DropdownMenu>
+        {/* O botão de serviços foi removido daqui */}
       </div>
 
-      <div className="flex items-center gap-4">
-        <div className="flex items-center gap-2 h-7 px-2.5 rounded-full bg-secondary">
-          <Zap className="w-4 h-4 text-bk-success" />
-          <span className="text-sm font-semibold text-muted-foreground">
-            1,245 online
-          </span>
-        </div>
-        <div className="flex items-center gap-2 text-muted-foreground hover:text-primary cursor-pointer transition-colors font-semibold">
-          <Star className="w-5 h-5 text-pink-500" />
-          <span>Premium Profile</span>
+      <div className="flex-1 flex justify-center">
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 h-7 px-2.5 rounded-full bg-secondary">
+            <Zap className="w-4 h-4 text-bk-success" />
+            <span className="text-sm font-semibold text-muted-foreground">
+              1,245 online
+            </span>
+          </div>
+          <div className="flex items-center gap-2 text-muted-foreground hover:text-primary cursor-pointer transition-colors font-semibold">
+            <Star className="w-5 h-5 text-pink-500" />
+            <span>Premium Profile</span>
+          </div>
         </div>
       </div>
 
