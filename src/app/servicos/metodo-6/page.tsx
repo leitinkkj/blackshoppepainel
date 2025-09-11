@@ -1,4 +1,3 @@
-
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -35,7 +34,7 @@ export default function Metodo6Page() {
   return (
       <div className="min-h-screen bg-background text-foreground flex flex-col">
         <AppHeader />
-        <main className="flex-1 flex flex-col items-center justify-center text-center p-8">
+        <main className="flex-1 flex flex-col items-center justify-center text-center p-8 overflow-y-auto">
             <div className="relative mb-6 animate-fade-in-up">
                 <Image 
                     src="https://i.imgur.com/InDTaCa.png"

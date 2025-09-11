@@ -15,7 +15,7 @@ import { AppHeader } from '@/components/black-shoppe/AppHeader';
 
 export default function LauncherPage() {
   return (
-    <div className="relative w-full h-screen flex flex-col bg-background overflow-hidden">
+    <div className="relative w-full min-h-screen flex flex-col bg-background">
       <ParticleBackground />
       <AppHeader />
       <main className="flex-1 w-full max-w-[1280px] mx-auto flex flex-col p-5">
