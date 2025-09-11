@@ -17,10 +17,6 @@ export function TopBar() {
               1,245 online
             </span>
           </div>
-          <div className="flex items-center gap-2 text-muted-foreground hover:text-primary cursor-pointer transition-colors font-semibold">
-            <Star className="w-5 h-5 text-pink-500" />
-            <span>Premium Profile</span>
-          </div>
         </div>
       </div>
 
