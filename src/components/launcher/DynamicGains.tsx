@@ -15,7 +15,7 @@ const gainsData = [
 ];
 
 const MAX_BALLOONS = 2;
-const NOTIFICATION_INTERVAL = 3000; // 3 seconds
+const NOTIFICATION_INTERVAL = 3000; // Intervalo para iniciar a saída da notificação
 
 type Gain = {
   id: number;
@@ -30,58 +30,74 @@ export const DynamicGains = () => {
   const [activeGains, setActiveGains] = useState<Gain[]>([]);
   const [gainCounter, setGainCounter] = useState(0);
 
-  const addGain = useCallback(() => {
-    setActiveGains(currentGains => {
-      // Remove a notificação mais antiga se o limite for atingido
-      const gainsToExit = currentGains.length >= MAX_BALLOONS
-        ? currentGains.map((gain, index) => index === 0 ? { ...gain, state: 'exiting' as const } : gain)
-        : currentGains;
-
-      // Adiciona a nova notificação
+  // Função para adicionar uma nova notificação
+  const addNewGain = useCallback(() => {
+     setActiveGains(currentGains => {
+      if (currentGains.length >= MAX_BALLOONS) {
+        return currentGains;
+      }
       const newGainData = gainsData[gainCounter % gainsData.length];
       const newGain: Gain = {
         id: Date.now(),
         ...newGainData,
         state: 'entering',
       };
-      
       setGainCounter(prev => prev + 1);
-
-      return [...gainsToExit, newGain];
+      return [...currentGains, newGain];
     });
   }, [gainCounter]);
 
+  // Efeito para iniciar o ciclo de notificações
   useEffect(() => {
-    const interval = setInterval(addGain, NOTIFICATION_INTERVAL);
+    // Adiciona a primeira notificação
+    if(activeGains.length === 0) {
+        addNewGain();
+    }
+
+    const interval = setInterval(() => {
+        // A cada X segundos, se tivermos o máximo de balões, remove o mais antigo
+        setActiveGains(currentGains => {
+            if (currentGains.length >= MAX_BALLOONS) {
+                return currentGains.map((gain, index) => 
+                    index === 0 ? { ...gain, state: 'exiting' as const } : gain
+                );
+            }
+            return currentGains;
+        });
+    }, NOTIFICATION_INTERVAL);
+
     return () => clearInterval(interval);
-  }, [addGain]);
+  }, [activeGains.length, addNewGain]);
 
-  // Gerencia o ciclo de vida das animações
+  // Gerencia o ciclo de vida das animações e a adição de novos balões
   useEffect(() => {
-    if (activeGains.length === 0) return;
-
     const timers: NodeJS.Timeout[] = [];
 
     activeGains.forEach(gain => {
-      // Passa de 'entering' para 'visible'
       if (gain.state === 'entering') {
         const t1 = setTimeout(() => {
           setActiveGains(current => current.map(g => g.id === gain.id ? { ...g, state: 'visible' } : g));
-        }, 500); // Duração da animação de entrada
+        }, 500); 
         timers.push(t1);
       }
       
-      // Remove o balão do DOM após a animação de saída
       if (gain.state === 'exiting') {
         const t2 = setTimeout(() => {
-          setActiveGains(current => current.filter(g => g.id !== gain.id));
-        }, 800); // Duração da animação de saída
+          setActiveGains(current => {
+            const nextGains = current.filter(g => g.id !== gain.id);
+            // Após um balão ser removido, verifica se pode adicionar outro
+            if (nextGains.length < MAX_BALLOONS) {
+                addNewGain();
+            }
+            return nextGains;
+          });
+        }, 800); 
         timers.push(t2);
       }
     });
 
     return () => timers.forEach(clearTimeout);
-  }, [activeGains]);
+  }, [activeGains, addNewGain]);
 
 
   return (
