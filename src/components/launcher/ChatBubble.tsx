@@ -12,7 +12,7 @@ type ChatBubbleProps = {
 export function ChatBubble({ avatarURL, name, text, role = 'user' }: ChatBubbleProps) {
   const isMascote = role === 'mascote';
   return (
-    <div className="flex items-start gap-3">
+    <div className="flex items-start gap-3 animate-bubble-enter">
       <Image
         src={avatarURL}
         alt={name}
@@ -37,3 +37,4 @@ export function ChatBubble({ avatarURL, name, text, role = 'user' }: ChatBubbleP
     </div>
   );
 }
+
