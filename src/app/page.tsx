@@ -15,13 +15,13 @@ import { AppHeader } from '@/components/black-shoppe/AppHeader';
 
 export default function LauncherPage() {
   return (
-    <div className="relative w-full min-h-screen flex flex-col bg-background">
+    <div className="relative min-h-screen flex flex-col bg-background">
       <ParticleBackground />
       <AppHeader />
-      <main className="flex-1 w-full max-w-[1280px] mx-auto flex flex-col p-5">
+      <main className="flex-1 max-w-[1280px] mx-auto flex flex-col p-5">
         <TopBar />
         <div className="flex-1 flex flex-col gap-5 mt-4">
-          <PanelGroup direction="horizontal" className="flex-1">
+          <PanelGroup direction="horizontal" className="flex-1 overflow-hidden">
             <Panel defaultSize={75} minSize={30}>
               <HeroCard />
             </Panel>

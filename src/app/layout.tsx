@@ -45,7 +45,7 @@ export default function RootLayout({
           content="A sua central de negócios para encontrar os melhores fornecedores, produtos e estratégias para decolar sua loja."
         />
       </head>
-      <body className="font-sans bg-background">
+      <body className="font-sans bg-background overflow-x-hidden">
         {children}
         <Toaster />
       </body>
