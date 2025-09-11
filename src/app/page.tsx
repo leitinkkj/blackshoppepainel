@@ -27,20 +27,20 @@ export default function LauncherPage() {
   }, []);
 
   return (
-    <div className="relative min-h-screen flex bg-background">
+    <div className="relative min-h-screen flex flex-col sm:flex-row bg-background overflow-hidden">
       <ParticleBackground />
       <Sidebar />
-      <main className="flex-1 flex flex-col p-4 sm:p-5">
+      <main className="flex-1 flex flex-col p-4 sm:p-5 overflow-y-auto">
         <TopBar />
         <div className="flex-1 flex flex-col gap-5 mt-4">
-          <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="flex-1 overflow-hidden">
-            <Panel defaultSize={75} minSize={30}>
+          <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="flex-1">
+            <Panel defaultSize={75} minSize={30} className="overflow-hidden">
               <HeroCard />
             </Panel>
-            <PanelResizeHandle className={isMobile ? 'h-4 justify-center' : 'w-4 px-1.5 flex items-center justify-center bg-transparent rounded-full group'}>
-              <div className={isMobile ? 'h-1 w-10 mx-auto rounded-full bg-border group-hover:bg-primary transition-colors duration-med' : "w-1 h-10 rounded-full bg-border group-hover:bg-primary transition-colors duration-med"} />
+            <PanelResizeHandle className={isMobile ? 'h-4 w-full flex justify-center' : 'w-4 flex items-center justify-center bg-transparent group'}>
+              <div className={isMobile ? 'h-1 w-10 mx-auto rounded-full bg-border group-hover:bg-primary transition-colors' : "w-1 h-10 rounded-full bg-border group-hover:bg-primary transition-colors"} />
             </PanelResizeHandle>
-            <Panel defaultSize={25} minSize={20}>
+            <Panel defaultSize={25} minSize={20} className="overflow-hidden">
               <ChatPanel />
             </Panel>
           </PanelGroup>
