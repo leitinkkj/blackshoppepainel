@@ -78,7 +78,7 @@ export function ChatPanel() {
         
         const text = messagePool[messageCounter % messagePool.length];
         const newMessage: Message = {
-          uid: Date.now().toString(),
+          uid: `${Date.now()}-${Math.random()}`,
           name: user.name,
           avatarURL: user.avatarURL,
           text: text,
@@ -106,7 +106,7 @@ export function ChatPanel() {
 
 
   return (
-    <div className="relative w-full h-[360px] rounded-xl flex flex-col animate-fade-in-up chat-panel-premium" style={{animationDelay: '150ms'}}>
+    <div className="relative w-full h-[360px] rounded-xl flex flex-col animate-fade-in-up glassmorphism border border-border" style={{animationDelay: '150ms'}}>
       <div className="flex items-center justify-between p-4 border-b border-white/10">
         <h2 className="font-orbitron font-bold text-white chat-header-glitch" data-text="Chat Global">Chat Global</h2>
         <div className="flex items-center gap-1.5 h-6 px-2 rounded-full bg-secondary">
