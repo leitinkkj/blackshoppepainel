@@ -10,11 +10,10 @@ import {
 import { FeaturedCard } from './FeaturedCard';
 
 const featuredItems = [
-    { title: "Lançamento do Launcher", subtitle: "O Modpack Definitivo", imageUrl: "https://picsum.photos/seed/feat1/260/150", tag: "Release!" },
-    { title: "Novo Mod de Combate", subtitle: "Custom Combat Mod", imageUrl: "https://picsum.photos/seed/feat2/260/150", tag: "Update!" },
-    { title: "Novos Cosméticos", subtitle: "Para Usuários Premium", imageUrl: "https://picsum.photos/seed/feat3/260/150", tag: "Premium" },
-    { title: "25% de Desconto", subtitle: "Premium por $10/M", imageUrl: "https://picsum.photos/seed/feat4/260/150", tag: "Promo" },
-    { title: "Update de Servidores", subtitle: "Menor latência", imageUrl: "https://picsum.photos/seed/feat5/260/150", tag: "Infra" },
+    { title: "Aulas Black", subtitle: "Estratégias para decolar seu negócio.", imageUrl: "https://i.imgur.com/QhLMr8g.png" },
+    { title: "Assistente Virtual", subtitle: "Seu coach de IA para resolver problemas.", imageUrl: "https://i.imgur.com/QhLMr8g.png" },
+    { title: "Buscador de Promoções", subtitle: "Garimpe as melhores ofertas do país.", imageUrl: "https://i.imgur.com/QhLMr8g.png" },
+    { title: "Sala VIP", subtitle: "Acesso exclusivo e networking de elite.", imageUrl: "https://i.imgur.com/QhLMr8g.png" },
 ];
 
 
@@ -30,7 +29,7 @@ export function FeaturedCarousel() {
       >
         <CarouselContent className="-ml-5">
           {featuredItems.map((item, index) => (
-            <CarouselItem key={index} className="pl-5 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5">
+            <CarouselItem key={index} className="pl-5 basis-1/2 sm:basis-1/3 md:basis-1/2 lg:basis-1/4">
                 <FeaturedCard {...item} />
             </CarouselItem>
           ))}
