@@ -10,10 +10,10 @@ import {
 import { FeaturedCard } from './FeaturedCard';
 
 const featuredItems = [
-    { title: "Aulas Black", subtitle: "Estratégias para decolar seu negócio.", imageUrl: "https://i.imgur.com/QhLMr8g.png" },
-    { title: "Assistente Virtual", subtitle: "Seu coach de IA para resolver problemas.", imageUrl: "https://i.imgur.com/QhLMr8g.png" },
-    { title: "Buscador de Promoções", subtitle: "Garimpe as melhores ofertas do país.", imageUrl: "https://i.imgur.com/QhLMr8g.png" },
-    { title: "Sala VIP", subtitle: "Acesso exclusivo e networking de elite.", imageUrl: "https://i.imgur.com/QhLMr8g.png" },
+    { title: "Aulas Black", subtitle: "Estratégias para decolar seu negócio.", imageUrl: "https://i.imgur.com/MEJcsRK.png" },
+    { title: "Assistente Virtual", subtitle: "Seu coach de IA para resolver problemas.", imageUrl: "https://i.imgur.com/MEJcsRK.png" },
+    { title: "Buscador de Promoções", subtitle: "Garimpe as melhores ofertas do país.", imageUrl: "https://i.imgur.com/MEJcsRK.png" },
+    { title: "Sala VIP", subtitle: "Acesso exclusivo e networking de elite.", imageUrl: "https://i.imgur.com/MEJcsRK.png" },
 ];
 
 
