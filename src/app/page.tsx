@@ -13,6 +13,8 @@ import {
   PanelResizeHandle,
 } from 'react-resizable-panels';
 import { DynamicGains } from '@/components/launcher/DynamicGains';
+import { WhatsappGroupsCard } from '@/components/launcher/WhatsappGroupsCard';
+import { FrenteirosPanel } from '@/components/launcher/FrenteirosPanel';
 
 export default function LauncherPage() {
   const [isMobile, setIsMobile] = React.useState(false);
@@ -34,8 +36,9 @@ export default function LauncherPage() {
         <TopBar />
         <div className="flex-1 flex flex-col gap-5 mt-4">
           <DynamicGains />
-          <div className="flex-1 overflow-hidden">
-            <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="h-full">
+          <div className="flex-1 flex flex-col gap-5 overflow-auto">
+            {/* Primeira Linha de Painéis */}
+            <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="min-h-[360px]">
               <Panel defaultSize={75} minSize={30} className="overflow-hidden">
                 <HeroCard />
               </Panel>
@@ -46,8 +49,21 @@ export default function LauncherPage() {
                 <ChatPanel />
               </Panel>
             </PanelGroup>
+
+            {/* Segunda Linha de Painéis */}
+            <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="min-h-[360px]">
+              <Panel defaultSize={75} minSize={30} className="overflow-hidden">
+                <WhatsappGroupsCard />
+              </Panel>
+              <PanelResizeHandle className={isMobile ? 'h-4 w-full flex justify-center' : 'w-4 flex items-center justify-center bg-transparent group'}>
+                <div className={isMobile ? 'h-1 w-10 mx-auto rounded-full bg-border group-hover:bg-primary transition-colors' : "w-1 h-10 rounded-full bg-border group-hover:bg-primary transition-colors"} />
+              </PanelResizeHandle>
+              <Panel defaultSize={25} minSize={20} className="overflow-hidden">
+                <FrenteirosPanel />
+              </Panel>
+            </PanelGroup>
           </div>
-          <div className='space-y-10'>
+          <div className='mt-auto pt-5'>
             <FeaturedCarousel />
           </div>
         </div>
