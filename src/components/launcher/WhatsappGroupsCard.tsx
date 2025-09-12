@@ -1,6 +1,6 @@
 
 import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 
 const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
@@ -36,19 +36,14 @@ export function WhatsappGroupsCard() {
             <WhatsAppIcon className="w-10 h-10 text-green-400" />
         </div>
         <h2 className="font-orbitron font-bold text-3xl md:text-4xl text-white">
-          <span className="hero-glitch-text" data-text="GRUPOS DA BLACK SHOPPE">GRUPOS DA BLACK SHOPPE</span>
+          <span className="hero-glitch-text" data-text="GRUPOS DA BLACK SHOPPE">
+            GRUPOS DA <span className="text-primary animate-pulse">BLACK SHOPPE</span>
+          </span>
         </h2>
-        <p className="mt-4 text-sm md:text-base text-muted-foreground max-w-lg">
-          Conecte-se com a elite do mercado, acesse fornecedores VIP e participe de discussões estratégicas em nossos grupos exclusivos do WhatsApp.
+        <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-lg flex items-center gap-2">
+          Confira logo abaixo
+          <ArrowDown className="w-6 h-6 animate-bounce" />
         </p>
-        <Button
-          size="lg"
-          className="mt-6 w-fit font-bold text-lg py-6 px-8 rounded-lg bg-green-500 text-white transition-all transform hover:scale-105 hover:shadow-glow active:scale-95"
-          style={{ boxShadow: '0 0 18px rgba(34, 197, 94, 0.4)'}}
-        >
-          Entrar nos Grupos
-          <ArrowRight className="ml-2 h-6 w-6" />
-        </Button>
       </div>
     </div>
   );
