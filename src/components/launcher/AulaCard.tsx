@@ -19,7 +19,6 @@ export function AulaCard({ title, description, thumbnailUrl }: AulaCardProps) {
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent" />
       </div>
       <div className="p-4 space-y-2">
         <h3 className="font-orbitron font-bold text-white text-lg truncate">{title}</h3>
