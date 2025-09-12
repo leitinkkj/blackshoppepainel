@@ -24,14 +24,13 @@ export function WhatsappGroupsCard() {
   return (
     <div className="relative aspect-[840/360] w-full h-full min-h-[360px] rounded-xl bg-card border border-border shadow-default overflow-hidden group animate-fade-in-up hero-card-container">
       <div 
-        className="absolute inset-0 bg-cover bg-center opacity-75"
-        style={{ backgroundImage: 'url(https://i.imgur.com/6MqAv0n.png)' }}
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: 'url(https://i.imgur.com/fGMwqHz.png)' }}
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
       
       <div className="absolute inset-0 hero-card-noise" />
 
-      <div className="absolute inset-0 flex flex-col justify-center items-center text-center p-6 md:p-8">
+      <div className="absolute inset-0 flex flex-col justify-center items-center text-center p-6 md:p-8 bg-black/50">
         <div className="mb-4 p-3 rounded-full bg-green-500/10 border-2 border-green-500/30">
             <WhatsAppIcon className="w-10 h-10 text-green-400" />
         </div>
