@@ -14,7 +14,7 @@ export function FrenteirosTriggerCard({ onClick, isOpen }: FrenteirosTriggerCard
     >
       <div 
         className="absolute inset-0 bg-cover bg-center opacity-5 group-hover:opacity-10 transition-opacity"
-        style={{ backgroundImage: 'url(https://i.imgur.com/K6TKg6o.png)' }}
+        style={{ backgroundImage: 'url(https://i.imgur.com/1uCrs2M.png)' }}
       />
       <div className="relative">
         <p className="text-lg text-muted-foreground group-hover:text-primary transition-colors">
