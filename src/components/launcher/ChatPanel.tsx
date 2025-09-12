@@ -78,7 +78,7 @@ export function ChatPanel() {
         
         const text = messagePool[messageCounter % messagePool.length];
         const newMessage: Message = {
-          uid: `${Date.now()}-${Math.random()}`,
+          uid: `${'\'\'\''}${Date.now()}-${Math.random()}`,
           name: user.name,
           avatarURL: user.avatarURL,
           text: text,
@@ -106,8 +106,16 @@ export function ChatPanel() {
 
 
   return (
-    <div className="relative w-full h-[360px] rounded-xl flex flex-col animate-fade-in-up chat-panel-premium border border-border" style={{animationDelay: '150ms'}}>
-      <div className="flex items-center justify-between p-4 border-b border-white/10">
+    <div 
+        className="relative w-full h-[360px] rounded-xl flex flex-col animate-fade-in-up border border-border" 
+        style={{
+            animationDelay: '150ms',
+            backgroundImage: 'url(https://i.imgur.com/1uCrs2M.png)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+        }}
+    >
+      <div className="flex items-center justify-between p-4 border-b border-white/10 bg-black/30 backdrop-blur-sm rounded-t-xl">
         <h2 className="font-orbitron font-bold text-white chat-header-glitch" data-text="Chat Global">Chat Global</h2>
         <div className="flex items-center gap-1.5 h-6 px-2 rounded-full bg-secondary">
           <Zap className="w-3 h-3 text-bk-success" />
@@ -117,7 +125,7 @@ export function ChatPanel() {
         </div>
       </div>
 
-      <ScrollArea className="flex-1 p-4" viewportRef={scrollAreaViewportRef}>
+      <ScrollArea className="flex-1 p-4 bg-black/20 backdrop-blur-sm" viewportRef={scrollAreaViewportRef}>
         <div className="space-y-4">
           {messages.map(msg => (
               <ChatBubble key={msg.uid} {...msg} />
@@ -135,7 +143,7 @@ export function ChatPanel() {
         </div>
       </ScrollArea>
 
-      <div className="p-3 border-t border-white/10 mt-auto">
+      <div className="p-3 border-t border-white/10 mt-auto bg-black/30 backdrop-blur-sm rounded-b-xl">
         <div className="relative">
           <Input
             placeholder="Escreva aqui..."
