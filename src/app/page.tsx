@@ -71,7 +71,7 @@ export default function LauncherPage() {
             </div>
 
             {/* Carrossel de Personagens */}
-            <div className="animate-fade-in-up mt-5 mb-5" style={{ animationDelay: '500ms' }}>
+            <div className="animate-fade-in-up mb-5" style={{ animationDelay: '500ms' }}>
               <CharacterCarousel />
             </div>
             
