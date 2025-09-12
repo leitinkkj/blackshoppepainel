@@ -15,9 +15,12 @@ import {
 import { DynamicGains } from '@/components/launcher/DynamicGains';
 import { WhatsappGroupsCard } from '@/components/launcher/WhatsappGroupsCard';
 import { CharacterCarousel } from '@/components/launcher/CharacterCarousel';
+import { FrenteirosGrid } from '@/components/launcher/FrenteirosGrid';
+import { FrenteirosTriggerCard } from '@/components/launcher/FrenteirosTriggerCard';
 
 export default function LauncherPage() {
   const [isMobile, setIsMobile] = React.useState(false);
+  const [showFrenteiros, setShowFrenteiros] = React.useState(false);
 
   React.useEffect(() => {
     const checkIsMobile = () => {
@@ -68,6 +71,15 @@ export default function LauncherPage() {
             {/* Carrossel de Personagens */}
             <div className="animate-fade-in-up" style={{ animationDelay: '500ms' }}>
               <CharacterCarousel />
+            </div>
+            
+            {/* Seção Frenteiros Interativa */}
+            <div className="animate-fade-in-up" style={{ animationDelay: '600ms' }}>
+              {showFrenteiros ? (
+                <FrenteirosGrid />
+              ) : (
+                <FrenteirosTriggerCard onClick={() => setShowFrenteiros(true)} />
+              )}
             </div>
 
           </div>
