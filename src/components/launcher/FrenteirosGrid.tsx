@@ -17,23 +17,23 @@ const frenteirosData = [
 
 export function FrenteirosGrid() {
   return (
-    <div className="w-full py-10 flex flex-col items-center gap-y-2">
+    <div className="w-full py-10 flex flex-col items-center">
         <h2 className="font-orbitron font-bold text-3xl text-white text-center mb-6">
             <span className="hero-glitch-text" data-text="FRENTEIROS">FRENTEIROS</span>
         </h2>
-        <div className="flex justify-center gap-x-2">
+        <div className="flex justify-center">
           {frenteirosData.slice(0, 1).map((f) => <FrenteiroCard key={f.id} {...f} />)}
         </div>
-        <div className="flex justify-center gap-x-2">
+        <div className="flex justify-center gap-x-2 -mt-10">
           {frenteirosData.slice(1, 3).map((f) => <FrenteiroCard key={f.id} {...f} />)}
         </div>
-        <div className="flex justify-center gap-x-2">
+        <div className="flex justify-center gap-x-2 -mt-10">
           {frenteirosData.slice(3, 6).map((f) => <FrenteiroCard key={f.id} {...f} />)}
         </div>
-        <div className="flex justify-center gap-x-2">
+        <div className="flex justify-center gap-x-2 -mt-12">
           {frenteirosData.slice(6, 8).map((f) => <FrenteiroCard key={f.id} {...f} />)}
         </div>
-        <div className="flex justify-center gap-x-2">
+        <div className="flex justify-center -mt-12">
           {frenteirosData.slice(8, 9).map((f) => <FrenteiroCard key={f.id} {...f} />)}
         </div>
     </div>

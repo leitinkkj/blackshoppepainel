@@ -19,7 +19,7 @@ export function FrenteiroCard({ id, name, avatar, statusIcon }: FrenteiroCardPro
   const Icon = statusIcon ? statusIcons[statusIcon] : null;
 
   return (
-    <div className="relative group w-36 h-36">
+    <div className="relative group w-32 h-32">
       {/* Clipped Diamond Shape */}
       <div
         className={cn(
@@ -32,19 +32,19 @@ export function FrenteiroCard({ id, name, avatar, statusIcon }: FrenteiroCardPro
       >
         <div className="relative flex flex-col items-center justify-center text-center">
             {Icon && (
-                <div className="absolute -top-8">
-                     <Icon className="w-5 h-5 text-amber-400 drop-shadow-[0_0_5px_currentColor]" />
+                <div className="absolute -top-7">
+                     <Icon className="w-4 h-4 text-amber-400 drop-shadow-[0_0_5px_currentColor]" />
                 </div>
             )}
           
             <Image
                 src={avatar}
                 alt={name}
-                width={64}
-                height={64}
+                width={56}
+                height={56}
                 className="rounded-full border-2 border-white/20 mb-1"
             />
-            <p className="font-bold text-sm text-white truncate">{name}</p>
+            <p className="font-bold text-xs text-white truncate">{name}</p>
             <p className="font-mono text-xs text-green-400">#{id}</p>
         </div>
       </div>
