@@ -1,4 +1,3 @@
-
 'use client';
 import React from 'react';
 import Image from 'next/image';
@@ -7,7 +6,7 @@ export const ParticleBackground = () => {
   return (
     <>
       <Image
-        src="https://i.imgur.com/nAoHsXV.jpeg"
+        src="https://i.imgur.com/I6EaQIs.jpeg"
         alt="Background"
         fill
         className="object-cover z-0"
