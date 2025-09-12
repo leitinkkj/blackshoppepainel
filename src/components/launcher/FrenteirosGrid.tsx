@@ -1,4 +1,3 @@
-
 import { FrenteiroCard } from './FrenteiroCard';
 
 const frenteirosData = [
@@ -38,7 +37,7 @@ export function FrenteirosGrid() {
           FRENTEIROS
         </span>
       </h2>
-      <div className="flex flex-col items-center gap-0 -space-y-12">
+      <div className="flex flex-col items-center gap-0 -space-y-10">
         {gridLayout.map((row, rowIndex) => (
           <div key={rowIndex} className="flex justify-center gap-x-2">
             {row.map((frenteiro) => (
