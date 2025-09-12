@@ -32,7 +32,7 @@ export const ParticleBackground = () => {
           src="https://i.imgur.com/uGfNYm5.png"
           alt="Background"
           fill
-          className="object-cover"
+          className="object-cover object-top"
         />
         {particles}
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-background" />
