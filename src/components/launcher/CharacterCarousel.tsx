@@ -8,7 +8,6 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { CharacterCard } from './CharacterCard';
-import { Flame } from 'lucide-react';
 
 const characters = [
     { imageUrl: "https://i.imgur.com/cTnbDvv.png", alt: "Character 1" },
@@ -27,13 +26,6 @@ const characters = [
 export function CharacterCarousel() {
   return (
     <div className="relative w-full animate-fade-in-up py-5" style={{animationDelay: '600ms'}}>
-        <div className='flex items-center gap-3 mb-4 px-2'>
-            <Flame className="w-6 h-6 text-primary" />
-            <div>
-                <h2 className="font-orbitron font-bold text-xl text-white">Frenteiros em Destaque</h2>
-                <p className='text-sm text-muted-foreground'>Conheça os membros que estão na linha de frente.</p>
-            </div>
-        </div>
       <Carousel
         opts={{
           align: 'start',
