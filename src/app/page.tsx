@@ -39,13 +39,13 @@ export default function LauncherPage() {
       <main className="flex-1 flex flex-col p-4 sm:p-5 overflow-hidden">
         <TopBar />
         <div className="overflow-auto scrollbar-hide">
-          <div className="mt-4 flex flex-col gap-5">
-            <div className="animate-fade-in-up">
+          <div className="mt-4 flex flex-col">
+            <div className="animate-fade-in-up mb-5">
               <DynamicGains />
             </div>
             
             {/* Primeira Linha de Painéis */}
-            <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="min-h-[360px]">
+            <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="min-h-[360px] mb-5">
               <Panel defaultSize={75} minSize={30} className="overflow-hidden">
                 <div className="animate-fade-in-up h-full" style={{ animationDelay: '100ms' }}>
                   <HeroCard />
@@ -61,7 +61,7 @@ export default function LauncherPage() {
               </Panel>
             </PanelGroup>
 
-            <div className="animate-fade-in-up" style={{ animationDelay: '300ms' }}>
+            <div className="animate-fade-in-up mb-5" style={{ animationDelay: '300ms' }}>
               <FeaturedCarousel />
             </div>
 
@@ -71,12 +71,12 @@ export default function LauncherPage() {
             </div>
 
             {/* Carrossel de Personagens */}
-            <div className="animate-fade-in-up" style={{ animationDelay: '500ms' }}>
+            <div className="animate-fade-in-up mt-5 mb-5" style={{ animationDelay: '500ms' }}>
               <CharacterCarousel />
             </div>
             
              {/* Seção de Frenteiros Interativa */}
-            <div className="animate-fade-in-up" style={{ animationDelay: '600ms' }}>
+            <div className="animate-fade-in-up mb-5" style={{ animationDelay: '600ms' }}>
               <FrenteirosTriggerCard 
                 isOpen={showFrenteiros}
                 onClick={() => setShowFrenteiros(!showFrenteiros)} 
@@ -89,7 +89,7 @@ export default function LauncherPage() {
             </div>
             
             {/* Seção de Aulas */}
-            <div className="animate-fade-in-up" style={{ animationDelay: '700ms' }}>
+            <div className="animate-fade-in-up mb-5" style={{ animationDelay: '700ms' }}>
               <AulasGrid />
             </div>
           </div>
