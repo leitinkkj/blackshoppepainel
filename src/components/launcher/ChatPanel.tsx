@@ -16,7 +16,12 @@ type Message = {
   role: 'user' | 'mascote';
 };
 
-const allUsers = [
+type User = {
+  name: string;
+  avatarURL: string;
+};
+
+const allUsers: User[] = [
     { name: 'Carlos', avatarURL: 'https://picsum.photos/seed/user1/40/40' },
     { name: 'Juliana', avatarURL: 'https://picsum.photos/seed/user2/40/40' },
     { name: 'Fernando', avatarURL: 'https://picsum.photos/seed/user3/40/40' },
@@ -56,24 +61,39 @@ const initialMessages: Message[] = [
 export function ChatPanel() {
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [messageCounter, setMessageCounter] = useState(0);
+  const [typingUser, setTypingUser] = useState<User | null>(null);
   const scrollAreaViewportRef = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
-    const interval = setInterval(() => {
+    const simulateChat = () => {
+      // 1. Escolhe um usuário para digitar
       const user = allUsers[Math.floor(Math.random() * allUsers.length)];
-      const text = messagePool[messageCounter % messagePool.length];
+      setTypingUser(user);
 
-      const newMessage: Message = {
-        uid: (messages.length + 1).toString(),
-        name: user.name,
-        avatarURL: user.avatarURL,
-        text: text,
-        role: 'user',
-      };
+      // 2. Simula o tempo de digitação
+      const typingDuration = Math.random() * 2000 + 1500; // entre 1.5s e 3.5s
+      setTimeout(() => {
+        // 3. Pára de digitar e envia a mensagem
+        setTypingUser(null);
+        
+        const text = messagePool[messageCounter % messagePool.length];
+        const newMessage: Message = {
+          uid: Date.now().toString(),
+          name: user.name,
+          avatarURL: user.avatarURL,
+          text: text,
+          role: 'user',
+        };
 
-      setMessages(prevMessages => [...prevMessages, newMessage]);
-      setMessageCounter(prevCounter => prevCounter + 1);
-    }, 4000); // Adiciona uma nova mensagem a cada 4 segundos
+        setMessages(prevMessages => [...prevMessages, newMessage]);
+        setMessageCounter(prevCounter => prevCounter + 1);
+
+      }, typingDuration);
+    };
+
+    // Inicia o próximo ciclo de simulação
+    const cycleDuration = Math.random() * 3000 + 4000; // entre 4s e 7s
+    const interval = setInterval(simulateChat, cycleDuration);
 
     return () => clearInterval(interval);
   }, [messageCounter, messages.length]);
@@ -82,7 +102,7 @@ export function ChatPanel() {
     if (scrollAreaViewportRef.current) {
       scrollAreaViewportRef.current.scrollTop = scrollAreaViewportRef.current.scrollHeight;
     }
-  }, [messages]);
+  }, [messages, typingUser]);
 
 
   return (
@@ -102,6 +122,16 @@ export function ChatPanel() {
           {messages.map(msg => (
               <ChatBubble key={msg.uid} {...msg} />
           ))}
+          {typingUser && (
+            <div className="flex items-center gap-2 p-2 animate-bubble-enter">
+              <span className="text-xs text-muted-foreground font-medium">{typingUser.name} está digitando</span>
+              <div className="flex gap-1 items-center">
+                <span className="h-1 w-1 bg-primary/50 rounded-full animate-bounce [animation-delay:-0.3s]"></span>
+                <span className="h-1 w-1 bg-primary/50 rounded-full animate-bounce [animation-delay:-0.15s]"></span>
+                <span className="h-1 w-1 bg-primary/50 rounded-full animate-bounce"></span>
+              </div>
+            </div>
+          )}
         </div>
       </ScrollArea>
 
@@ -123,5 +153,3 @@ export function ChatPanel() {
     </div>
   );
 }
-
-    
