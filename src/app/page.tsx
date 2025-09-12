@@ -15,7 +15,6 @@ import {
 import { DynamicGains } from '@/components/launcher/DynamicGains';
 import { WhatsappGroupsCard } from '@/components/launcher/WhatsappGroupsCard';
 import { CharacterCarousel } from '@/components/launcher/CharacterCarousel';
-import { FrenteirosGrid } from '@/components/launcher/FrenteirosGrid';
 
 export default function LauncherPage() {
   const [isMobile, setIsMobile] = React.useState(false);
@@ -69,11 +68,6 @@ export default function LauncherPage() {
             {/* Carrossel de Personagens */}
             <div className="animate-fade-in-up" style={{ animationDelay: '500ms' }}>
               <CharacterCarousel />
-            </div>
-
-            {/* Grid de Frenteiros */}
-            <div className="animate-fade-in-up" style={{ animationDelay: '600ms' }}>
-              <FrenteirosGrid />
             </div>
 
           </div>
