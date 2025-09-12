@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { Suspense } from 'react';
 import { TopBar } from '@/components/launcher/TopBar';
 import { HeroCard } from '@/components/launcher/HeroCard';
 import { ChatPanel } from '@/components/launcher/ChatPanel';
@@ -16,8 +17,12 @@ import { DynamicGains } from '@/components/launcher/DynamicGains';
 import { WhatsappGroupsCard } from '@/components/launcher/WhatsappGroupsCard';
 import { CharacterCarousel } from '@/components/launcher/CharacterCarousel';
 import { FrenteirosTriggerCard } from '@/components/launcher/FrenteirosTriggerCard';
-import { FrenteirosGrid } from '@/components/launcher/FrenteirosGrid';
 import { NetflixAulas } from '@/components/launcher/NetflixAulas';
+import { Loader2 } from 'lucide-react';
+
+const FrenteirosGrid = React.lazy(() => 
+  import('@/components/launcher/FrenteirosGrid').then(module => ({ default: module.FrenteirosGrid }))
+);
 
 export default function LauncherPage() {
   const [isMobile, setIsMobile] = React.useState(false);
@@ -44,7 +49,6 @@ export default function LauncherPage() {
               <DynamicGains />
             </div>
             
-            {/* Primeira Linha de Painéis */}
             <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="min-h-[360px] mb-5">
               <Panel defaultSize={75} minSize={30} className="overflow-hidden">
                 <div className="animate-fade-in-up h-full" style={{ animationDelay: '100ms' }}>
@@ -65,30 +69,32 @@ export default function LauncherPage() {
               <FeaturedCarousel />
             </div>
 
-            {/* Segunda Linha de Painéis */}
             <div className="min-h-[280px] animate-fade-in-up mb-5" style={{ animationDelay: '400ms' }}>
                 <WhatsappGroupsCard />
             </div>
 
-            {/* Carrossel de Personagens */}
             <div className="animate-fade-in-up" style={{ animationDelay: '500ms' }}>
               <CharacterCarousel />
             </div>
             
-             {/* Seção de Frenteiros Interativa */}
-            <div className="animate-fade-in-up mb-5" style={{ animationDelay: '600ms' }}>
+             <div className="animate-fade-in-up mb-5" style={{ animationDelay: '600ms' }}>
               <FrenteirosTriggerCard 
                 isOpen={showFrenteiros}
                 onClick={() => setShowFrenteiros(!showFrenteiros)} 
               />
               {showFrenteiros && (
-                 <div className="overflow-hidden data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up">
-                   <FrenteirosGrid />
-                 </div>
+                <Suspense fallback={
+                  <div className="flex items-center justify-center h-48">
+                    <Loader2 className="w-8 h-8 animate-spin text-primary" />
+                  </div>
+                }>
+                  <div className="overflow-hidden data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up">
+                    <FrenteirosGrid />
+                  </div>
+                </Suspense>
               )}
             </div>
             
-            {/* Seção de Aulas */}
             <div className="animate-fade-in-up mb-5" style={{ animationDelay: '700ms' }}>
               <NetflixAulas />
             </div>
