@@ -56,7 +56,7 @@ export default function ChatsPage() {
       <main className="flex flex-1 overflow-hidden">
         <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="flex-1">
           {/* Conversations List */}
-          <Panel defaultSize={30} minSize={25} maxSize={40} className="w-full flex flex-col border-r md:border-b-0 border-b bg-muted/20">
+          <Panel defaultSize={30} className="w-full flex flex-col border-r md:border-b-0 border-b bg-muted/20">
             <div className="p-4">
               <Input
                 placeholder="Pesquisar conversas..."
@@ -104,7 +104,7 @@ export default function ChatsPage() {
           </PanelResizeHandle>
 
           {/* Active Chat Window */}
-          <Panel defaultSize={70} minSize={30}>
+          <Panel defaultSize={70}>
               <div
                   className='w-full flex-col bg-card transition-transform duration-300 flex h-full'
                   >
