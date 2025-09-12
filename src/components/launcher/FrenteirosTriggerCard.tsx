@@ -1,7 +1,8 @@
 
 import { ChevronRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
-export function FrenteirosTriggerCard({ onClick }: { onClick: () => void }) {
+export function FrenteirosTriggerCard({ onClick, isOpen }: { onClick: () => void; isOpen: boolean }) {
   return (
     <button
       onClick={onClick}
@@ -24,7 +25,10 @@ export function FrenteirosTriggerCard({ onClick }: { onClick: () => void }) {
                 Clique para ver os membros em destaque
             </p>
         </div>
-        <ChevronRight className="absolute right-4 w-8 h-8 text-muted-foreground transition-transform duration-300 group-hover:text-primary group-hover:translate-x-1" />
+        <ChevronRight className={cn(
+            "absolute right-4 w-8 h-8 text-muted-foreground transition-all duration-300 group-hover:text-primary group-hover:translate-x-1",
+            isOpen && "rotate-90"
+        )} />
       </div>
     </button>
   );

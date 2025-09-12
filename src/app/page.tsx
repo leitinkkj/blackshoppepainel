@@ -76,9 +76,9 @@ export default function LauncherPage() {
             
             {/* Seção Frenteiros Interativa */}
             <div className="animate-fade-in-up" style={{ animationDelay: '600ms' }}>
-              <FrenteirosTriggerCard onClick={() => setShowFrenteiros(!showFrenteiros)} />
+              <FrenteirosTriggerCard onClick={() => setShowFrenteiros(!showFrenteiros)} isOpen={showFrenteiros} />
               {showFrenteiros && (
-                 <div className="overflow-hidden data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up">
+                 <div className="overflow-hidden data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up" data-state={showFrenteiros ? 'open' : 'closed'}>
                     <FrenteirosGrid />
                 </div>
               )}
