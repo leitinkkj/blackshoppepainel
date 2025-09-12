@@ -66,7 +66,7 @@ export default function LauncherPage() {
             </div>
 
             {/* Segunda Linha de Painéis */}
-            <div className="min-h-[360px] animate-fade-in-up" style={{ animationDelay: '400ms' }}>
+            <div className="min-h-[280px] animate-fade-in-up" style={{ animationDelay: '400ms' }}>
                 <WhatsappGroupsCard />
             </div>
 

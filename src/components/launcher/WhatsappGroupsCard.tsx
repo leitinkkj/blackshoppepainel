@@ -22,14 +22,14 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export function WhatsappGroupsCard() {
   return (
-    <div className="relative aspect-[840/360] w-full h-full min-h-[360px] rounded-xl bg-card border border-border shadow-default overflow-hidden group animate-fade-in-up">
+    <div className="relative w-full h-full rounded-xl bg-card border border-border shadow-default overflow-hidden group animate-fade-in-up">
       <div 
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: 'url(https://i.imgur.com/fGMwqHz.png)' }}
       />
       <div className="absolute inset-0 bg-black/60" />
       
-      <div className="relative inset-0 flex flex-col justify-center items-center text-center p-6 md:p-8">
+      <div className="relative inset-0 flex flex-col justify-center items-center text-center p-6 md:p-8 h-full">
         <div className="mb-4 p-3 rounded-full bg-green-500/10 border-2 border-green-500/30">
             <WhatsAppIcon className="w-10 h-10 text-green-400" />
         </div>
