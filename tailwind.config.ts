@@ -1,4 +1,3 @@
-
 import type {Config} from 'tailwindcss';
 
 const config: Config = {
@@ -74,11 +73,21 @@ const config: Config = {
             '25%': { transform: 'skewX(0.5deg) translateX(1px)', opacity: '0.9' },
             '50%': { transform: 'skewX(-0.5deg) translateX(-1px)', opacity: '1' },
             '75%': { transform: 'skewX(0.2deg) translateX(1px)', opacity: '0.95' },
-        }
+        },
+        "accordion-down": {
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
+        },
+        "accordion-up": {
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
       },
       animation: {
         'fade-in-up': 'fade-in-up 280ms ease-out forwards',
-        'glitch': 'glitch 6s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite both'
+        'glitch': 'glitch 6s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite both',
+        "accordion-down": "accordion-down 0.2s ease-out",
+        "accordion-up": "accordion-up 0.2s ease-out",
       },
     },
   },

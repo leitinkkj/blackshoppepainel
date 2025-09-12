@@ -17,6 +17,7 @@ import { WhatsappGroupsCard } from '@/components/launcher/WhatsappGroupsCard';
 import { CharacterCarousel } from '@/components/launcher/CharacterCarousel';
 import { FrenteirosGrid } from '@/components/launcher/FrenteirosGrid';
 import { FrenteirosTriggerCard } from '@/components/launcher/FrenteirosTriggerCard';
+import { cn } from '@/lib/utils';
 
 export default function LauncherPage() {
   const [isMobile, setIsMobile] = React.useState(false);
@@ -75,15 +76,11 @@ export default function LauncherPage() {
             
             {/* Seção Frenteiros Interativa */}
             <div className="animate-fade-in-up" style={{ animationDelay: '600ms' }}>
-              {showFrenteiros ? (
-                <div
-                  className="cursor-pointer"
-                  onClick={() => setShowFrenteiros(false)}
-                >
-                  <FrenteirosGrid />
+              <FrenteirosTriggerCard onClick={() => setShowFrenteiros(!showFrenteiros)} />
+              {showFrenteiros && (
+                 <div className="overflow-hidden data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up">
+                    <FrenteirosGrid />
                 </div>
-              ) : (
-                <FrenteirosTriggerCard onClick={() => setShowFrenteiros(true)} />
               )}
             </div>
 
