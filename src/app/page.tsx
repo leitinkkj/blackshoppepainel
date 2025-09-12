@@ -76,7 +76,12 @@ export default function LauncherPage() {
             {/* Seção Frenteiros Interativa */}
             <div className="animate-fade-in-up" style={{ animationDelay: '600ms' }}>
               {showFrenteiros ? (
-                <FrenteirosGrid />
+                <div
+                  className="cursor-pointer"
+                  onClick={() => setShowFrenteiros(false)}
+                >
+                  <FrenteirosGrid />
+                </div>
               ) : (
                 <FrenteirosTriggerCard onClick={() => setShowFrenteiros(true)} />
               )}
