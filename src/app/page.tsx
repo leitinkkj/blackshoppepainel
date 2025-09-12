@@ -17,6 +17,7 @@ import { WhatsappGroupsCard } from '@/components/launcher/WhatsappGroupsCard';
 import { CharacterCarousel } from '@/components/launcher/CharacterCarousel';
 import { FrenteirosTriggerCard } from '@/components/launcher/FrenteirosTriggerCard';
 import { FrenteirosGrid } from '@/components/launcher/FrenteirosGrid';
+import { AulasGrid } from '@/components/launcher/AulasGrid';
 
 export default function LauncherPage() {
   const [isMobile, setIsMobile] = React.useState(false);
@@ -85,6 +86,11 @@ export default function LauncherPage() {
                    <FrenteirosGrid />
                  </div>
               )}
+            </div>
+            
+            {/* Seção de Aulas */}
+            <div className="animate-fade-in-up" style={{ animationDelay: '700ms' }}>
+              <AulasGrid />
             </div>
           </div>
         </div>
