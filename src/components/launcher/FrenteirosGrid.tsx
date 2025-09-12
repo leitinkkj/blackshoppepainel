@@ -12,6 +12,13 @@ const frenteirosData = [
   { id: '001', name: 'Oh Il-nam', avatar: 'https://picsum.photos/seed/frenteiro7/64/64', statusIcon: 'star' as const },
   { id: '240', name: 'Ji-yeong', avatar: 'https://picsum.photos/seed/frenteiro8/64/64' },
   { id: '111', name: 'Byeong-gi', avatar: 'https://picsum.photos/seed/frenteiro9/64/64' },
+  { id: '013', name: 'Player 013', avatar: 'https://picsum.photos/seed/frenteiro10/64/64' },
+  { id: '119', name: 'Player 119', avatar: 'https://picsum.photos/seed/frenteiro11/64/64' },
+  { id: '322', name: 'Player 322', avatar: 'https://picsum.photos/seed/frenteiro12/64/64' },
+  { id: '250', name: 'Player 250', avatar: 'https://picsum.photos/seed/frenteiro13/64/64' },
+  { id: '187', name: 'Player 187', avatar: 'https://picsum.photos/seed/frenteiro14/64/64' },
+  { id: '021', name: 'Player 021', avatar: 'https://picsum.photos/seed/frenteiro15/64/64' },
+  { id: '407', name: 'Player 407', avatar: 'https://picsum.photos/seed/frenteiro16/64/64' },
 ];
 
 
@@ -30,11 +37,17 @@ export function FrenteirosGrid() {
         <div className="flex justify-center gap-x-2 -mt-10">
           {frenteirosData.slice(3, 6).map((f) => <FrenteiroCard key={f.id} {...f} />)}
         </div>
-        <div className="flex justify-center gap-x-2 -mt-12">
-          {frenteirosData.slice(6, 8).map((f) => <FrenteiroCard key={f.id} {...f} />)}
+        <div className="flex justify-center gap-x-2 -mt-10">
+          {frenteirosData.slice(6, 10).map((f) => <FrenteiroCard key={f.id} {...f} />)}
         </div>
-        <div className="flex justify-center -mt-12">
-          {frenteirosData.slice(8, 9).map((f) => <FrenteiroCard key={f.id} {...f} />)}
+        <div className="flex justify-center gap-x-2 -mt-12">
+          {frenteirosData.slice(10, 13).map((f) => <FrenteiroCard key={f.id} {...f} />)}
+        </div>
+        <div className="flex justify-center gap-x-2 -mt-12">
+            {frenteirosData.slice(13, 15).map((f) => <FrenteiroCard key={f.id} {...f} />)}
+        </div>
+         <div className="flex justify-center -mt-12">
+          {frenteirosData.slice(15, 16).map((f) => <FrenteiroCard key={f.id} {...f} />)}
         </div>
     </div>
   );
