@@ -1,5 +1,6 @@
 'use client';
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 
 export const ParticleBackground = () => {
   const [particles, setParticles] = useState<React.ReactNode[]>([]);
@@ -27,9 +28,11 @@ export const ParticleBackground = () => {
 
   return (
     <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-        <div
-            className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: 'url(https://i.imgur.com/uGfNYm5.png)' }}
+        <Image
+          src="https://i.imgur.com/uGfNYm5.png"
+          alt="Background"
+          fill
+          className="object-cover"
         />
         {particles}
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-background" />
