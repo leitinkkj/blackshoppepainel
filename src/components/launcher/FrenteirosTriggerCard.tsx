@@ -13,7 +13,7 @@ export function FrenteirosTriggerCard({ onClick, isOpen }: FrenteirosTriggerCard
       className="relative h-24 w-full rounded-xl bg-card border border-border shadow-default overflow-hidden group cursor-pointer flex items-center justify-between px-6 transition-all hover:border-primary/50"
     >
       <div 
-        className="absolute inset-0 bg-cover bg-center opacity-5 group-hover:opacity-10 transition-opacity"
+        className="absolute inset-0 bg-cover bg-center transition-opacity"
         style={{ backgroundImage: 'url(https://i.imgur.com/1uCrs2M.png)' }}
       />
       <div className="relative">
