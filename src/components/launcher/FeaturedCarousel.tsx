@@ -29,13 +29,13 @@ export function FeaturedCarousel() {
       >
         <CarouselContent className="-ml-5">
           {featuredItems.map((item, index) => (
-            <CarouselItem key={index} className="pl-5 basis-1/2 sm:basis-1/3 md:basis-1/2 lg:basis-1/4">
+            <CarouselItem key={index} className="pl-5 basis-full md:basis-1/2 lg:basis-1/4">
                 <FeaturedCard {...item} />
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12" />
-        <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12" />
+        <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 hidden md:inline-flex" />
+        <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 hidden md:inline-flex" />
       </Carousel>
     </div>
   );
