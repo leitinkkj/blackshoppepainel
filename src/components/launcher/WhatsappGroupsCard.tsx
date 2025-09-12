@@ -30,12 +30,12 @@ export function WhatsappGroupsCard() {
       
       <div className="absolute inset-0 hero-card-noise" />
 
-      <div className="absolute inset-0 flex flex-col justify-center items-center text-center p-6 md:p-8 bg-black/50">
+      <div className="absolute inset-0 flex flex-col justify-center items-center text-center p-6 md:p-8">
         <div className="mb-4 p-3 rounded-full bg-green-500/10 border-2 border-green-500/30">
             <WhatsAppIcon className="w-10 h-10 text-green-400" />
         </div>
         <h2 className="font-orbitron font-bold text-3xl md:text-4xl text-white">
-          <span className="hero-glitch-text" data-text="GRUPOS DA BLACK SHOPPE">
+          <span>
             GRUPOS DA <span className="text-primary animate-pulse">BLACK SHOPPE</span>
           </span>
         </h2>
