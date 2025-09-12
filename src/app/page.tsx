@@ -41,7 +41,7 @@ export default function LauncherPage() {
           <div className="animate-fade-in-up">
             <DynamicGains />
           </div>
-          <div className="flex-1 flex flex-col gap-5">
+          <div className="flex flex-col gap-5">
             {/* Primeira Linha de Painéis */}
             <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="min-h-[360px]">
               <Panel defaultSize={75} minSize={30} className="overflow-hidden">
