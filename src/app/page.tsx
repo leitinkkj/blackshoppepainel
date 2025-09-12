@@ -37,11 +37,12 @@ export default function LauncherPage() {
       <Sidebar />
       <main className="flex-1 flex flex-col p-4 sm:p-5 overflow-hidden">
         <TopBar />
-        <div className="flex flex-col gap-5 mt-4 overflow-auto scrollbar-hide">
-          <div className="animate-fade-in-up">
-            <DynamicGains />
-          </div>
-          <div className="flex flex-col gap-5">
+        <div className="flex-1 flex flex-col overflow-auto scrollbar-hide">
+          <div className="mt-4 flex flex-col gap-5">
+            <div className="animate-fade-in-up">
+              <DynamicGains />
+            </div>
+            
             {/* Primeira Linha de Painéis */}
             <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="min-h-[360px]">
               <Panel defaultSize={75} minSize={30} className="overflow-hidden">
