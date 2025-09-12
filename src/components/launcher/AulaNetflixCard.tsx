@@ -1,24 +1,32 @@
 
 import Image from "next/image";
+import { PlayCircle } from "lucide-react";
 
 type AulaNetflixCardProps = {
   title: string;
+  description: string;
   thumbnailUrl: string;
 };
 
-export function AulaNetflixCard({ title, thumbnailUrl }: AulaNetflixCardProps) {
+export function AulaNetflixCard({ title, description, thumbnailUrl }: AulaNetflixCardProps) {
   return (
-    <div className="group relative w-full overflow-hidden rounded-md cursor-pointer transition-all duration-300">
-      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border-2 border-transparent group-hover:border-primary group-hover:scale-105 group-hover:shadow-glow transition-all duration-300">
-        <Image
-          src={thumbnailUrl}
-          alt={title}
-          fill
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+    <div className="group relative w-full overflow-hidden rounded-lg cursor-pointer transition-all duration-300 aspect-[16/9] bg-card border-2 border-transparent hover:border-primary hover:scale-105 hover:shadow-glow">
+      <Image
+        src={thumbnailUrl}
+        alt={title}
+        fill
+        className="object-cover transition-transform duration-300 group-hover:scale-110"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+      
+      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <PlayCircle className="w-12 h-12 text-white/80" />
       </div>
-      <h3 className="mt-2 text-sm font-semibold text-white truncate transition-colors group-hover:text-primary">{title}</h3>
+
+      <div className="absolute bottom-0 left-0 p-3 w-full">
+        <h3 className="text-base font-bold text-white truncate">{title}</h3>
+        <p className="text-xs text-muted-foreground truncate">{description}</p>
+      </div>
     </div>
   );
 }

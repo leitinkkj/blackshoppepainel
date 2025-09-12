@@ -10,37 +10,43 @@ import { AulaNetflixCard } from './AulaNetflixCard';
 
 const aulas = [
   {
-    title: 'Estratégias de Vendas',
-    thumbnailUrl: 'https://i.imgur.com/A5IYcDw.png',
-  },
-  {
-    title: 'Marketing Digital',
-    thumbnailUrl: 'https://i.imgur.com/FVCmtrS.png',
-  },
-  {
-    title: 'Design e Branding',
-    thumbnailUrl: 'https://i.imgur.com/nLCUTHa.png',
-  },
-  {
-    title: 'Crescimento de Negócios',
-    thumbnailUrl: 'https://i.imgur.com/hzJCSHu.png',
-  },
-   {
     title: 'Copywriting para Vendas',
+    description: 'Aprenda a escrever textos que vendem.',
     thumbnailUrl: 'https://i.imgur.com/aew085y.png',
   },
   {
     title: 'Tráfego Pago Inteligente',
+    description: 'Domine anúncios e impulsione seu negócio.',
     thumbnailUrl: 'https://i.imgur.com/c9hbeGF.png',
+  },
+  {
+    title: 'Branding e Identidade Visual',
+    description: 'Construa uma marca forte e memorável.',
+    thumbnailUrl: 'https://i.imgur.com/IZx9rqa.png',
+  },
+  {
+    title: 'Destravando o Instagram',
+    description: 'Cresça e monetize sua audiência.',
+    thumbnailUrl: 'https://i.imgur.com/rVZC7BT.png',
+  },
+  {
+    title: 'Criativos que Convertem',
+    description: 'Crie imagens e vídeos que geram vendas.',
+    thumbnailUrl: 'https://i.imgur.com/iyl0dKB.png',
+  },
+  {
+    title: 'Estratégias de Vendas',
+    description: 'Técnicas para fechar mais negócios.',
+    thumbnailUrl: 'https://i.imgur.com/A5IYcDw.png',
   },
 ];
 
 export function NetflixStyleAulas() {
   return (
-    <div className="w-full p-6 bg-black/50 border border-border rounded-2xl shadow-lg neon-box-glow">
+    <div className="w-full">
         <div className="mb-4">
-            <h2 className="font-orbitron font-bold text-2xl text-white uppercase">AULAS BLACK SHOPPE</h2>
-            <p className="text-muted-foreground text-sm">Assista e aprenda com conteúdos exclusivos da Black Shoppe.</p>
+            <h2 className="font-orbitron font-bold text-2xl text-white uppercase">Aulas Black Shoppe</h2>
+            <p className="text-muted-foreground text-sm">Assista e aprenda com conteúdos exclusivos.</p>
         </div>
         <Carousel
             opts={{
