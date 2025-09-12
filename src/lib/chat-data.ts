@@ -6,6 +6,7 @@ export type Chat = {
   lastMessage: string;
   timestamp: string;
   unread?: number;
+  category: 'pinned' | 'community' | 'dm';
 };
 
 export type Message = {
@@ -24,6 +25,7 @@ export const chats: Chat[] = [
     lastMessage: 'Olá! Como posso ajudar a escalar seu negócio hoje?',
     timestamp: 'Agora',
     unread: 1,
+    category: 'pinned',
   },
   {
     id: 2,
@@ -32,6 +34,7 @@ export const chats: Chat[] = [
     lastMessage: 'Novo fornecedor de relógios adicionado!',
     timestamp: '14:30',
     unread: 3,
+    category: 'community',
   },
   {
     id: 3,
@@ -39,6 +42,7 @@ export const chats: Chat[] = [
     avatar: 'https://picsum.photos/seed/group2/200/200',
     lastMessage: 'Promo de Fone BT por R$50, corre!',
     timestamp: '14:28',
+    category: 'community',
   },
   {
     id: 4,
@@ -46,6 +50,7 @@ export const chats: Chat[] = [
     avatar: 'https://picsum.photos/seed/group3/200/200',
     lastMessage: 'Alguém tem contato de transportadora?',
     timestamp: '13:55',
+    category: 'community',
   },
     {
     id: 5,
@@ -54,6 +59,7 @@ export const chats: Chat[] = [
     lastMessage: 'Oferta de Smartwatch V9 acaba em 1h.',
     timestamp: '13:40',
     unread: 5,
+    category: 'community',
   },
   {
     id: 6,
@@ -61,6 +67,7 @@ export const chats: Chat[] = [
     avatar: 'https://picsum.photos/seed/user1/200/200',
     lastMessage: 'Fechado! Me manda o catálogo.',
     timestamp: '11:20',
+    category: 'dm',
   },
   {
     id: 7,
@@ -68,6 +75,7 @@ export const chats: Chat[] = [
     avatar: 'https://picsum.photos/seed/user2/200/200',
     lastMessage: 'A qualidade daquele lote era boa?',
     timestamp: 'Ontem',
+    category: 'dm',
   },
 ];
 

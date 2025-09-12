@@ -17,6 +17,36 @@ import {
   PanelResizeHandle,
 } from 'react-resizable-panels';
 
+const ChatListItem = ({ chat, activeChat, onClick }: { chat: Chat, activeChat: Chat | null, onClick: (chat: Chat) => void }) => (
+    <button
+        onClick={() => onClick(chat)}
+        className={cn(
+            'flex items-center gap-3 p-4 text-left transition-colors hover:bg-muted/50 w-full',
+            { 'bg-primary/10': activeChat?.id === chat.id }
+        )}
+    >
+        <Avatar>
+            <AvatarImage src={chat.avatar} />
+            <AvatarFallback>{chat.name.charAt(0)}</AvatarFallback>
+        </Avatar>
+        <div className="flex-1 overflow-hidden">
+            <p className="font-bold text-foreground truncate">{chat.name}</p>
+            <p className="text-sm text-muted-foreground truncate">
+                {chat.lastMessage}
+            </p>
+        </div>
+        <span className="text-xs text-muted-foreground ml-auto">
+            {chat.timestamp}
+        </span>
+    </button>
+);
+
+const ChatCategoryTitle = ({ title }: { title: string }) => (
+    <h2 className="px-4 py-2 text-sm font-bold text-muted-foreground uppercase tracking-wider">
+        {title}
+    </h2>
+);
+
 export default function ChatsPage() {
   const [activeChat, setActiveChat] = React.useState<Chat | null>(chats[0]);
   const [messages, setMessages] = React.useState(initialMessages);
@@ -50,13 +80,17 @@ export default function ChatsPage() {
     setNewMessage('');
   };
 
+  const pinnedChats = chats.filter(c => c.category === 'pinned');
+  const communityChats = chats.filter(c => c.category === 'community');
+  const dmChats = chats.filter(c => c.category === 'dm');
+
   return (
     <div className="flex h-screen w-full flex-col bg-background text-foreground overflow-hidden">
       <AppHeader />
       <main className="flex flex-1 overflow-hidden">
         <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="flex-1">
           {/* Conversations List */}
-          <Panel defaultSize={30} className="w-full flex flex-col border-r md:border-b-0 border-b bg-muted/20">
+          <Panel minSize={20} defaultSize={30} className="w-full flex flex-col border-r md:border-b-0 border-b bg-muted/20">
             <div className="p-4">
               <Input
                 placeholder="Pesquisar conversas..."
@@ -65,30 +99,30 @@ export default function ChatsPage() {
             </div>
             <ScrollArea className="flex-1">
               <div className="flex flex-col">
-                {chats.map((chat) => (
-                  <button
-                    key={chat.id}
-                    onClick={() => setActiveChat(chat)}
-                    className={cn(
-                      'flex items-center gap-3 p-4 text-left transition-colors hover:bg-muted/50',
-                      { 'bg-primary/10': activeChat?.id === chat.id }
-                    )}
-                  >
-                    <Avatar>
-                      <AvatarImage src={chat.avatar} />
-                      <AvatarFallback>{chat.name.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                    <div className="flex-1">
-                      <p className="font-bold text-foreground">{chat.name}</p>
-                      <p className="text-sm text-muted-foreground truncate">
-                        {chat.lastMessage}
-                      </p>
+                {pinnedChats.length > 0 && (
+                    <>
+                        <ChatCategoryTitle title="Fixados" />
+                        {pinnedChats.map((chat) => (
+                           <ChatListItem key={chat.id} chat={chat} activeChat={activeChat} onClick={setActiveChat} />
+                        ))}
+                    </>
+                )}
+                 {communityChats.length > 0 && (
+                    <div className='mt-4'>
+                        <ChatCategoryTitle title="Comunidades do Painel" />
+                        {communityChats.map((chat) => (
+                           <ChatListItem key={chat.id} chat={chat} activeChat={activeChat} onClick={setActiveChat} />
+                        ))}
                     </div>
-                    <span className="text-xs text-muted-foreground">
-                      {chat.timestamp}
-                    </span>
-                  </button>
-                ))}
+                )}
+                 {dmChats.length > 0 && (
+                    <div className='mt-4'>
+                        <ChatCategoryTitle title="Mensagens Diretas" />
+                        {dmChats.map((chat) => (
+                           <ChatListItem key={chat.id} chat={chat} activeChat={activeChat} onClick={setActiveChat} />
+                        ))}
+                    </div>
+                )}
               </div>
             </ScrollArea>
           </Panel>
@@ -104,7 +138,7 @@ export default function ChatsPage() {
           </PanelResizeHandle>
 
           {/* Active Chat Window */}
-          <Panel defaultSize={70}>
+          <Panel minSize={30} defaultSize={70}>
               <div
                   className='w-full flex-col bg-card transition-transform duration-300 flex h-full'
                   >
