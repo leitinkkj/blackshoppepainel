@@ -1,4 +1,3 @@
-
 'use client';
 
 import * as React from 'react';
@@ -14,6 +13,7 @@ import {
   PanelResizeHandle,
 } from 'react-resizable-panels';
 import { DynamicGains } from '@/components/launcher/DynamicGains';
+import { NicheCarousel } from '@/components/launcher/NicheCarousel';
 
 export default function LauncherPage() {
   const [isMobile, setIsMobile] = React.useState(false);
@@ -48,7 +48,8 @@ export default function LauncherPage() {
               </Panel>
             </PanelGroup>
           </div>
-          <div className="mt-5">
+          <div className='space-y-10'>
+            <NicheCarousel />
             <FeaturedCarousel />
           </div>
         </div>
