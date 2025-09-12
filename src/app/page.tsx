@@ -37,7 +37,7 @@ export default function LauncherPage() {
       <Sidebar />
       <main className="flex-1 flex flex-col p-4 sm:p-5 overflow-hidden">
         <TopBar />
-        <div className="flex-1 flex flex-col gap-5 mt-4 overflow-auto scrollbar-hide">
+        <div className="flex flex-col gap-5 mt-4 overflow-auto scrollbar-hide">
           <div className="animate-fade-in-up">
             <DynamicGains />
           </div>
@@ -53,7 +53,7 @@ export default function LauncherPage() {
                 <div className={isMobile ? 'h-1 w-10 mx-auto rounded-full bg-border group-hover:bg-primary transition-colors' : "w-1 h-10 rounded-full bg-border group-hover:bg-primary transition-colors"} />
               </PanelResizeHandle>
               <Panel defaultSize={25} minSize={20} className="overflow-hidden">
-                <div className="animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+                <div className="animate-fade-in-up h-full" style={{ animationDelay: '200ms' }}>
                   <ChatPanel />
                 </div>
               </Panel>
