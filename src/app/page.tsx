@@ -24,6 +24,13 @@ const FrenteirosGrid = React.lazy(() =>
   import('@/components/launcher/FrenteirosGrid').then(module => ({ default: module.FrenteirosGrid }))
 );
 
+const MemoizedHeroCard = React.memo(HeroCard);
+const MemoizedFeaturedCarousel = React.memo(FeaturedCarousel);
+const MemoizedWhatsappGroupsCard = React.memo(WhatsappGroupsCard);
+const MemoizedCharacterCarousel = React.memo(CharacterCarousel);
+const MemoizedNetflixAulas = React.memo(NetflixAulas);
+
+
 export default function LauncherPage() {
   const [isMobile, setIsMobile] = React.useState(false);
   const [showFrenteiros, setShowFrenteiros] = React.useState(false);
@@ -52,7 +59,7 @@ export default function LauncherPage() {
             <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="min-h-[360px] mb-5">
               <Panel defaultSize={75} minSize={30} className="overflow-hidden">
                 <div className="animate-fade-in-up h-full" style={{ animationDelay: '100ms' }}>
-                  <HeroCard />
+                  <MemoizedHeroCard />
                 </div>
               </Panel>
               <PanelResizeHandle className={isMobile ? 'h-4 w-full flex justify-center' : 'w-4 flex items-center justify-center bg-transparent group'}>
@@ -66,21 +73,21 @@ export default function LauncherPage() {
             </PanelGroup>
 
             <div className="animate-fade-in-up mb-5" style={{ animationDelay: '300ms' }}>
-              <FeaturedCarousel />
+              <MemoizedFeaturedCarousel />
             </div>
 
-            <div className="min-h-[280px] animate-fade-in-up mb-5" style={{ animationDelay: '400ms' }}>
-                <WhatsappGroupsCard />
+            <div className="min-h-[280px] animate-fade-in-up" style={{ animationDelay: '400ms' }}>
+                <MemoizedWhatsappGroupsCard />
             </div>
 
-            <div className="animate-fade-in-up" style={{ animationDelay: '500ms' }}>
-              <CharacterCarousel />
+            <div className="animate-fade-in-up mb-5" style={{ animationDelay: '500ms' }}>
+              <MemoizedCharacterCarousel />
             </div>
             
              <div className="animate-fade-in-up mb-5" style={{ animationDelay: '600ms' }}>
               <FrenteirosTriggerCard 
                 isOpen={showFrenteiros}
-                onClick={() => setShowFrenteiros(!showFrenteiros)} 
+                onClick={() => setShowFrenteiros((prev) => !prev)} 
               />
               {showFrenteiros && (
                 <Suspense fallback={
@@ -96,7 +103,7 @@ export default function LauncherPage() {
             </div>
             
             <div className="animate-fade-in-up mb-5" style={{ animationDelay: '700ms' }}>
-              <NetflixAulas />
+              <MemoizedNetflixAulas />
             </div>
           </div>
         </div>

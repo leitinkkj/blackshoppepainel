@@ -1,11 +1,10 @@
-
 'use client';
 import { Rocket, Zap } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { ScrollArea } from '../ui/scroll-area';
 import { ChatBubble } from './ChatBubble';
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 
 type Message = {
@@ -64,16 +63,19 @@ export function ChatPanel() {
   const [typingUser, setTypingUser] = useState<User | null>(null);
   const scrollAreaViewportRef = useRef<HTMLDivElement>(null);
   
+  const scrollToBottom = useCallback(() => {
+    if (scrollAreaViewportRef.current) {
+      scrollAreaViewportRef.current.scrollTop = scrollAreaViewportRef.current.scrollHeight;
+    }
+  }, []);
+  
   useEffect(() => {
     const simulateChat = () => {
-      // 1. Escolhe um usuário para digitar
       const user = allUsers[Math.floor(Math.random() * allUsers.length)];
       setTypingUser(user);
 
-      // 2. Simula o tempo de digitação
-      const typingDuration = Math.random() * 2000 + 1500; // entre 1.5s e 3.5s
+      const typingDuration = Math.random() * 2000 + 1500;
       setTimeout(() => {
-        // 3. Pára de digitar e envia a mensagem
         setTypingUser(null);
         
         const text = messagePool[messageCounter % messagePool.length];
@@ -91,18 +93,15 @@ export function ChatPanel() {
       }, typingDuration);
     };
 
-    // Inicia o próximo ciclo de simulação
-    const cycleDuration = Math.random() * 3000 + 4000; // entre 4s e 7s
+    const cycleDuration = Math.random() * 4000 + 5000; // entre 5s e 9s
     const interval = setInterval(simulateChat, cycleDuration);
 
     return () => clearInterval(interval);
-  }, [messageCounter, messages.length]);
+  }, [messageCounter]);
 
   useEffect(() => {
-    if (scrollAreaViewportRef.current) {
-      scrollAreaViewportRef.current.scrollTop = scrollAreaViewportRef.current.scrollHeight;
-    }
-  }, [messages, typingUser]);
+    scrollToBottom();
+  }, [messages, typingUser, scrollToBottom]);
 
 
   return (
