@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Play } from 'lucide-react';
+import Link from 'next/link';
 
 export function HeroCard() {
   return (
@@ -27,13 +28,15 @@ export function HeroCard() {
           A sua central de negócios para encontrar os melhores fornecedores,
           produtos e estratégias para decolar sua loja.
         </p>
-        <Button
-          size="lg"
-          className="mt-6 w-fit font-bold text-lg py-6 px-8 rounded-lg bg-primary text-primary-foreground transition-all transform hover:scale-105 hover:shadow-glow active:scale-95"
-        >
-          <Play className="mr-2 h-6 w-6" />
-          Explorar
-        </Button>
+        <Link href="/marketplace">
+          <Button
+            size="lg"
+            className="mt-6 w-fit font-bold text-lg py-6 px-8 rounded-lg bg-primary text-primary-foreground transition-all transform hover:scale-105 hover:shadow-glow active:scale-95"
+          >
+            <Play className="mr-2 h-6 w-6" />
+            Explorar
+          </Button>
+        </Link>
       </div>
     </div>
   );
