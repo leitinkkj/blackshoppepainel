@@ -5,19 +5,19 @@ import { Play } from 'lucide-react';
 type AulaCardProps = {
   title: string;
   description: string;
-  thumbnailUrl: string; // Manter a prop, mesmo que não seja usada diretamente na imagem, para consistência
+  thumbnailUrl: string;
 };
 
 export function AulaCard({ title, description, thumbnailUrl }: AulaCardProps) {
   return (
     <div className="relative group overflow-hidden rounded-xl bg-card border border-border shadow-lg transition-all duration-300 hover:shadow-glow hover:border-primary/50 hover:-translate-y-1 aspect-[16/9] w-full flex flex-col justify-end">
-      {/* Imagem de fundo */}
+      {/* Imagem de fundo da thumbnail */}
       <div
         className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-        style={{ backgroundImage: "url('https://i.imgur.com/QhLMr8g.png')" }}
+        style={{ backgroundImage: `url(${thumbnailUrl})` }}
       />
-      {/* Overlay escuro para legibilidade */}
-      <div className="absolute inset-0 bg-black/60" />
+      {/* Overlay escuro para legibilidade do texto */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent" />
 
       {/* Conteúdo do card */}
       <div className="relative p-4 space-y-2 z-10">

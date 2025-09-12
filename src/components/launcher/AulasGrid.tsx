@@ -12,22 +12,22 @@ const aulas = [
   {
     title: 'Copywriting para Vendas',
     description: 'Aprenda a escrever textos que vendem.',
-    thumbnailUrl: 'https://i.imgur.com/LLGU4HV.png',
+    thumbnailUrl: 'https://i.imgur.com/aew085y.png',
   },
   {
     title: 'Tráfego Pago Inteligente',
     description: 'Domine anúncios e impulsione seu negócio.',
-    thumbnailUrl: 'https://i.imgur.com/3SWUIyL.png',
+    thumbnailUrl: 'https://i.imgur.com/c9hbeGF.png',
   },
   {
     title: 'Branding e Identidade Visual',
     description: 'Construa uma marca forte e memorável.',
-    thumbnailUrl: 'https://i.imgur.com/2CA6PwH.png',
+    thumbnailUrl: 'https://i.imgur.com/IZx9rqa.png',
   },
   {
     title: 'Destravando o Instagram',
     description: 'Cresça e monetize sua audiência.',
-    thumbnailUrl: 'https://i.imgur.com/lM7U8ig.png',
+    thumbnailUrl: 'https://i.imgur.com/rVZC7BT.png',
   },
 ];
 
