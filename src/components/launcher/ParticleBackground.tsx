@@ -1,18 +1,19 @@
 
 'use client';
 import React from 'react';
+import Image from 'next/image';
 
 export const ParticleBackground = () => {
   return (
-    <div 
-        className="absolute inset-0 w-full h-full pointer-events-none z-0"
-        style={{ 
-          backgroundImage: 'url(https://i.imgur.com/b1za4dJ.png)',
-          backgroundSize: '120% auto',
-          backgroundRepeat: 'repeat-y',
-          backgroundPosition: 'center',
-        }}
-    >
-    </div>
+    <>
+      <Image
+        src="https://i.imgur.com/nAoHsXV.jpeg"
+        alt="Background"
+        fill
+        className="object-cover z-0"
+        priority
+      />
+      <div className="absolute inset-0 bg-black/30 z-0" />
+    </>
   );
 };
