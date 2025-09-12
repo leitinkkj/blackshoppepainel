@@ -27,6 +27,10 @@ export const ParticleBackground = () => {
 
   return (
     <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div
+            className="absolute inset-0 w-full h-full bg-contain bg-center bg-no-repeat opacity-40"
+            style={{ backgroundImage: 'url(https://i.imgur.com/uGfNYm5.png)' }}
+        />
         {particles}
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-background" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vh] bg-primary/5 rounded-full blur-[150px]" />
