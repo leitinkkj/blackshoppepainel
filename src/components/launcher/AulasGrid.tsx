@@ -1,5 +1,12 @@
 
 import { AulaCard } from './AulaCard';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
 
 const aulas = [
   {
@@ -28,11 +35,23 @@ export function AulasGrid() {
   return (
     <div className="w-full">
         <h2 className="font-orbitron font-bold text-2xl text-white mb-4">AULAS</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {aulas.map((aula) => (
-                <AulaCard key={aula.title} {...aula} />
-            ))}
-        </div>
+        <Carousel
+            opts={{
+                align: 'start',
+                loop: false,
+            }}
+            className="w-full"
+        >
+            <CarouselContent className="-ml-5">
+                {aulas.map((aula, index) => (
+                    <CarouselItem key={index} className="pl-5 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+                        <AulaCard {...aula} />
+                    </CarouselItem>
+                ))}
+            </CarouselContent>
+            <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 hidden lg:inline-flex" />
+            <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 hidden lg:inline-flex" />
+        </Carousel>
     </div>
   );
 }
