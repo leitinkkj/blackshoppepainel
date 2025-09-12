@@ -9,7 +9,7 @@ type CharacterCardProps = {
 
 export function CharacterCard({ imageUrl, alt }: CharacterCardProps) {
     return (
-        <div className="group relative aspect-[3/4] w-full rounded-xl bg-card border-2 border-border/50 shadow-md overflow-hidden cursor-pointer transition-all duration-med ease-out hover:scale-105 hover:shadow-glow hover:border-primary">
+        <div className="group relative aspect-[9/16] w-full rounded-xl bg-card border-2 border-border/50 shadow-md overflow-hidden cursor-pointer transition-all duration-med ease-out hover:scale-105 hover:shadow-glow hover:border-primary">
             <Image 
                 src={imageUrl}
                 alt={alt}
