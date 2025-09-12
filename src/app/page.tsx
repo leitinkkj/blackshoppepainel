@@ -14,7 +14,6 @@ import {
 } from 'react-resizable-panels';
 import { DynamicGains } from '@/components/launcher/DynamicGains';
 import { WhatsappGroupsCard } from '@/components/launcher/WhatsappGroupsCard';
-import { FrenteirosPanel } from '@/components/launcher/FrenteirosPanel';
 import { CharacterCarousel } from '@/components/launcher/CharacterCarousel';
 
 export default function LauncherPage() {
@@ -54,17 +53,9 @@ export default function LauncherPage() {
             <FeaturedCarousel />
 
             {/* Segunda Linha de Painéis */}
-            <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="min-h-[360px]">
-              <Panel defaultSize={75} minSize={30} className="overflow-hidden">
+            <div className="min-h-[360px]">
                 <WhatsappGroupsCard />
-              </Panel>
-              <PanelResizeHandle className={isMobile ? 'h-4 w-full flex justify-center' : 'w-4 flex items-center justify-center bg-transparent group'}>
-                <div className={isMobile ? 'h-1 w-10 mx-auto rounded-full bg-border group-hover:bg-primary transition-colors' : "w-1 h-10 rounded-full bg-border group-hover:bg-primary transition-colors"} />
-              </PanelResizeHandle>
-              <Panel defaultSize={25} minSize={20} className="overflow-hidden">
-                <FrenteirosPanel />
-              </Panel>
-            </PanelGroup>
+            </div>
 
             {/* Carrossel de Personagens */}
             <CharacterCarousel />
