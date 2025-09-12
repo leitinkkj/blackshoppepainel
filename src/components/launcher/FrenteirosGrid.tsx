@@ -14,25 +14,28 @@ const frenteirosData = [
   { id: '111', name: 'Byeong-gi', avatar: 'https://picsum.photos/seed/frenteiro9/64/64' },
 ];
 
-const renderRow = (items: typeof frenteirosData) => (
-  <div className="flex justify-center gap-5">
-    {items.map((frenteiro) => (
-      <FrenteiroCard key={frenteiro.id} {...frenteiro} />
-    ))}
-  </div>
-);
 
 export function FrenteirosGrid() {
   return (
-    <div className="w-full py-10 flex flex-col items-center gap-5">
+    <div className="w-full py-10 flex flex-col items-center gap-y-2">
         <h2 className="font-orbitron font-bold text-3xl text-white text-center mb-6">
             <span className="hero-glitch-text" data-text="FRENTEIROS">FRENTEIROS</span>
         </h2>
-        {renderRow(frenteirosData.slice(0, 1))}
-        {renderRow(frenteirosData.slice(1, 3))}
-        {renderRow(frenteirosData.slice(3, 6))}
-        {renderRow(frenteirosData.slice(6, 8))}
-        {renderRow(frenteirosData.slice(8, 9))}
+        <div className="flex justify-center gap-x-2">
+          {frenteirosData.slice(0, 1).map((f) => <FrenteiroCard key={f.id} {...f} />)}
+        </div>
+        <div className="flex justify-center gap-x-2">
+          {frenteirosData.slice(1, 3).map((f) => <FrenteiroCard key={f.id} {...f} />)}
+        </div>
+        <div className="flex justify-center gap-x-2">
+          {frenteirosData.slice(3, 6).map((f) => <FrenteiroCard key={f.id} {...f} />)}
+        </div>
+        <div className="flex justify-center gap-x-2">
+          {frenteirosData.slice(6, 8).map((f) => <FrenteiroCard key={f.id} {...f} />)}
+        </div>
+        <div className="flex justify-center gap-x-2">
+          {frenteirosData.slice(8, 9).map((f) => <FrenteiroCard key={f.id} {...f} />)}
+        </div>
     </div>
   );
 }

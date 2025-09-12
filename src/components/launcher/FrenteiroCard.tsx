@@ -19,7 +19,7 @@ export function FrenteiroCard({ id, name, avatar, statusIcon }: FrenteiroCardPro
   const Icon = statusIcon ? statusIcons[statusIcon] : null;
 
   return (
-    <div className="relative group w-40 h-40">
+    <div className="relative group w-36 h-36">
       {/* Clipped Diamond Shape */}
       <div
         className={cn(
