@@ -1,3 +1,4 @@
+
 'use client';
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -26,7 +27,7 @@ export function NetflixAulas() {
       {/* Banner Superior */}
       <div className="relative h-[300px] md:h-[400px] w-full flex flex-col justify-center rounded-2xl overflow-hidden">
         <Image 
-            src="https://i.imgur.com/A5IYcDw.png" 
+            src="https://i.imgur.com/9FXV9GU.png" 
             alt="Banner Aulas Black Shoppe"
             fill
             className="object-cover"
