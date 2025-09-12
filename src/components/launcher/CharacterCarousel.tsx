@@ -1,4 +1,3 @@
-
 'use client';
 import {
   Carousel,
@@ -35,7 +34,7 @@ export function CharacterCarousel() {
       >
         <CarouselContent className="-ml-4">
           {characters.map((char, index) => (
-            <CarouselItem key={index} className="pl-4 basis-1/3 sm:basis-1/4 md:basis-1/5 lg:basis-[12.5%]">
+            <CarouselItem key={index} className="pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5">
                 <CharacterCard {...char} />
             </CarouselItem>
           ))}
