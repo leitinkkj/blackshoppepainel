@@ -37,7 +37,7 @@ export default function LauncherPage() {
       <Sidebar />
       <main className="flex-1 flex flex-col p-4 sm:p-5 overflow-hidden">
         <TopBar />
-        <div className="flex-1 flex flex-col overflow-auto scrollbar-hide">
+        <div className="flex flex-col overflow-auto scrollbar-hide">
           <div className="mt-4 flex flex-col gap-5">
             <div className="animate-fade-in-up">
               <DynamicGains />
@@ -74,7 +74,7 @@ export default function LauncherPage() {
               <CharacterCarousel />
             </div>
             
-            {/* Seção de Frenteiros Interativa */}
+             {/* Seção de Frenteiros Interativa */}
             <div className="animate-fade-in-up" style={{ animationDelay: '600ms' }}>
               <FrenteirosTriggerCard 
                 isOpen={showFrenteiros}
