@@ -50,6 +50,8 @@ export default function LauncherPage() {
               </Panel>
             </PanelGroup>
 
+            <FeaturedCarousel />
+
             {/* Segunda Linha de Painéis */}
             <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="min-h-[360px]">
               <Panel defaultSize={75} minSize={30} className="overflow-hidden">
@@ -62,9 +64,6 @@ export default function LauncherPage() {
                 <FrenteirosPanel />
               </Panel>
             </PanelGroup>
-          </div>
-          <div className='mt-auto pt-5'>
-            <FeaturedCarousel />
           </div>
         </div>
       </main>
