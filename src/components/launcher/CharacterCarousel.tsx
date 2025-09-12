@@ -34,13 +34,13 @@ export function CharacterCarousel() {
       >
         <CarouselContent className="-ml-4">
           {characters.map((char, index) => (
-            <CarouselItem key={index} className="pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5">
+            <CarouselItem key={index} className="pl-4 basis-1/3 sm:basis-1/4 md:basis-1/5 lg:basis-1/6">
                 <CharacterCard {...char} />
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 hidden md:inline-flex" />
-        <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 hidden md:inline-flex" />
+        <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2" />
+        <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2" />
       </Carousel>
     </div>
   );
