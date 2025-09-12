@@ -27,8 +27,8 @@ export function ChatBubble({ avatarURL, name, text, role = 'user' }: ChatBubbleP
         <span className="text-xs text-muted-foreground px-2">{name}</span>
         <div
           className={cn(
-            'max-w-xs rounded-lg px-3 py-2 text-sm text-foreground border',
-            isMascote ? 'border-primary/50 bg-black/50' : 'border-white/10 bg-black/50'
+            'max-w-xs rounded-lg px-3 py-2 text-sm text-foreground border bg-black',
+            isMascote ? 'border-primary/50' : 'border-white/10'
           )}
         >
           <p>{text}</p>
