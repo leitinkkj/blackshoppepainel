@@ -1,8 +1,7 @@
-
 'use client';
 import React, { useEffect, useState } from 'react';
 
-const SHAPE_COUNT = 80; // Aumentado de 40 para 80
+const SHAPE_COUNT = 200; // Aumentado para 200 para um fundo "poluído"
 
 type Shape = {
   id: number;
