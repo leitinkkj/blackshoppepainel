@@ -15,6 +15,7 @@ import {
 import { DynamicGains } from '@/components/launcher/DynamicGains';
 import { WhatsappGroupsCard } from '@/components/launcher/WhatsappGroupsCard';
 import { CharacterCarousel } from '@/components/launcher/CharacterCarousel';
+import { FrenteirosGrid } from '@/components/launcher/FrenteirosGrid';
 
 export default function LauncherPage() {
   const [isMobile, setIsMobile] = React.useState(false);
@@ -35,30 +36,45 @@ export default function LauncherPage() {
       <main className="flex-1 flex flex-col p-4 sm:p-5 overflow-hidden">
         <TopBar />
         <div className="flex-1 flex flex-col gap-5 mt-4 overflow-auto scrollbar-hide">
-          <DynamicGains />
+          <div className="animate-fade-in-up">
+            <DynamicGains />
+          </div>
           <div className="flex-1 flex flex-col gap-5">
             {/* Primeira Linha de Painéis */}
             <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="min-h-[360px]">
               <Panel defaultSize={75} minSize={30} className="overflow-hidden">
-                <HeroCard />
+                <div className="animate-fade-in-up" style={{ animationDelay: '100ms' }}>
+                  <HeroCard />
+                </div>
               </Panel>
               <PanelResizeHandle className={isMobile ? 'h-4 w-full flex justify-center' : 'w-4 flex items-center justify-center bg-transparent group'}>
                 <div className={isMobile ? 'h-1 w-10 mx-auto rounded-full bg-border group-hover:bg-primary transition-colors' : "w-1 h-10 rounded-full bg-border group-hover:bg-primary transition-colors"} />
               </PanelResizeHandle>
               <Panel defaultSize={25} minSize={20} className="overflow-hidden">
-                <ChatPanel />
+                <div className="animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+                  <ChatPanel />
+                </div>
               </Panel>
             </PanelGroup>
 
-            <FeaturedCarousel />
+            <div className="animate-fade-in-up" style={{ animationDelay: '300ms' }}>
+              <FeaturedCarousel />
+            </div>
 
             {/* Segunda Linha de Painéis */}
-            <div className="min-h-[360px]">
+            <div className="min-h-[360px] animate-fade-in-up" style={{ animationDelay: '400ms' }}>
                 <WhatsappGroupsCard />
             </div>
 
             {/* Carrossel de Personagens */}
-            <CharacterCarousel />
+            <div className="animate-fade-in-up" style={{ animationDelay: '500ms' }}>
+              <CharacterCarousel />
+            </div>
+
+            {/* Grid de Frenteiros */}
+            <div className="animate-fade-in-up" style={{ animationDelay: '600ms' }}>
+              <FrenteirosGrid />
+            </div>
 
           </div>
         </div>
