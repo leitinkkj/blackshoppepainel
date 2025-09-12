@@ -1,51 +1,34 @@
 
 'use client';
 import React, { useEffect, useState } from 'react';
-import { cn } from '@/lib/utils';
 
-const SHAPE_COUNT = 20;
+const SHAPE_COUNT = 40;
 
 type Shape = {
   id: number;
-  type: 'circle' | 'square' | 'triangle';
   style: React.CSSProperties;
   className: string;
 };
 
 const generateShapes = (): Shape[] => {
   const shapes: Shape[] = [];
-  const types: ('circle' | 'square' | 'triangle')[] = ['circle', 'square', 'triangle'];
+  const colors = ['bg-primary', 'bg-black'];
 
   for (let i = 0; i < SHAPE_COUNT; i++) {
-    const type = types[Math.floor(Math.random() * types.length)];
-    const size = Math.random() * 60 + 10; // 10px to 70px
-    const duration = Math.random() * 20 + 15; // 15s to 35s
-    const delay = Math.random() * -duration; // Start at a random point in the animation
+    const size = Math.random() * 50 + 10; // 10px to 60px
+    const duration = Math.random() * 25 + 20; // 20s to 45s
+    const delay = Math.random() * -duration;
     const top = `${Math.random() * 100}%`;
     const left = `${Math.random() * 100}%`;
-    const opacity = Math.random() * 0.15 + 0.05; // 0.05 to 0.2
-
-    let classNames = 'absolute bg-primary';
-    let additionalStyles: React.CSSProperties = {};
-
-    if (type === 'circle') {
-      classNames += ' rounded-full';
-    } else if (type === 'triangle') {
-      classNames = 'absolute'; // Triangles don't use bg-primary
-      additionalStyles = {
-        width: 0,
-        height: 0,
-        borderLeft: `${size / 2}px solid transparent`,
-        borderRight: `${size / 2}px solid transparent`,
-        borderBottom: `${size}px solid hsl(var(--primary))`,
-        background: 'transparent',
-      };
-    }
+    const opacity = Math.random() * 0.2 + 0.1; // 0.1 to 0.3
+    const colorClass = colors[Math.floor(Math.random() * colors.length)];
+    
+    // Randomize between circle and square
+    const shapeClass = Math.random() > 0.5 ? 'rounded-full' : '';
 
     shapes.push({
       id: i,
-      type,
-      className: classNames,
+      className: `absolute ${colorClass} ${shapeClass}`,
       style: {
         width: `${size}px`,
         height: `${size}px`,
@@ -53,7 +36,6 @@ const generateShapes = (): Shape[] => {
         left,
         opacity,
         animation: `particle-orbit ${duration}s linear ${delay}s infinite`,
-        ...additionalStyles,
       },
     });
   }
@@ -64,32 +46,34 @@ export const ParticleBackground = () => {
     const [shapes, setShapes] = useState<Shape[]>([]);
 
     useEffect(() => {
-        // Generate shapes only on the client-side to avoid hydration mismatch
         setShapes(generateShapes());
     }, []);
 
-
   return (
-    <div className="absolute inset-0 bg-black z-0 overflow-hidden">
+    <div className="absolute inset-0 z-0 overflow-hidden bg-black">
+       <div 
+        className="absolute inset-0"
+        style={{
+          background: 'radial-gradient(ellipse at center, hsl(var(--background)) 30%, hsl(var(--primary) / 0.3) 100%)',
+          opacity: 0.5
+        }}
+       />
       <style>{`
         @keyframes particle-orbit {
           0% {
-            transform: translate(0, 0) rotate(0deg);
+            transform: translate(0, 0) rotate(0deg) scale(1);
           }
-          20% {
-            transform: translate(-10vw, 15vh) rotate(72deg);
+          25% {
+            transform: translate(-15vw, 20vh) rotate(90deg) scale(0.8);
           }
-          40% {
-            transform: translate(5vw, -20vh) rotate(144deg);
+          50% {
+            transform: translate(10vw, -15vh) rotate(180deg) scale(1.2);
           }
-          60% {
-            transform: translate(15vw, 10vh) rotate(216deg);
-          }
-          80% {
-            transform: translate(-5vw, -10vh) rotate(288deg);
+          75% {
+            transform: translate(5vw, 10vh) rotate(270deg) scale(0.9);
           }
           100% {
-            transform: translate(0, 0) rotate(360deg);
+            transform: translate(0, 0) rotate(360deg) scale(1);
           }
         }
       `}</style>
