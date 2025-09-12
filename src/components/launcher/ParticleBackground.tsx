@@ -1,3 +1,4 @@
+
 'use client';
 import React from 'react';
 
@@ -6,7 +7,7 @@ export const ParticleBackground = () => {
     <div 
         className="absolute inset-0 w-full h-full pointer-events-none z-0"
         style={{ 
-          backgroundImage: 'url(https://i.imgur.com/uGfNYm5.png)',
+          backgroundImage: 'url(https://i.imgur.com/b1za4dJ.png)',
           backgroundSize: '120% auto',
           backgroundRepeat: 'repeat-y',
           backgroundPosition: 'center',
