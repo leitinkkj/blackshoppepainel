@@ -24,7 +24,7 @@ const characters = [
 
 export function CharacterCarousel() {
   return (
-    <div className="relative w-full animate-fade-in-up py-5" style={{animationDelay: '600ms'}}>
+    <div className="relative w-full animate-fade-in-up" style={{animationDelay: '600ms'}}>
       <Carousel
         opts={{
           align: 'start',
