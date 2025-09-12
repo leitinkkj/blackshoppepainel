@@ -17,7 +17,7 @@ import { WhatsappGroupsCard } from '@/components/launcher/WhatsappGroupsCard';
 import { CharacterCarousel } from '@/components/launcher/CharacterCarousel';
 import { FrenteirosTriggerCard } from '@/components/launcher/FrenteirosTriggerCard';
 import { FrenteirosGrid } from '@/components/launcher/FrenteirosGrid';
-import { AulasGrid } from '@/components/launcher/AulasGrid';
+import { NetflixAulas } from '@/components/launcher/NetflixAulas';
 
 export default function LauncherPage() {
   const [isMobile, setIsMobile] = React.useState(false);
@@ -66,12 +66,12 @@ export default function LauncherPage() {
             </div>
 
             {/* Segunda Linha de Painéis */}
-            <div className="min-h-[280px] animate-fade-in-up" style={{ animationDelay: '400ms' }}>
+            <div className="min-h-[280px] animate-fade-in-up mb-5" style={{ animationDelay: '400ms' }}>
                 <WhatsappGroupsCard />
             </div>
 
             {/* Carrossel de Personagens */}
-            <div className="animate-fade-in-up mb-5" style={{ animationDelay: '500ms' }}>
+            <div className="animate-fade-in-up" style={{ animationDelay: '500ms' }}>
               <CharacterCarousel />
             </div>
             
@@ -90,7 +90,7 @@ export default function LauncherPage() {
             
             {/* Seção de Aulas */}
             <div className="animate-fade-in-up mb-5" style={{ animationDelay: '700ms' }}>
-              <AulasGrid />
+              <NetflixAulas />
             </div>
           </div>
         </div>

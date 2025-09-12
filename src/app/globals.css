@@ -328,6 +328,21 @@
   .animate-bubble-enter {
     animation: bubble-enter 0.3s ease-out forwards;
   }
-}
+  
+  .font-squid-game {
+    font-family: 'SquidGame', sans-serif;
+  }
+  
+  @keyframes button-pulse {
+    0%, 100% {
+      box-shadow: 0 0 10px hsl(var(--primary)/0.5), 0 0 20px hsl(var(--primary)/0.3);
+    }
+    50% {
+      box-shadow: 0 0 20px hsl(var(--primary)/0.8), 0 0 30px hsl(var(--primary)/0.5);
+    }
+  }
 
-    
+  .animate-button-pulse {
+    animation: button-pulse 1.5s infinite ease-in-out;
+  }
+}

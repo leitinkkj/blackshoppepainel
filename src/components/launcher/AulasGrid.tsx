@@ -1,5 +1,5 @@
-import { NetflixStyleAulas } from './NetflixStyleAulas';
+import { NetflixAulas } from './NetflixAulas';
 
 export function AulasGrid() {
-  return <NetflixStyleAulas />;
+  return <NetflixAulas />;
 }
