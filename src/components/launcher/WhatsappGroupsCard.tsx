@@ -24,8 +24,8 @@ export function WhatsappGroupsCard() {
   return (
     <div className="relative aspect-[840/360] w-full h-full min-h-[360px] rounded-xl bg-card border border-border shadow-default overflow-hidden group animate-fade-in-up hero-card-container">
       <div 
-        className="absolute inset-0 bg-cover bg-center opacity-5"
-        style={{ backgroundImage: 'url(https://i.imgur.com/K6TKg6o.png)' }}
+        className="absolute inset-0 bg-cover bg-center opacity-10"
+        style={{ backgroundImage: 'url(https://i.imgur.com/6MqAv0n.png)' }}
       />
       <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
       
