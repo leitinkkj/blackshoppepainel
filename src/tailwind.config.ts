@@ -9,6 +9,10 @@ const config: Config = {
   ],
   theme: {
     extend: {
+       backgroundImage: {
+        'grid-pattern': "url('https://i.imgur.com/Q2JjW22.png')",
+        'radial-gradient': 'radial-gradient(ellipse at center, var(--gradient-color) 0%, transparent 70%)',
+      },
       fontFamily: {
         sans: ['var(--font-inter)', 'sans-serif'],
         orbitron: ['var(--font-orbitron)', 'sans-serif'],
@@ -113,6 +117,10 @@ const config: Config = {
           '50%': { transform: 'translateY(-10px) translateX(-10px) rotate(9deg)' },
           '75%': { transform: 'translateY(6px) translateX(5px) rotate(-3deg)' },
         },
+         'neon-breath': {
+          '0%, 100%': { 'box-shadow': '0 0 10px hsl(var(--primary) / 0.4), 0 0 20px hsl(var(--primary) / 0.2)' },
+          '50%': { 'box-shadow': '0 0 20px hsl(var(--primary) / 0.6), 0 0 30px hsl(var(--primary) / 0.4)' },
+        },
       },
       animation: {
         'fade-in-up': 'fade-in-up 280ms ease-out forwards',
@@ -124,6 +132,7 @@ const config: Config = {
         'icon-float-2': 'icon-float-2 10s ease-in-out infinite',
         'icon-float-3': 'icon-float-3 9s ease-in-out infinite',
         'icon-float-4': 'icon-float-4 11s ease-in-out infinite',
+        'neon-breath': 'neon-breath 4s ease-in-out infinite',
       },
     },
   },

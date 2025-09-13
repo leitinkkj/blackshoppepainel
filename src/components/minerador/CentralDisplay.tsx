@@ -7,6 +7,7 @@ import { Input } from "../ui/input";
 import { MiningAnimation } from '../black-shoppe/MiningAnimation';
 import type { Centro } from '@/lib/minerador-data';
 import { Gem, Ticket, Flame, Package } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const MiningInput = ({ title, placeholder }: { title: string, placeholder: string }) => (
     <div className="glassmorphism rounded-xl p-4 flex-1 border border-white/10 flex flex-col gap-3 min-w-[280px]">
@@ -41,8 +42,12 @@ export function CentralDisplay({ selectedCenter }: { selectedCenter: Centro | nu
   return (
     <div className="h-full w-full flex flex-col items-center justify-between">
       {/* Gráfico de Mineração */}
-      <div className="w-full flex-grow flex items-end justify-center overflow-hidden relative min-h-[150px]">
-        <div className="absolute inset-0 graph-gradient" />
+       <div className="w-full flex-grow flex items-end justify-center overflow-hidden relative min-h-[150px] rounded-2xl border border-primary/20 bg-black/50 p-4 animate-neon-breath">
+        <div className="absolute inset-0 bg-grid-pattern opacity-[0.07]"></div>
+        <div 
+            className="absolute inset-0 bg-radial-gradient"
+            style={{ '--gradient-color': 'hsl(var(--primary) / 0.1)' } as React.CSSProperties}
+        ></div>
 
         {/* Ícones Animados */}
         <Gem className="w-8 h-8 text-primary absolute top-1/4 left-[15%] opacity-70 animate-icon-float-1 drop-shadow-glow" />
