@@ -12,6 +12,7 @@ import {
   Pickaxe,
   Gem,
   MessageSquare,
+  Users,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
@@ -22,6 +23,7 @@ const mainNavItems = [
   { icon: Play, label: 'Launch', href: '/' },
   { icon: ShoppingBag, label: 'Marketplace', href: '/marketplace' },
   { icon: MessageSquare, label: 'Chats', href: '/chats' },
+  { icon: Users, label: 'Comunidade', href: '/comunidade' },
   { icon: User, label: 'Profile', href: '/conta' },
 ];
 
