@@ -6,6 +6,7 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { MiningAnimation } from '../black-shoppe/MiningAnimation';
 import type { Centro } from '@/lib/minerador-data';
+import { Gem, Ticket, Flame, Package } from 'lucide-react';
 
 const MiningInput = ({ title, placeholder }: { title: string, placeholder: string }) => (
     <div className="glassmorphism rounded-xl p-4 flex-1 border border-white/10 flex flex-col gap-3 min-w-[280px]">
@@ -42,8 +43,15 @@ export function CentralDisplay({ selectedCenter }: { selectedCenter: Centro | nu
       {/* Gráfico de Mineração */}
       <div className="w-full flex-grow flex items-end justify-center overflow-hidden relative min-h-[150px]">
         <div className="absolute inset-0 graph-gradient" />
+
+        {/* Ícones Animados */}
+        <Gem className="w-8 h-8 text-primary absolute top-1/4 left-[15%] opacity-70 animate-icon-float-1 drop-shadow-glow" />
+        <Ticket className="w-10 h-10 text-primary absolute top-[10%] left-[35%] opacity-60 animate-icon-float-2 drop-shadow-glow" />
+        <Flame className="w-9 h-9 text-primary absolute top-[30%] left-[60%] opacity-80 animate-icon-float-3 drop-shadow-glow" />
+        <Package className="w-7 h-7 text-primary absolute top-[15%] left-[80%] opacity-50 animate-icon-float-4 drop-shadow-glow" />
+        
         <div 
-            className="w-full h-1/2 bg-primary/20 animate-[pulse-graph_2s_ease-in-out_infinite]"
+            className="w-full h-1/2 bg-primary/20 animate-pulse-graph"
             style={{
                 clipPath: 'polygon(0% 100%, 0% 80%, 10% 85%, 20% 75%, 30% 90%, 40% 60%, 50% 70%, 60% 80%, 70% 50%, 80% 65%, 90% 75%, 100% 40%, 100% 100%)'
             }}
@@ -58,4 +66,3 @@ export function CentralDisplay({ selectedCenter }: { selectedCenter: Centro | nu
     </div>
   );
 }
-
