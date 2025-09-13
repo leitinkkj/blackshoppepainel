@@ -56,12 +56,16 @@
     @apply bg-white/5 backdrop-blur-[12px] border border-white/10;
   }
 
-  .neon-glow {
-    text-shadow: 0 0 4px hsl(var(--primary)), 0 0 8px hsl(var(--primary) / 0.5);
+  .neon-glow, .soft-glow {
+    text-shadow: 0 0 5px hsl(var(--primary)), 0 0 10px hsl(var(--primary) / 0.7), 0 0 20px hsl(var(--primary) / 0.4);
   }
 
-  .neon-box-glow {
-    box-shadow: 0 0 18px rgba(255,106,0,.35);
+  .neon-orange-text {
+    @apply text-primary neon-glow;
+  }
+
+  .neon-orange-box-shadow {
+    box-shadow: 0 0 12px rgba(255,106,0,.45);
   }
 
   .soft-shadow {
@@ -69,72 +73,64 @@
   }
 
   .drop-shadow-glow {
-    filter: drop-shadow(0 0 8px hsl(var(--primary) / 0.7));
+    filter: drop-shadow(0 0 12px hsl(var(--primary) / 0.8));
   }
 
-  /* Animação para partículas cósmicas */
-  @keyframes particle-move {
-    0% { transform: translateY(0vh) translateX(0vw) scale(1); opacity: 0; }
-    20% { opacity: 1; }
-    100% { transform: translateY(-100vh) translateX(calc(var(--particle-vx, 0) * 10vw)) scale(var(--particle-scale, 1)); opacity: 0; }
+  .perspective-\[500px\] {
+    perspective: 500px;
   }
 
-  /* Animação para o gráfico pulsante */
-  @keyframes pulse-graph {
-    0%, 100% { transform: scaleY(1); opacity: 0.8; }
-    50% { transform: scaleY(1.05); opacity: 1; }
+  @keyframes particle-rise {
+    0% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
   }
 
-  /* Animações para ícones flutuantes */
-  @keyframes icon-float-1 {
-    0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
-    25% { transform: translateY(-10px) translateX(5px) rotate(5deg); }
-    50% { transform: translateY(5px) translateX(-5px) rotate(-5deg); }
-    75% { transform: translateY(-5px) translateX(10px) rotate(3deg); }
-  }
-  @keyframes icon-float-2 {
-    0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
-    25% { transform: translateY(8px) translateX(-6px) rotate(-4deg); }
-    50% { transform: translateY(-12px) translateX(4px) rotate(6deg); }
-    75% { transform: translateY(4px) translateX(-8px) rotate(-2deg); }
-  }
-   @keyframes icon-float-3 {
-    0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
-    25% { transform: translateY(-15px) translateX(-5px) rotate(8deg); }
-    50% { transform: translateY(10px) translateX(10px) rotate(-10deg); }
-    75% { transform: translateY(-8px) translateX(-12px) rotate(5deg); }
-  }
-   @keyframes icon-float-4 {
-    0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
-    25% { transform: translateY(12px) translateX(8px) rotate(-7deg); }
-    50% { transform: translateY(-10px) translateX(-10px) rotate(9deg); }
-    75% { transform: translateY(6px) translateX(5px) rotate(-3deg); }
+  @keyframes mascot-float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
   }
 
-  /* Animação de brilho de respiração */
+  @keyframes platform-rotate {
+    0%, 100% {
+      transform: rotateX(75deg) rotate(0deg);
+    }
+    50% {
+      transform: rotateX(75deg) rotate(5deg);
+    }
+  }
+
   @keyframes neon-breath {
-    0%, 100% { box-shadow: 0 0 10px hsl(var(--primary) / 0.4), 0 0 20px hsl(var(--primary) / 0.2); }
-    50% { box-shadow: 0 0 20px hsl(var(--primary) / 0.6), 0 0 30px hsl(var(--primary) / 0.4); }
+    0%, 100% { box-shadow: 0 0 10px hsl(var(--primary) / 0.4), 0 0 20px hsl(var(--primary) / 0.2), inset 0 0 5px hsl(var(--primary) / 0.3); }
+    50% { box-shadow: 0 0 20px hsl(var(--primary) / 0.6), 0 0 30px hsl(var(--primary) / 0.4), inset 0 0 8px hsl(var(--primary) / 0.5); }
   }
 
   .animate-neon-breath {
     animation: neon-breath 4s ease-in-out infinite;
   }
-  .animate-pulse-graph {
-    animation: pulse-graph 2s ease-in-out infinite;
+  .animate-mascot-float {
+    animation: mascot-float 6s ease-in-out infinite;
   }
-  .animate-icon-float-1 { animation: icon-float-1 8s ease-in-out infinite; }
-  .animate-icon-float-2 { animation: icon-float-2 10s ease-in-out infinite; }
-  .animate-icon-float-3 { animation: icon-float-3 9s ease-in-out infinite; }
-  .animate-icon-float-4 { animation: icon-float-4 11s ease-in-out infinite; }
+  .animate-platform-rotate {
+    animation: platform-rotate 10s ease-in-out infinite;
+  }
 
-  /* Gradiente para o gráfico */
-  .graph-gradient {
-    background: linear-gradient(to top, hsl(var(--primary) / 0.4), transparent 70%);
-  }
-  
-  .font-squid-game {
-    font-family: 'SquidGame', sans-serif;
+  /* Animações de Fade-in, Glitch, etc. */
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
   }
   
   @keyframes button-pulse {
@@ -146,6 +142,9 @@
     }
   }
 
+  .animate-fade-in-up {
+    animation: fade-in-up 280ms ease-out forwards;
+  }
   .animate-button-pulse {
     animation: button-pulse 1.5s infinite ease-in-out;
   }

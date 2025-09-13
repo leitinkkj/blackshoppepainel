@@ -1,14 +1,13 @@
 'use client';
 
 import * as React from 'react';
+import Image from 'next/image';
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import type { Centro } from '@/lib/minerador-data';
 import { MiningAnimation } from '../black-shoppe/MiningAnimation';
-import { Gem, Ticket, Flame, Package, Sparkles } from 'lucide-react';
 
-
-const MiningInput = ({ title, placeholder, onMine }: { title: string, placeholder: string, onMine: () => void }) => (
+const MiningInput = ({ title, placeholder }: { title: string, placeholder:string }) => (
     <div className="glassmorphism rounded-xl p-4 flex-1 border border-white/10 flex flex-col gap-3 min-w-[280px]">
         <h3 className="font-bold text-center text-muted-foreground uppercase tracking-widest">{title}</h3>
         <Input 
@@ -16,7 +15,7 @@ const MiningInput = ({ title, placeholder, onMine }: { title: string, placeholde
             className="bg-white/5 border-white/10 h-12 text-center text-base focus:border-primary focus:shadow-glow"
         />
         <div className="grid grid-cols-2 gap-2">
-            <Button className="font-bold bg-primary text-primary-foreground hover:bg-primary/90 h-11 animate-button-pulse" onClick={onMine}>
+            <Button className="font-bold bg-primary text-primary-foreground hover:bg-primary/90 h-11 animate-button-pulse">
                 Minerar Promoções
             </Button>
             <Button variant="secondary" className="font-bold bg-red-500/20 text-red-400 hover:bg-red-500/30 h-11">
@@ -26,24 +25,63 @@ const MiningInput = ({ title, placeholder, onMine }: { title: string, placeholde
     </div>
 );
 
-const AnimatedIcon = ({ icon: Icon, delay, className }: { icon: React.ElementType, delay: string, className: string }) => (
-  <Icon className={className} style={{ animationDelay: delay }} />
+const MageMascotAnimation = () => (
+    <div className="relative w-full h-full flex flex-col items-center justify-center text-center">
+        <div 
+            className="absolute inset-0 bg-grid-pattern opacity-10"
+        />
+        <div 
+            className="absolute inset-0 bg-radial-gradient"
+            style={{ '--gradient-color': 'hsl(var(--primary) / 0.2)' } as React.CSSProperties}
+        />
+        
+        {/* Platform */}
+        <div className="absolute bottom-[20%] left-1/2 -translate-x-1/2 w-3/4 h-1/2 perspective-[500px]">
+            <div className="w-full h-full rounded-[50%] bg-primary/20 animate-platform-rotate" style={{ boxShadow: '0 0 40px hsl(var(--primary)/0.6)' }} />
+        </div>
+
+        {/* Particles */}
+        <div className="absolute inset-0 overflow-hidden">
+            {[...Array(30)].map((_, i) => {
+                const duration = Math.random() * 5 + 3; // 3 to 8 seconds
+                const delay = Math.random() * duration;
+                const left = `${Math.random() * 100}%`;
+                const size = Math.random() * 3 + 1;
+                return (
+                    <div 
+                        key={i}
+                        className="absolute bottom-0 rounded-full bg-primary"
+                        style={{
+                            width: `${size}px`,
+                            height: `${size}px`,
+                            left: left,
+                            animation: `particle-rise ${duration}s linear ${delay}s infinite`,
+                            boxShadow: '0 0 8px hsl(var(--primary))',
+                        }}
+                    />
+                );
+            })}
+        </div>
+
+        {/* Mascot */}
+        <div className="relative z-10 w-48 h-48 animate-mascot-float">
+            <Image 
+                src="https://i.imgur.com/InDTaCa.png"
+                alt="Mascote Mago da Black Shoppe"
+                fill
+                className="object-contain drop-shadow-glow"
+            />
+        </div>
+        <h2 className="relative z-10 text-2xl font-headline font-bold text-white soft-glow mt-4">Aguardando seu comando...</h2>
+        <p className="relative z-10 text-muted-foreground max-w-md">
+            Selecione um nicho e inicie a busca pelas melhores oportunidades.
+        </p>
+    </div>
 );
 
+
 export function CentralDisplay({ selectedCenter }: { selectedCenter: Centro | null }) {
-    const [isMining, setIsMining] = React.useState(false);
-
-    React.useEffect(() => {
-        if (isMining) {
-            const timer = setTimeout(() => setIsMining(false), 4000); // Animação dura 4 segundos
-            return () => clearTimeout(timer);
-        }
-    }, [isMining]);
     
-    const handleMineClick = () => {
-        setIsMining(true);
-    }
-
     if (!selectedCenter) {
         return (
             <div className="h-full w-full flex flex-col items-center justify-center p-4">
@@ -58,27 +96,14 @@ export function CentralDisplay({ selectedCenter }: { selectedCenter: Centro | nu
   return (
     <div className="h-full w-full flex flex-col items-center justify-between">
       {/* Gráfico de Mineração */}
-      <div className="relative w-full flex-grow flex items-center justify-center overflow-hidden min-h-[300px] animate-fade-in-up rounded-2xl p-4 bg-black/50 border border-primary/20 animate-neon-breath">
-          <div
-            className="absolute inset-0 bg-grid-pattern opacity-10"
-          />
-          <div className="absolute inset-0 bg-radial-gradient" style={{ '--gradient-color': 'hsl(var(--primary) / 0.1)' } as React.CSSProperties} />
-          
-          <div className="absolute inset-0 graph-gradient animate-pulse-graph" />
-          
-          <AnimatedIcon icon={Gem} delay="0s" className="absolute top-[20%] left-[15%] w-8 h-8 text-primary drop-shadow-glow animate-icon-float-1" />
-          <AnimatedIcon icon={Ticket} delay="1s" className="absolute top-[30%] right-[20%] w-10 h-10 text-primary drop-shadow-glow animate-icon-float-2" />
-          <AnimatedIcon icon={Flame} delay="2s" className="absolute bottom-[25%] left-[25%] w-8 h-8 text-primary drop-shadow-glow animate-icon-float-3" />
-          <AnimatedIcon icon={Package} delay="3s" className="absolute bottom-[35%] right-[30%] w-9 h-9 text-primary drop-shadow-glow animate-icon-float-4" />
-          <AnimatedIcon icon={Sparkles} delay="4s" className="absolute top-[40%] left-[45%] w-7 h-7 text-white drop-shadow-glow animate-icon-float-2" />
-
+      <div className="relative w-full flex-grow flex items-center justify-center overflow-hidden min-h-[400px] animate-fade-in-up rounded-2xl p-4 bg-black/50 border border-primary/20 animate-neon-breath">
+          <MageMascotAnimation />
       </div>
-
 
       {/* Painéis de Input */}
       <div className="w-full flex flex-col md:flex-row gap-4 mt-4">
-        <MiningInput title="Atacado" placeholder="Minerar no atacado..." onMine={handleMineClick} />
-        <MiningInput title="Varejo" placeholder="Minerar no varejo..." onMine={handleMineClick} />
+        <MiningInput title="Atacado" placeholder="Minerar no atacado..." />
+        <MiningInput title="Varejo" placeholder="Minerar no varejo..." />
       </div>
     </div>
   );
