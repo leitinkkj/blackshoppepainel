@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { Flame, Gem } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
+import { notifications as allNotifications, type Notification as MinerNotification } from '@/lib/minerador-data';
 
 const gainsData = [
   { id: 1, icon: Gem, user: 'Ruan', action: 'minerou', item: 'iPhone 16 por R$1499', type: 'normal' as const },
@@ -17,36 +18,26 @@ const gainsData = [
   { id: 7, icon: Gem, user: 'Marcos', action: 'garantiu', item: 'Teclado Gamer por R$99', type: 'normal' as const },
 ];
 
-type GainNotification = {
-  id: number;
-  icon: React.ElementType;
-  user: string;
-  action: string;
-  item: string;
-  type: 'normal' | 'highlight';
-  avatar?: string;
-};
-
-const GainCard = ({ notification }: { notification: GainNotification }) => {
+const NotificationCard = ({ notification }: { notification: MinerNotification }) => {
   const isHighlight = notification.type === 'highlight';
-  const Icon = notification.icon;
+  const Icon = isHighlight ? Flame : Gem;
 
   return (
     <div className={cn(
         "flex items-center gap-3 p-2.5 rounded-lg bg-white/5 animate-fade-in-up",
         isHighlight && "bg-primary/10 border border-primary/20"
     )}>
-      <Image src={notification.avatar || `https://picsum.photos/seed/${notification.user}/40`} alt={notification.user} width={32} height={32} className="rounded-full" />
+      <Image src={notification.avatar} alt={notification.user} width={32} height={32} className="rounded-full" />
       <div className="flex-1 overflow-hidden text-sm">
         <p className="truncate">
           <span className="font-bold text-white">{notification.user}</span>
-          <span className="text-muted-foreground"> {notification.action} </span>
-          <span className="font-semibold text-primary">{notification.item}</span>
+          <span className="text-muted-foreground"> achou </span>
+          <span className="font-semibold text-primary">{notification.product}</span>
         </p>
-         <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2">
             <Icon className={cn("w-4 h-4", isHighlight ? "text-red-500" : "text-green-400")} />
             <span className={cn("font-bold text-xs", isHighlight ? "text-red-400" : "text-green-400")}>
-                {isHighlight ? "OFERTA QUENTE" : "LUCRO GARANTIDO"}
+                {notification.details}
             </span>
         </div>
       </div>
@@ -55,23 +46,18 @@ const GainCard = ({ notification }: { notification: GainNotification }) => {
 };
 
 export function GainsNotificationsPanel() {
-  const [notifications, setNotifications] = React.useState<GainNotification[]>([]);
+  const [notifications, setNotifications] = React.useState<MinerNotification[]>([]);
   const gainCounterRef = React.useRef(0);
 
   React.useEffect(() => {
     // Initial notifications
-    setNotifications(
-        gainsData.slice(0, 5).map((gain, index) => ({
-            ...gain,
-            id: Date.now() + index,
-        }))
-    );
-    gainCounterRef.current = 5;
+    setNotifications(allNotifications.slice(0, 7).map((n, i) => ({...n, id: Date.now() + i })));
+    gainCounterRef.current = 7;
 
     const interval = setInterval(() => {
-      const nextGainIndex = gainCounterRef.current % gainsData.length;
-      const newNotification: GainNotification = {
-        ...gainsData[nextGainIndex],
+      const nextGainIndex = gainCounterRef.current % allNotifications.length;
+      const newNotification: MinerNotification = {
+        ...allNotifications[nextGainIndex],
         id: Date.now(),
       };
 
@@ -103,7 +89,7 @@ export function GainsNotificationsPanel() {
       <ScrollArea className="flex-1 p-4 bg-black/20 backdrop-blur-sm rounded-b-xl">
         <div className="space-y-2">
           {notifications.map((notification) => (
-            <GainCard key={notification.id} notification={notification} />
+            <NotificationCard key={notification.id} notification={notification} />
           ))}
         </div>
       </ScrollArea>
