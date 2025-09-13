@@ -1,4 +1,5 @@
 
+import { BackButton } from '../black-shoppe/BackButton';
 import { BlackShoppeLogo } from '../black-shoppe/BlackShoppeLogo';
 import { Button } from '../ui/button';
 import { Search, User, Gem } from 'lucide-react';
@@ -19,9 +20,12 @@ const NavButton = ({ text, active }: { text: string; active?: boolean }) => (
 export function Header() {
   return (
     <header className="h-16 flex-shrink-0 bg-black/30 backdrop-blur-sm border-b border-white/10 flex items-center justify-between px-6">
-      <BlackShoppeLogo className="w-auto h-8 text-primary" />
+      <div className="flex items-center gap-2">
+        <BackButton />
+        <BlackShoppeLogo className="w-auto h-8 text-primary" />
+      </div>
       
-      <nav className="flex items-center gap-2">
+      <nav className="hidden md:flex items-center gap-2">
         <NavButton text="Atacado" active />
         <NavButton text="Varejo" />
         <NavButton text="Centros Comerciais" />
@@ -29,7 +33,7 @@ export function Header() {
       </nav>
 
       <div className="flex items-center gap-4">
-        <div className="relative">
+        <div className="relative hidden md:block">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <input
             type="text"
