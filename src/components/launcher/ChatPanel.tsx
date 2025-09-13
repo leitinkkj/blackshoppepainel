@@ -1,3 +1,4 @@
+
 'use client';
 import { Rocket, Zap } from 'lucide-react';
 import { Button } from '../ui/button';
@@ -59,7 +60,7 @@ const initialMessages: Message[] = [
 
 export function ChatPanel() {
   const [messages, setMessages] = useState<Message[]>(initialMessages);
-  const [messageCounter, setMessageCounter] = useState(0);
+  const messageCounterRef = useRef(0);
   const [typingUser, setTypingUser] = useState<User | null>(null);
   const scrollAreaViewportRef = useRef<HTMLDivElement>(null);
   
@@ -78,7 +79,7 @@ export function ChatPanel() {
       setTimeout(() => {
         setTypingUser(null);
         
-        const text = messagePool[messageCounter % messagePool.length];
+        const text = messagePool[messageCounterRef.current % messagePool.length];
         const newMessage: Message = {
           uid: `${'\'\'\''}${Date.now()}-${Math.random()}`,
           name: user.name,
@@ -88,7 +89,7 @@ export function ChatPanel() {
         };
 
         setMessages(prevMessages => [...prevMessages, newMessage]);
-        setMessageCounter(prevCounter => prevCounter + 1);
+        messageCounterRef.current += 1;
 
       }, typingDuration);
     };
@@ -97,7 +98,7 @@ export function ChatPanel() {
     const interval = setInterval(simulateChat, cycleDuration);
 
     return () => clearInterval(interval);
-  }, [messageCounter]);
+  }, []);
 
   useEffect(() => {
     scrollToBottom();

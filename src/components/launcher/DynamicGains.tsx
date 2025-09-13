@@ -15,7 +15,7 @@ const gainsData = [
 ];
 
 const MAX_BALLOONS = 2;
-const NOTIFICATION_INTERVAL = 3000; 
+const NOTIFICATION_INTERVAL = 4000; // Increased interval
 
 type Gain = {
   id: number;
@@ -28,84 +28,84 @@ type Gain = {
 
 export const DynamicGains = () => {
   const [activeGains, setActiveGains] = useState<Gain[]>([]);
-  const [gainCounter, setGainCounter] = useState(0);
+  const gainCounterRef = useRef(0);
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
   }, []);
 
+  const removeGain = useCallback((id: number) => {
+    setActiveGains((current) => current.filter((g) => g.id !== id));
+  }, []);
+
+  const scheduleRemoval = useCallback(
+    (id: number) => {
+      setTimeout(() => {
+        setActiveGains((current) =>
+          current.map((g) =>
+            g.id === id ? { ...g, state: 'exiting' } : g
+          )
+        );
+        setTimeout(() => removeGain(id), 500); // Remove after exit animation
+      }, NOTIFICATION_INTERVAL);
+    },
+    [removeGain]
+  );
+
   const addNewGain = useCallback(() => {
-     setActiveGains(currentGains => {
+    if (document.hidden) return; // Don't add if tab is not visible
+
+    setActiveGains((currentGains) => {
       if (currentGains.length >= MAX_BALLOONS) {
         return currentGains;
       }
-      const newGainData = gainsData[gainCounter % gainsData.length];
+      
+      const newGainData = gainsData[gainCounterRef.current % gainsData.length];
       const newGain: Gain = {
         id: Date.now(),
         ...newGainData,
         state: 'entering',
       };
-      setGainCounter(prev => prev + 1);
+      
+      gainCounterRef.current += 1;
+
+      setTimeout(() => {
+         setActiveGains((current) =>
+          current.map((g) =>
+            g.id === newGain.id ? { ...g, state: 'visible' } : g
+          )
+        );
+        scheduleRemoval(newGain.id);
+      }, 100); // Short delay before making it visible
+
       return [...currentGains, newGain];
     });
-  }, [gainCounter]);
-
-  const scheduleNextGain = useCallback(() => {
-     setActiveGains(currentGains => {
-        if (currentGains.length > 0) {
-            return currentGains.map((gain, index) => 
-                index === 0 ? { ...gain, state: 'exiting' as const } : gain
-            );
-        }
-        return currentGains;
-    });
-  }, []);
+  }, [scheduleRemoval]);
 
   useEffect(() => {
     if (!isClient) return;
 
-    if(activeGains.length < MAX_BALLOONS) {
+    const interval = setInterval(() => {
         addNewGain();
-    }
+    }, NOTIFICATION_INTERVAL + 1000); // Stagger adding new items
+    
+    // Add initial items without long delay
+    addNewGain();
+    const t = setTimeout(addNewGain, 2000);
 
-    const interval = setInterval(scheduleNextGain, NOTIFICATION_INTERVAL);
-    return () => clearInterval(interval);
-  }, [isClient, activeGains.length, addNewGain, scheduleNextGain]);
-
-  useEffect(() => {
-    if (!isClient) return;
-
-    const timers: NodeJS.Timeout[] = [];
-
-    activeGains.forEach(gain => {
-      if (gain.state === 'entering') {
-        const t1 = setTimeout(() => {
-          setActiveGains(current => current.map(g => g.id === gain.id ? { ...g, state: 'visible' } : g));
-        }, 500); 
-        timers.push(t1);
-      }
-      
-      if (gain.state === 'exiting') {
-        const t2 = setTimeout(() => {
-          setActiveGains(current => {
-            return current.filter(g => g.id !== gain.id);
-          });
-        }, 800); 
-        timers.push(t2);
-      }
-    });
-
-    return () => timers.forEach(clearTimeout);
-  }, [activeGains, isClient]);
-
+    return () => {
+        clearInterval(interval);
+        clearTimeout(t);
+    };
+  }, [isClient, addNewGain]);
 
   if (!isClient) {
     return null;
   }
 
   return (
-    <div className="relative w-full h-24 md:h-20 flex flex-col md:flex-row items-start justify-center md:justify-start gap-4 py-2 overflow-hidden px-4 md:px-0">
+    <div className="relative w-full h-24 md:h-12 flex flex-col md:flex-row items-start justify-center md:justify-start gap-4 py-2 overflow-hidden px-4 md:px-0">
       {activeGains.map((gain, index) => {
         const Icon = gain.icon;
         return (
@@ -113,11 +113,11 @@ export const DynamicGains = () => {
             key={gain.id}
             className={cn(
               "relative w-fit px-4 py-2 rounded-lg notification-balloon",
-               gain.state === 'entering' && 'animate-balloon-enter',
-               gain.state === 'exiting' && 'animate-glitch-dissolve',
-               gain.state === 'visible' && 'animate-float-idle'
+              "transition-all duration-500",
+              (gain.state === 'entering') && "opacity-0 translate-y-4",
+              (gain.state === 'visible') && "opacity-100 translate-y-0",
+              (gain.state === 'exiting') && "opacity-0 -translate-y-4"
             )}
-            style={{ animationDelay: `${index * 100}ms` }}
           >
             <div className="flex items-center gap-3 h-full">
               <div className="flex items-center justify-center">

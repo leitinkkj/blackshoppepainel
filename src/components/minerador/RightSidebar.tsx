@@ -59,8 +59,8 @@ export function RightSidebar() {
     }, [notifications])
 
   return (
-    <aside className="glassmorphism rounded-xl flex flex-col p-2">
-      <h2 className="font-bold uppercase text-sm text-muted-foreground tracking-wider px-3 py-2">
+    <aside className="glassmorphism rounded-xl flex flex-col p-2 overflow-hidden">
+      <h2 className="font-bold uppercase text-sm text-muted-foreground tracking-wider px-3 py-2 flex-shrink-0">
         Notificações em Tempo Real
       </h2>
       <ScrollArea className="flex-1 pr-2" viewportRef={scrollAreaRef}>
