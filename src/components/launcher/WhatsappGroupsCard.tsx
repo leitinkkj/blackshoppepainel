@@ -22,7 +22,7 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export function WhatsappGroupsCard() {
   return (
-    <div className="relative w-full h-full rounded-xl bg-card border border-border shadow-default overflow-hidden group animate-fade-in-up">
+    <div className="relative w-full h-full rounded-xl bg-card border border-border shadow-default overflow-hidden group">
       <div 
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: 'url(https://i.imgur.com/fGMwqHz.png)' }}

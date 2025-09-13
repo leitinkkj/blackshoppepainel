@@ -18,6 +18,7 @@ import { CharacterCarousel } from '@/components/launcher/CharacterCarousel';
 import { FrenteirosTriggerCard } from '@/components/launcher/FrenteirosTriggerCard';
 import { NetflixAulas } from '@/components/launcher/NetflixAulas';
 import { Loader2 } from 'lucide-react';
+import { GainsNotificationsPanel } from '@/components/launcher/GainsNotificationsPanel';
 
 const FrenteirosGrid = React.lazy(() => 
   import('@/components/launcher/FrenteirosGrid').then(module => ({ default: module.FrenteirosGrid }))
@@ -74,9 +75,21 @@ export default function LauncherPage() {
               <MemoizedFeaturedCarousel />
             </div>
 
-            <div className="min-h-[280px] animate-fade-in-up" style={{ animationDelay: '400ms' }}>
-                <MemoizedWhatsappGroupsCard />
-            </div>
+            <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="min-h-[280px] mb-5">
+              <Panel defaultSize={60} minSize={30} className="overflow-hidden">
+                <div className="animate-fade-in-up h-full" style={{ animationDelay: '400ms' }}>
+                  <MemoizedWhatsappGroupsCard />
+                </div>
+              </Panel>
+               <PanelResizeHandle className={isMobile ? 'h-4 w-full flex justify-center' : 'w-4 flex items-center justify-center bg-transparent group'}>
+                <div className={isMobile ? 'h-1 w-10 mx-auto rounded-full bg-border group-hover:bg-primary transition-colors' : "w-1 h-10 rounded-full bg-border group-hover:bg-primary transition-colors"} />
+              </PanelResizeHandle>
+              <Panel defaultSize={40} minSize={25} className="overflow-hidden">
+                  <div className="animate-fade-in-up h-full" style={{ animationDelay: '450ms' }}>
+                    <GainsNotificationsPanel />
+                  </div>
+              </Panel>
+            </PanelGroup>
 
             <div className="animate-fade-in-up mb-5" style={{ animationDelay: '500ms' }}>
               <MemoizedCharacterCarousel />
