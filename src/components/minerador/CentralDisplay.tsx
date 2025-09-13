@@ -25,12 +25,6 @@ const MiningInput = ({ title, placeholder }: { title: string, placeholder: strin
     </div>
 );
 
-const DiscountFilter = ({ value }: { value: string }) => (
-    <button className="px-3 py-1 text-sm font-bold rounded-full bg-white/10 text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all">
-        {value}
-    </button>
-);
-
 export function CentralDisplay({ selectedCenter }: { selectedCenter: Centro | null }) {
     if (!selectedCenter) {
         return (
@@ -56,20 +50,12 @@ export function CentralDisplay({ selectedCenter }: { selectedCenter: Centro | nu
         />
       </div>
 
-      {/* Filtros de Desconto */}
-      <div className="flex items-center justify-center gap-2 my-4 flex-wrap">
-        <DiscountFilter value="10%" />
-        <DiscountFilter value="20%" />
-        <DiscountFilter value="30%" />
-        <DiscountFilter value="50%" />
-        <DiscountFilter value="70%" />
-      </div>
-
       {/* Painéis de Input */}
-      <div className="w-full flex flex-col md:flex-row gap-4">
+      <div className="w-full flex flex-col md:flex-row gap-4 mt-4">
         <MiningInput title="Atacado" placeholder="Minerar no atacado..." />
         <MiningInput title="Varejo" placeholder="Minerar no varejo..." />
       </div>
     </div>
   );
 }
+
