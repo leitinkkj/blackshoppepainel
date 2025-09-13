@@ -10,18 +10,18 @@ import { CosmicBackground } from '@/components/minerador/CosmicBackground';
 
 export default function BuscadorPromocoesPage() {
   return (
-    <div className="h-screen w-full bg-[#0d0d0d] text-white font-sans flex flex-col overflow-hidden">
+    <div className="min-h-screen w-full bg-[#0d0d0d] text-white font-sans flex flex-col overflow-x-hidden">
       <CosmicBackground />
-      <div className="relative z-10 flex flex-col flex-grow h-full">
+      <div className="relative z-10 flex flex-col flex-grow w-full">
         <Header />
-        <main className="flex-grow flex flex-col lg:flex-row gap-4 p-4 overflow-hidden">
-          <div className="lg:w-[280px] lg:flex-shrink-0 h-full">
+        <main className="flex-grow flex flex-col lg:flex-row gap-4 p-4 w-full">
+          <div className="w-full lg:w-[280px] lg:flex-shrink-0">
             <LeftSidebar />
           </div>
-          <div className="flex-grow flex h-full">
+          <div className="flex-grow flex w-full">
             <CentralDisplay />
           </div>
-          <div className="lg:w-[320px] lg:flex-shrink-0 h-full">
+          <div className="w-full lg:w-[320px] lg:flex-shrink-0">
             <RightSidebar />
           </div>
         </main>

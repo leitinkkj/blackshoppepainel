@@ -45,7 +45,7 @@ export function RightSidebar() {
         const interval = setInterval(() => {
             const newNotification = initialNotifications[Math.floor(Math.random() * initialNotifications.length)];
             setNotifications(prev => 
-                [{...newNotification, id: Date.now()}, ...prev.slice(0, 9)]
+                [{...newNotification, id: Date.now()}, ...prev.slice(0, 19)]
             );
         }, 3000); // Adiciona uma nova notificação a cada 3 segundos
 
@@ -53,11 +53,11 @@ export function RightSidebar() {
     }, []);
 
   return (
-    <aside className="glassmorphism rounded-xl flex flex-col p-2 overflow-hidden h-full min-h-[300px] lg:min-h-0">
+    <aside className="glassmorphism rounded-xl flex flex-col p-2 h-full min-h-[300px] lg:min-h-0 lg:max-h-[calc(100vh-10rem)]">
       <h2 className="font-bold uppercase text-sm text-muted-foreground tracking-wider px-3 py-2 flex-shrink-0">
         Notificações em Tempo Real
       </h2>
-      <ScrollArea className="flex-1 pr-2" viewportRef={scrollAreaRef}>
+      <ScrollArea className="flex-1 pr-2">
         <div className="space-y-2">
           {notifications.map((notification) => (
             <NotificationCard key={notification.id} notification={notification} />
