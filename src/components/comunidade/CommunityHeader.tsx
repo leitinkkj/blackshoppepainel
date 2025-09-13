@@ -1,8 +1,6 @@
-
 'use client';
 
 import { Search, User, Bell, Settings } from 'lucide-react';
-import { BlackShoppeLogo } from '../black-shoppe/BlackShoppeLogo';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import Link from 'next/link';
