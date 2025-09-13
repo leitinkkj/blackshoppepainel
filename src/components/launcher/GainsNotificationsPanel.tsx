@@ -8,16 +8,6 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { notifications as allNotifications, type Notification as MinerNotification } from '@/lib/minerador-data';
 
-const gainsData = [
-  { id: 1, icon: Gem, user: 'Ruan', action: 'minerou', item: 'iPhone 16 por R$1499', type: 'normal' as const },
-  { id: 2, icon: Flame, user: 'Camila', action: 'achou', item: 'Nike Air Force por R$199', type: 'highlight' as const },
-  { id: 3, icon: Gem, user: 'Pedro', action: 'garantiu', item: 'Macbook Pro por R$2k', type: 'normal' as const },
-  { id: 4, icon: Flame, user: 'Ana', action: 'minerou', item: 'perfume Dior por R$250', type: 'highlight' as const },
-  { id: 5, icon: Gem, user: 'Thiago', action: 'encontrou', item: 'TV 65\' por R$1200', type: 'normal' as const },
-  { id: 6, icon: Flame, user: 'Julia', action: 'achou', item: 'Smartwatch V9 com 30% OFF', type: 'highlight' as const },
-  { id: 7, icon: Gem, user: 'Marcos', action: 'garantiu', item: 'Teclado Gamer por R$99', type: 'normal' as const },
-];
-
 const NotificationCard = ({ notification }: { notification: MinerNotification }) => {
   const isHighlight = notification.type === 'highlight';
   const Icon = isHighlight ? Flame : Gem;
@@ -70,7 +60,7 @@ export function GainsNotificationsPanel() {
 
   return (
     <div 
-      className="relative w-full h-full rounded-xl flex flex-col border border-border"
+      className="relative w-full h-[360px] rounded-xl flex flex-col border border-border"
       style={{
           backgroundImage: 'url(https://i.imgur.com/1uCrs2M.png)',
           backgroundSize: 'cover',
@@ -96,3 +86,4 @@ export function GainsNotificationsPanel() {
     </div>
   );
 }
+
