@@ -6,10 +6,11 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import type { Centro } from '@/lib/minerador-data';
 import { MiningAnimation } from '../black-shoppe/MiningAnimation';
+import { Flame, Gem, Ticket, Package } from 'lucide-react';
 
 const MiningInput = ({ title, placeholder }: { title: string, placeholder:string }) => (
     <div className="glassmorphism rounded-xl p-4 flex-1 border border-white/10 flex flex-col gap-3 min-w-[280px]">
-        <h3 className="font-bold text-center text-muted-foreground uppercase tracking-widest">{title}</h3>
+        <h3 className="font-bold text-center text-muted-foreground uppercase tracking-wider">{title}</h3>
         <Input 
             placeholder={placeholder}
             className="bg-white/5 border-white/10 h-12 text-center text-base focus:border-primary focus:shadow-glow"
@@ -72,6 +73,13 @@ const MageMascotAnimation = () => (
                 className="object-contain drop-shadow-glow"
             />
         </div>
+        
+        {/* Floating Icons */}
+        <Gem className="w-8 h-8 text-primary absolute top-[15%] left-[20%] animate-icon-float-1 drop-shadow-glow" />
+        <Ticket className="w-8 h-8 text-primary absolute top-[25%] right-[18%] animate-icon-float-2 drop-shadow-glow" />
+        <Flame className="w-8 h-8 text-primary absolute bottom-[30%] left-[25%] animate-icon-float-3 drop-shadow-glow" />
+        <Package className="w-8 h-8 text-primary absolute bottom-[40%] right-[22%] animate-icon-float-4 drop-shadow-glow" />
+
         <h2 className="relative z-10 text-2xl font-headline font-bold text-white soft-glow mt-4">Aguardando seu comando...</h2>
         <p className="relative z-10 text-muted-foreground max-w-md">
             Selecione um nicho e inicie a busca pelas melhores oportunidades.
