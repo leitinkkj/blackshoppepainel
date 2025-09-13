@@ -1,11 +1,10 @@
 
 import { iconMap } from "@/lib/placeholder-data";
 import type { Niche } from "@/lib/placeholder-data";
+import { Sparkles } from "lucide-react";
 
-export function NicheHeader({ niche }: { niche: Omit<Niche, 'iconName'> }) {
-    // A propriedade iconName foi omitida, então precisamos encontrar o ícone original para renderizar
-    const originalNiche = iconMap[niche.slug as keyof typeof iconMap] || iconMap.Sparkles;
-    const Icon = originalNiche;
+export function NicheHeader({ niche }: { niche: Niche }) {
+    const Icon = iconMap[niche.iconName as keyof typeof iconMap] || Sparkles;
 
     return (
         <section className="relative w-full py-12 md:py-16 overflow-hidden">

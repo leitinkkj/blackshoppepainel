@@ -19,14 +19,12 @@ export default function NichePage({ params }: { params: { slug: string } }) {
     ...supplier,
     products: products.filter(p => p.supplierId === supplier.id)
   }));
-  
-  const { iconName, ...nicheData } = niche;
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       <AppHeader />
       <main className="flex-1 flex flex-col w-full overflow-y-auto">
-        <NicheHeader niche={nicheData} />
+        <NicheHeader niche={niche} />
         <div className="flex-1 w-full max-w-screen-2xl mx-auto p-4 md:p-8 space-y-12">
           {nicheSuppliers.length > 0 ? (
             <section>
