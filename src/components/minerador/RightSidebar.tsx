@@ -43,10 +43,10 @@ export function RightSidebar() {
 
     React.useEffect(() => {
         const interval = setInterval(() => {
-            setNotifications(prev => {
-                const newNotification = initialNotifications[Math.floor(Math.random() * initialNotifications.length)];
-                return [{...newNotification, id: Date.now()}, ...prev.slice(0, 20)];
-            });
+            const newNotification = initialNotifications[Math.floor(Math.random() * initialNotifications.length)];
+            setNotifications(prev => 
+                [{...newNotification, id: Date.now()}, ...prev.slice(0, prev.length -1)]
+            );
         }, 3000); // Adiciona uma nova notificação a cada 3 segundos
 
         return () => clearInterval(interval);
