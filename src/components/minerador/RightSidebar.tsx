@@ -4,11 +4,9 @@
 import * as React from 'react';
 import Image from 'next/image';
 import { ScrollArea } from '../ui/scroll-area';
-import { notifications as initialNotifications } from '@/lib/minerador-data';
+import { notifications as allNotifications, type Notification, type Centro } from '@/lib/minerador-data';
 import { Flame, Gem } from 'lucide-react';
 import { cn } from '@/lib/utils';
-
-type Notification = typeof initialNotifications[0];
 
 const NotificationCard = ({ notification }: { notification: Notification }) => {
   const isHighlight = notification.type === 'highlight';
@@ -37,25 +35,41 @@ const NotificationCard = ({ notification }: { notification: Notification }) => {
   );
 };
 
-export function RightSidebar() {
-    const [notifications, setNotifications] = React.useState(initialNotifications.slice(0, 10));
-    const scrollAreaRef = React.useRef<HTMLDivElement>(null);
+export function RightSidebar({ selectedCenter }: { selectedCenter: Centro | null }) {
+    const [notifications, setNotifications] = React.useState<Notification[]>([]);
+    
+    const getFilteredNotifications = React.useCallback(() => {
+        if (selectedCenter) {
+            // Simula notificações específicas para o centro selecionado
+            return allNotifications.filter(n => n.center === selectedCenter.id).slice(0, 10);
+        }
+        return allNotifications.slice(0, 10);
+    }, [selectedCenter]);
 
     React.useEffect(() => {
+        setNotifications(getFilteredNotifications());
+
         const interval = setInterval(() => {
-            const newNotification = initialNotifications[Math.floor(Math.random() * initialNotifications.length)];
+            const pool = selectedCenter 
+                ? allNotifications.filter(n => n.center === selectedCenter.id)
+                : allNotifications;
+            
+            if (pool.length === 0) return;
+
+            const newNotification = pool[Math.floor(Math.random() * pool.length)];
+            
             setNotifications(prev => 
                 [{...newNotification, id: Date.now()}, ...prev.slice(0, 19)]
             );
-        }, 3000); // Adiciona uma nova notificação a cada 3 segundos
+        }, 3000);
 
         return () => clearInterval(interval);
-    }, []);
+    }, [selectedCenter, getFilteredNotifications]);
 
   return (
-    <aside className="glassmorphism rounded-xl flex flex-col p-2 h-full min-h-[300px] lg:min-h-0 lg:max-h-[calc(100vh-10rem)]">
+    <aside className="glassmorphism rounded-xl flex flex-col p-2 h-full min-h-[300px] lg:h-full lg:max-h-[calc(100vh-10rem)]">
       <h2 className="font-bold uppercase text-sm text-muted-foreground tracking-wider px-3 py-2 flex-shrink-0">
-        Notificações em Tempo Real
+        {selectedCenter ? `Notificações de ${selectedCenter.name}` : 'Notificações em Tempo Real'}
       </h2>
       <ScrollArea className="flex-1 pr-2">
         <div className="space-y-2">

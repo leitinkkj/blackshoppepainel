@@ -1,9 +1,11 @@
 
 'use client';
 
+import * as React from 'react';
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
-import * as React from 'react';
+import { MiningAnimation } from '../black-shoppe/MiningAnimation';
+import type { Centro } from '@/lib/minerador-data';
 
 const MiningInput = ({ title, placeholder }: { title: string, placeholder: string }) => (
     <div className="glassmorphism rounded-xl p-4 flex-1 border border-white/10 flex flex-col gap-3 min-w-[280px]">
@@ -27,10 +29,19 @@ const DiscountFilter = ({ value }: { value: string }) => (
     <button className="px-3 py-1 text-sm font-bold rounded-full bg-white/10 text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all">
         {value}
     </button>
-)
+);
 
-export function CentralDisplay() {
-    const [isMining, setIsMining] = React.useState(false);
+export function CentralDisplay({ selectedCenter }: { selectedCenter: Centro | null }) {
+    if (!selectedCenter) {
+        return (
+            <div className="h-full w-full flex flex-col items-center justify-center p-4">
+                <MiningAnimation />
+                 <p className="text-muted-foreground mt-6 text-center">
+                    Selecione um centro de comercialização para começar a mineração.
+                </p>
+            </div>
+        );
+    }
 
   return (
     <div className="h-full w-full flex flex-col items-center justify-between">
