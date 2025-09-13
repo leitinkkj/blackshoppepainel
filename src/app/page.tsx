@@ -12,7 +12,6 @@ import {
   PanelGroup,
   PanelResizeHandle,
 } from 'react-resizable-panels';
-import { DynamicGains } from '@/components/launcher/DynamicGains';
 import { WhatsappGroupsCard } from '@/components/launcher/WhatsappGroupsCard';
 import { CharacterCarousel } from '@/components/launcher/CharacterCarousel';
 import { FrenteirosTriggerCard } from '@/components/launcher/FrenteirosTriggerCard';
@@ -51,9 +50,6 @@ export default function LauncherPage() {
         <TopBar />
         <div className="overflow-auto scrollbar-hide">
           <div className="mt-4 flex flex-col">
-            <div className="animate-fade-in-up mb-0">
-              <DynamicGains />
-            </div>
             
             <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="min-h-[360px] mb-5">
               <Panel defaultSize={75} minSize={30} className="overflow-hidden">
