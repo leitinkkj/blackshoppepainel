@@ -38,28 +38,22 @@ const NotificationCard = ({ notification }: { notification: Notification }) => {
 };
 
 export function RightSidebar() {
-    const [notifications, setNotifications] = React.useState(initialNotifications);
+    const [notifications, setNotifications] = React.useState(initialNotifications.slice(0, 10));
     const scrollAreaRef = React.useRef<HTMLDivElement>(null);
 
     React.useEffect(() => {
         const interval = setInterval(() => {
             const newNotification = initialNotifications[Math.floor(Math.random() * initialNotifications.length)];
             setNotifications(prev => 
-                [{...newNotification, id: Date.now()}, ...prev.slice(0, prev.length -1)]
+                [{...newNotification, id: Date.now()}, ...prev.slice(0, 9)]
             );
         }, 3000); // Adiciona uma nova notificação a cada 3 segundos
 
         return () => clearInterval(interval);
     }, []);
 
-    React.useEffect(() => {
-        if(scrollAreaRef.current) {
-            scrollAreaRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    }, [notifications])
-
   return (
-    <aside className="glassmorphism rounded-xl flex flex-col p-2 overflow-hidden">
+    <aside className="glassmorphism rounded-xl flex flex-col p-2 overflow-hidden h-full min-h-[300px] lg:min-h-0">
       <h2 className="font-bold uppercase text-sm text-muted-foreground tracking-wider px-3 py-2 flex-shrink-0">
         Notificações em Tempo Real
       </h2>

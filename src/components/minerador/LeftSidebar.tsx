@@ -40,7 +40,7 @@ const CenterCard = ({ center }: { center: typeof centros[0] }) => {
 
 export function LeftSidebar() {
   return (
-    <aside className="glassmorphism rounded-xl flex flex-col p-2">
+    <aside className="glassmorphism rounded-xl flex flex-col p-2 h-full min-h-[300px] lg:min-h-0">
       <h2 className="font-bold uppercase text-sm text-muted-foreground tracking-wider px-3 py-2">
         Centros de Comercialização
       </h2>

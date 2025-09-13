@@ -6,7 +6,7 @@ import { Input } from "../ui/input";
 import * as React from 'react';
 
 const MiningInput = ({ title, placeholder }: { title: string, placeholder: string }) => (
-    <div className="glassmorphism rounded-xl p-4 flex-1 border border-white/10 flex flex-col gap-3">
+    <div className="glassmorphism rounded-xl p-4 flex-1 border border-white/10 flex flex-col gap-3 min-w-[280px]">
         <h3 className="font-bold text-center text-muted-foreground uppercase tracking-widest">{title}</h3>
         <Input 
             placeholder={placeholder}
@@ -33,9 +33,9 @@ export function CentralDisplay() {
     const [isMining, setIsMining] = React.useState(false);
 
   return (
-    <div className="h-full flex flex-col items-center justify-between">
+    <div className="h-full w-full flex flex-col items-center justify-between">
       {/* Gráfico de Mineração */}
-      <div className="w-full flex-grow flex items-end justify-center overflow-hidden relative">
+      <div className="w-full flex-grow flex items-end justify-center overflow-hidden relative min-h-[150px]">
         <div className="absolute inset-0 graph-gradient" />
         <div 
             className="w-full h-1/2 bg-primary/20 animate-[pulse-graph_2s_ease-in-out_infinite]"
@@ -46,7 +46,7 @@ export function CentralDisplay() {
       </div>
 
       {/* Filtros de Desconto */}
-      <div className="flex items-center justify-center gap-2 my-4">
+      <div className="flex items-center justify-center gap-2 my-4 flex-wrap">
         <DiscountFilter value="10%" />
         <DiscountFilter value="20%" />
         <DiscountFilter value="30%" />
@@ -55,7 +55,7 @@ export function CentralDisplay() {
       </div>
 
       {/* Painéis de Input */}
-      <div className="w-full flex gap-4">
+      <div className="w-full flex flex-col md:flex-row gap-4">
         <MiningInput title="Atacado" placeholder="Minerar no atacado..." />
         <MiningInput title="Varejo" placeholder="Minerar no varejo..." />
       </div>
