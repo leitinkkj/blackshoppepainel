@@ -7,7 +7,7 @@ import { RefreshCw, BookOpenCheck } from 'lucide-react';
 
 export default function AulasBlackPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
+    <div className="min-h-screen bg-transparent text-foreground flex flex-col">
         <AppHeader />
         <main className="flex-1 flex flex-col w-full p-4 md:p-8 space-y-12">
             <div className="relative flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left glassmorphism p-8 rounded-2xl border border-primary/20 overflow-hidden">

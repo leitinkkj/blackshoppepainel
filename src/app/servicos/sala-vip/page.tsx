@@ -43,7 +43,7 @@ const LessonCard = ({ title, description, thumbnail }: { title: string, descript
 
 export default function SalaVipPage() {
   return (
-    <div className="min-h-screen bg-black text-foreground flex flex-col">
+    <div className="min-h-screen bg-transparent text-foreground flex flex-col">
       <AppHeader />
       <main 
         className="flex-1 flex flex-col items-center p-4 md:p-8 w-full relative overflow-hidden"

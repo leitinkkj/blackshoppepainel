@@ -93,7 +93,7 @@ export default function SejaParceiroPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
+    <div className="min-h-screen bg-transparent text-foreground flex flex-col">
       <AppHeader />
       <main className="flex-1 w-full flex items-center justify-center p-4 md:p-8">
         <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-12 items-center">

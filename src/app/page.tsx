@@ -7,7 +7,6 @@ import { HeroCard } from '@/components/launcher/HeroCard';
 import { ChatPanel } from '@/components/launcher/ChatPanel';
 import { FeaturedCarousel } from '@/components/launcher/FeaturedCarousel';
 import { Sidebar } from '@/components/launcher/Sidebar';
-import { ParticleBackground } from '@/components/launcher/ParticleBackground';
 import {
   Panel,
   PanelGroup,
@@ -45,8 +44,7 @@ export default function LauncherPage() {
   }, []);
 
   return (
-    <div className="relative min-h-screen flex flex-col sm:flex-row bg-background overflow-hidden">
-      <ParticleBackground />
+    <div className="min-h-screen flex flex-col sm:flex-row overflow-hidden">
       <Sidebar />
       <main className="flex-1 flex flex-col p-4 sm:p-5 overflow-hidden">
         <TopBar />

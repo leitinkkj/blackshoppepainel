@@ -33,7 +33,7 @@ const PostCard = ({ userAvatar, userName, postText, postImage, likes, comments }
 
 export default function GrupoAchadinhosPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
+    <div className="min-h-screen bg-transparent text-foreground flex flex-col">
         <AppHeader />
         <main className="flex-1 flex flex-col items-center w-full p-4 md:p-8">
              <div className="text-center mb-8">

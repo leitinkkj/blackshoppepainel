@@ -6,15 +6,13 @@ import { Header } from '@/components/minerador/Header';
 import { LeftSidebar } from '@/components/minerador/LeftSidebar';
 import { RightSidebar } from '@/components/minerador/RightSidebar';
 import { CentralDisplay } from '@/components/minerador/CentralDisplay';
-import { ParticleBackground } from '@/components/launcher/ParticleBackground';
 import type { Centro } from '@/lib/minerador-data';
 
 export default function BuscadorPromocoesPage() {
   const [selectedCenter, setSelectedCenter] = React.useState<Centro | null>(null);
 
   return (
-    <div className="min-h-screen w-full bg-background text-white font-sans flex flex-col">
-      <ParticleBackground />
+    <div className="min-h-screen w-full text-white font-sans flex flex-col">
       <div className="relative z-10 flex flex-col flex-grow w-full h-full">
         <Header />
         <main className="flex-grow flex flex-col lg:flex-row gap-4 p-4 w-full min-h-0">

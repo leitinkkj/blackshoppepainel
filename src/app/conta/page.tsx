@@ -10,7 +10,7 @@ import { User, Shield, Palette, LifeBuoy, Pencil } from 'lucide-react';
 
 export default function AccountPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
+    <div className="min-h-screen bg-transparent text-foreground flex flex-col">
       <AppHeader />
       <main className="flex-1 w-full max-w-5xl mx-auto p-4 md:p-8 space-y-10">
         <div className="text-center md:text-left">

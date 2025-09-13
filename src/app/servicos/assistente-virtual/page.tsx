@@ -14,7 +14,7 @@ const QuickTipCard = ({ tip, icon: Icon }: { tip: string, icon: React.ElementTyp
 
 export default function AssistenteVirtualPage() {
   return (
-      <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <div className="min-h-screen bg-transparent text-foreground flex flex-col">
         <AppHeader />
         <main className="flex-1 flex flex-col items-center justify-center p-4 md:p-8 w-full">
             <div className="relative w-full max-w-4xl flex flex-col items-center text-center">

@@ -14,7 +14,7 @@ import {
 
 export default function CommunityPage() {
   return (
-    <div className="flex h-screen w-full bg-[#0d0d0d] text-white font-sans overflow-hidden">
+    <div className="flex h-screen w-full bg-transparent text-white font-sans overflow-hidden">
       {/* Main Content */}
       <main className="flex-1 flex flex-col overflow-hidden">
         <CommunityHeader />

@@ -68,7 +68,7 @@ export default function MarketplacePage() {
     
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
+    <div className="min-h-screen bg-transparent text-foreground flex flex-col">
       <AppHeader />
       <main className="flex-1 flex flex-col w-full overflow-y-auto space-y-16 md:space-y-20 pb-16">
         
@@ -140,5 +140,3 @@ export default function MarketplacePage() {
     </div>
   );
 }
-
-    

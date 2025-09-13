@@ -32,7 +32,7 @@ const ModuleCard = ({ number, title, description, progress, isLocked, mascotPose
 
 export default function Metodo6Page() {
   return (
-      <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <div className="min-h-screen bg-transparent text-foreground flex flex-col">
         <AppHeader />
         <main className="flex-1 flex flex-col items-center justify-center text-center p-8 overflow-y-auto">
             <div className="relative mb-6 animate-fade-in-up">

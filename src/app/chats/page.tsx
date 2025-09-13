@@ -85,7 +85,7 @@ export default function ChatsPage() {
   const dmChats = chats.filter(c => c.category === 'dm');
 
   return (
-    <div className="flex h-screen w-full flex-col bg-background text-foreground overflow-hidden">
+    <div className="flex h-screen w-full flex-col bg-transparent text-foreground overflow-hidden">
       <AppHeader />
       <main className="flex flex-1 overflow-hidden">
         <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="flex-1">
