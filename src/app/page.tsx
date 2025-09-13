@@ -52,7 +52,7 @@ export default function LauncherPage() {
         <TopBar />
         <div className="overflow-auto scrollbar-hide">
           <div className="mt-4 flex flex-col">
-            <div className="animate-fade-in-up mb-5">
+            <div className="animate-fade-in-up mb-0">
               <DynamicGains />
             </div>
             

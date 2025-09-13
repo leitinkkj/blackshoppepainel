@@ -1,7 +1,7 @@
 
 'use client';
 import { Rocket, Trophy, Gem, Gift, Zap } from 'lucide-react';
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { cn } from '@/lib/utils';
 
 const gainsData = [
@@ -24,6 +24,7 @@ type Gain = {
   action: string;
   item: string;
   state: 'entering' | 'visible' | 'exiting';
+  position: 'top' | 'bottom';
 };
 
 export const DynamicGains = () => {
@@ -66,6 +67,7 @@ export const DynamicGains = () => {
         id: Date.now(),
         ...newGainData,
         state: 'entering',
+        position: currentGains.some(g => g.position === 'top') ? 'bottom' : 'top',
       };
       
       gainCounterRef.current += 1;
@@ -105,15 +107,16 @@ export const DynamicGains = () => {
   }
 
   return (
-    <div className="relative w-full h-24 md:h-12 flex flex-col md:flex-row items-start justify-center md:justify-start gap-4 py-2 overflow-hidden px-4 md:px-0">
-      {activeGains.map((gain, index) => {
+    <div className="relative w-full h-24 md:h-16 pointer-events-none">
+      {activeGains.map((gain) => {
         const Icon = gain.icon;
         return (
           <div
             key={gain.id}
             className={cn(
-              "relative w-fit px-4 py-2 rounded-lg notification-balloon",
+              "absolute left-0 md:left-4 notification-balloon w-full md:w-auto px-4 py-2 rounded-lg",
               "transition-all duration-500",
+              gain.position === 'top' ? 'top-0' : 'top-14 md:top-10',
               (gain.state === 'entering') && "opacity-0 translate-y-4",
               (gain.state === 'visible') && "opacity-100 translate-y-0",
               (gain.state === 'exiting') && "opacity-0 -translate-y-4"
