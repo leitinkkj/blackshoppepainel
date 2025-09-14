@@ -6,7 +6,7 @@ import { AppHeader } from '@/components/black-shoppe/AppHeader';
 import { courses } from '@/lib/placeholder-data';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Play, Plus, ChevronDown, BookOpen, Bot, Pickaxe, Gem } from 'lucide-react';
+import { Play, Plus, BookOpen, Gem } from 'lucide-react';
 import { NetflixModuleCard } from '@/components/launcher/NetflixModuleCard';
 import Link from 'next/link';
 import { ScrollArea } from '@/components/ui/scroll-area';
