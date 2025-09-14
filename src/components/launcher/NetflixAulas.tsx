@@ -11,19 +11,29 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { NetflixModuleCard } from "./NetflixModuleCard";
+import Link from "next/link";
 
 const modules = [
-  { title: "Estratégias de Vendas", thumbnailUrl: "https://i.imgur.com/A5IYcDw.png" },
-  { title: "Marketing Digital", thumbnailUrl: "https://i.imgur.com/FVCmtrS.png" },
-  { title: "Design e Branding", thumbnailUrl: "https://i.imgur.com/nLCUTHa.png" },
-  { title: "Crescimento de Negócios", thumbnailUrl: "https://i.imgur.com/hzJCSHu.png" },
-  { title: 'Copywriting para Vendas', thumbnailUrl: 'https://i.imgur.com/aew085y.png' },
-  { title: 'Tráfego Pago Inteligente', thumbnailUrl: 'https://i.imgur.com/c9hbeGF.png' },
+  { title: "Estratégias de Vendas", thumbnailUrl: "https://i.imgur.com/A5IYcDw.png", slug: "copywriting-para-vendas" },
+  { title: "Marketing Digital", thumbnailUrl: "https://i.imgur.com/FVCmtrS.png", slug: "trafego-pago-inteligente" },
+  { title: "Design e Branding", thumbnailUrl: "https://i.imgur.com/nLCUTHa.png", slug: "branding-e-identidade-visual" },
+  { title: "Crescimento de Negócios", thumbnailUrl: "https://i.imgur.com/hzJCSHu.png", slug: "destravando-o-instagram" },
+  { title: 'Copywriting para Vendas', thumbnailUrl: 'https://i.imgur.com/aew085y.png', slug: "copywriting-para-vendas" },
+  { title: 'Tráfego Pago Inteligente', thumbnailUrl: 'https://i.imgur.com/c9hbeGF.png', slug: "trafego-pago-inteligente" },
 ];
 
 export function NetflixAulas() {
+  const featuredCourse = modules[0];
   return (
-    <div className="relative w-full rounded-[30px] bg-[#0d0d0d] shadow-[0_0_20px_hsl(var(--primary)/0.3)] overflow-hidden p-4 md:p-8 lg:p-10">
+    <div 
+      className="relative w-full rounded-[30px] shadow-[0_0_20px_hsl(var(--primary)/0.3)] overflow-hidden p-4 md:p-8 lg:p-10 border border-border"
+      style={{
+          backgroundImage: 'url(https://i.imgur.com/1uCrs2M.png)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+      }}
+    >
+      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
       {/* Banner Superior */}
       <div className="relative h-[300px] md:h-[400px] w-full flex flex-col justify-center rounded-2xl overflow-hidden">
         <Image 
@@ -41,10 +51,12 @@ export function NetflixAulas() {
                 Aprenda com os melhores conteúdos exclusivos da Black Shoppe para escalar seus negócios e dominar novas estratégias.
             </p>
             <div className="mt-6 flex items-center gap-4">
-                <Button className="font-bold text-base md:text-lg bg-primary text-primary-foreground h-12 px-6 rounded-lg animate-button-pulse hover:bg-primary/90">
-                    <Play className="w-6 h-6 mr-2 fill-current" />
-                    Assistir Agora
-                </Button>
+                <Link href={`/servicos/aulas-black/${featuredCourse.slug}`}>
+                    <Button className="font-bold text-base md:text-lg bg-primary text-primary-foreground h-12 px-6 rounded-lg animate-button-pulse hover:bg-primary/90">
+                        <Play className="w-6 h-6 mr-2 fill-current" />
+                        Assistir Agora
+                    </Button>
+                </Link>
                 <Button variant="outline" className="font-bold text-base md:text-lg border-primary text-white h-12 px-6 rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors">
                     Ver Mais Tarde
                 </Button>
@@ -53,7 +65,7 @@ export function NetflixAulas() {
       </div>
 
       {/* Carrossel de Módulos */}
-      <div className="mt-8 md:mt-12">
+      <div className="relative mt-8 md:mt-12">
         <h2 className="text-xl md:text-2xl font-bold text-white mb-4">Módulos Disponíveis</h2>
         <Carousel
             opts={{ align: 'start', loop: false }}
@@ -62,7 +74,9 @@ export function NetflixAulas() {
             <CarouselContent className="-ml-4">
                 {modules.map((mod, index) => (
                     <CarouselItem key={index} className="pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5">
-                        <NetflixModuleCard {...mod} />
+                        <Link href={`/servicos/aulas-black/${mod.slug}`}>
+                          <NetflixModuleCard {...mod} />
+                        </Link>
                     </CarouselItem>
                 ))}
             </CarouselContent>

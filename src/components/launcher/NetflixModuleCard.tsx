@@ -8,7 +8,7 @@ type NetflixModuleCardProps = {
 
 export function NetflixModuleCard({ title, thumbnailUrl }: NetflixModuleCardProps) {
   return (
-    <div className="group relative w-full h-[180px] rounded-lg cursor-pointer transition-all duration-300 bg-card border-2 border-transparent hover:border-primary hover:shadow-glow overflow-hidden">
+    <div className="group relative w-full h-[180px] rounded-lg cursor-pointer transition-all duration-300 bg-card border-2 border-border/50 hover:border-primary hover:shadow-glow overflow-hidden">
       <Image
         src={thumbnailUrl}
         alt={title}
