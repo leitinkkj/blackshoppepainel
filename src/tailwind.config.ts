@@ -121,6 +121,18 @@ const config: Config = {
           '0%, 100%': { 'box-shadow': '0 0 10px hsl(var(--primary) / 0.4), 0 0 20px hsl(var(--primary) / 0.2)' },
           '50%': { 'box-shadow': '0 0 20px hsl(var(--primary) / 0.6), 0 0 30px hsl(var(--primary) / 0.4)' },
         },
+        'float-1': {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-8px)' },
+        },
+        'float-2': {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-6px)' },
+        },
+        'float-3': {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-4px)' },
+        },
       },
       animation: {
         'fade-in-up': 'fade-in-up 280ms ease-out forwards',
@@ -133,6 +145,9 @@ const config: Config = {
         'icon-float-3': 'icon-float-3 9s ease-in-out infinite',
         'icon-float-4': 'icon-float-4 11s ease-in-out infinite',
         'neon-breath': 'neon-breath 4s ease-in-out infinite',
+        'float-1': 'float-1 6s ease-in-out infinite',
+        'float-2': 'float-2 7s ease-in-out infinite',
+        'float-3': 'float-3 8s ease-in-out infinite',
       },
     },
   },

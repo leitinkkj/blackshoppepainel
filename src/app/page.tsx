@@ -53,7 +53,7 @@ export default function LauncherPage() {
             
             <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="min-h-[360px] mb-5">
               <Panel defaultSize={75} minSize={30} className="overflow-hidden">
-                <div className="animate-fade-in-up h-full" style={{ animationDelay: '100ms' }}>
+                <div className="animate-float-1 h-full">
                   <MemoizedHeroCard />
                 </div>
               </Panel>
@@ -61,19 +61,19 @@ export default function LauncherPage() {
                 <div className={isMobile ? 'h-1 w-10 mx-auto rounded-full bg-border group-hover:bg-primary transition-colors' : "w-1 h-10 rounded-full bg-border group-hover:bg-primary transition-colors"} />
               </PanelResizeHandle>
               <Panel defaultSize={25} minSize={20} className="overflow-hidden">
-                 <div className="animate-fade-in-up h-full" style={{ animationDelay: '200ms' }}>
+                 <div className="animate-float-2 h-full">
                   <ChatPanel />
                 </div>
               </Panel>
             </PanelGroup>
 
-            <div className="animate-fade-in-up mb-5" style={{ animationDelay: '300ms' }}>
+            <div className="animate-float-3 mb-5">
               <MemoizedFeaturedCarousel />
             </div>
 
-            <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="min-h-[280px] mb-5">
+            <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="min-h-[360px] mb-5">
               <Panel defaultSize={60} minSize={30} className="overflow-hidden">
-                <div className="animate-fade-in-up h-full" style={{ animationDelay: '400ms' }}>
+                <div className="animate-float-2 h-full">
                   <MemoizedWhatsappGroupsCard />
                 </div>
               </Panel>
@@ -81,17 +81,17 @@ export default function LauncherPage() {
                 <div className={isMobile ? 'h-1 w-10 mx-auto rounded-full bg-border group-hover:bg-primary transition-colors' : "w-1 h-10 rounded-full bg-border group-hover:bg-primary transition-colors"} />
               </PanelResizeHandle>
               <Panel defaultSize={40} minSize={25} className="overflow-hidden">
-                  <div className="animate-fade-in-up h-full" style={{ animationDelay: '450ms' }}>
+                  <div className="animate-float-1 h-full">
                     <GainsNotificationsPanel />
                   </div>
               </Panel>
             </PanelGroup>
 
-            <div className="animate-fade-in-up mb-5" style={{ animationDelay: '500ms' }}>
+            <div className="animate-float-3 mb-5">
               <MemoizedCharacterCarousel />
             </div>
             
-             <div className="animate-fade-in-up mb-5" style={{ animationDelay: '600ms' }}>
+             <div className="animate-float-2 mb-5">
               <FrenteirosTriggerCard 
                 isOpen={showFrenteiros}
                 onClick={() => setShowFrenteiros((prev) => !prev)} 
@@ -109,7 +109,7 @@ export default function LauncherPage() {
               )}
             </div>
             
-            <div className="animate-fade-in-up mb-5" style={{ animationDelay: '700ms' }}>
+            <div className="animate-float-1 mb-5">
               <MemoizedNetflixAulas />
             </div>
           </div>
