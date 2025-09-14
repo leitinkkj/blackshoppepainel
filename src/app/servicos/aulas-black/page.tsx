@@ -6,9 +6,10 @@ import { AppHeader } from '@/components/black-shoppe/AppHeader';
 import { courses } from '@/lib/placeholder-data';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Play, Plus, ChevronDown } from 'lucide-react';
+import { Play, Plus, ChevronDown, BookOpen, Bot, Pickaxe, Gem } from 'lucide-react';
 import { NetflixModuleCard } from '@/components/launcher/NetflixModuleCard';
 import Link from 'next/link';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 const INITIAL_VISIBLE_COURSES = 3;
 const COURSES_TO_LOAD = 3;
@@ -35,14 +36,26 @@ export default function AulasBlackPage() {
             fill
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-black/70" />
-           <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent" />
+          <div className="absolute inset-0 bg-black/60" />
+           <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent" />
         </div>
 
         {/* Content */}
         <div className="relative z-10 w-full h-full flex items-center px-8 md:px-16 lg:px-24">
           {/* Left Side (60%) */}
-          <div className="w-3/5 pr-10">
+          <div className="w-3/5 pr-10 relative">
+             <div className="absolute -top-24 -right-10 w-48 h-48 opacity-30">
+                <Image 
+                    src="https://i.imgur.com/InDTaCa.png"
+                    alt="Mascote Black Shoppe"
+                    fill
+                    className="object-contain animate-icon-float-1"
+                />
+            </div>
+            <BookOpen className="w-10 h-10 text-primary absolute top-20 right-0 animate-icon-float-2 opacity-20" />
+            <Gem className="w-10 h-10 text-primary absolute bottom-40 right-20 animate-icon-float-3 opacity-20" />
+
+
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white uppercase tracking-wider neon-glow font-orbitron">
               Aulas Black Shoppe
             </h1>
@@ -65,29 +78,18 @@ export default function AulasBlackPage() {
 
           {/* Right Side (40%) */}
           <div className="w-2/5 flex flex-col items-center justify-center h-full py-10">
-             <div className="w-[320px] flex-grow flex flex-col items-center gap-5 overflow-y-auto scrollbar-hide">
-                {courses.slice(0, visibleCourses).map((course) => (
-                    <Link key={course.id} href={`/servicos/aulas-black/${course.slug}`} className="w-full flex-shrink-0">
-                        <NetflixModuleCard 
-                            title={course.title}
-                            thumbnailUrl={course.thumbnail}
-                        />
-                    </Link>
-                ))}
-            </div>
-            
-            {visibleCourses < courses.length && (
-                 <div className="mt-auto pt-5">
-                    <Button 
-                        variant="ghost" 
-                        size="icon" 
-                        onClick={handleLoadMore}
-                        className="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20"
-                    >
-                        <ChevronDown className="w-8 h-8 text-white animate-bounce" />
-                    </Button>
+             <ScrollArea className="w-[320px] flex-grow pr-4 -mr-4">
+                <div className="flex flex-col items-center gap-5">
+                    {courses.map((course) => (
+                        <Link key={course.id} href={`/servicos/aulas-black/${course.slug}`} className="w-full flex-shrink-0">
+                            <NetflixModuleCard 
+                                title={course.title}
+                                thumbnailUrl={course.thumbnail}
+                            />
+                        </Link>
+                    ))}
                 </div>
-            )}
+            </ScrollArea>
           </div>
         </div>
       </main>
