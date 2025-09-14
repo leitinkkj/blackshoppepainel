@@ -11,16 +11,7 @@ import { NetflixModuleCard } from '@/components/launcher/NetflixModuleCard';
 import Link from 'next/link';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
-const INITIAL_VISIBLE_COURSES = 3;
-const COURSES_TO_LOAD = 3;
-
 export default function AulasBlackPage() {
-  const [visibleCourses, setVisibleCourses] = React.useState(INITIAL_VISIBLE_COURSES);
-
-  const handleLoadMore = () => {
-    setVisibleCourses(prev => Math.min(prev + COURSES_TO_LOAD, courses.length));
-  };
-  
   const featuredCourse = courses[0]; // Pega o primeiro curso como destaque
 
   return (
