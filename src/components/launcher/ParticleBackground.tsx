@@ -64,6 +64,7 @@ export const ParticleBackground = () => {
     const [shapes, setShapes] = useState<Shape[]>([]);
 
     useEffect(() => {
+        // Gerar as formas apenas no cliente, após a hidratação.
         setShapes(generateShapes());
     }, []);
 
