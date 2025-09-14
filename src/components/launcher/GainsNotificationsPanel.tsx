@@ -14,7 +14,7 @@ const NotificationCard = ({ notification }: { notification: MinerNotification })
 
   return (
     <div className={cn(
-        "flex items-center gap-3 p-2.5 rounded-lg bg-white/5 animate-fade-in-up",
+        "flex items-center gap-3 p-2.5 rounded-lg bg-black/50 animate-fade-in-up",
         isHighlight && "bg-primary/10 border border-primary/20"
     )}>
       <Image src={notification.avatar} alt={notification.user} width={32} height={32} className="rounded-full" />
@@ -86,4 +86,5 @@ export function GainsNotificationsPanel() {
     </div>
   );
 }
+
 
