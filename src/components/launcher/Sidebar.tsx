@@ -22,6 +22,7 @@ import { Separator } from '../ui/separator';
 const mainNavItems = [
   { icon: Play, label: 'Launch', href: '/' },
   { icon: ShoppingBag, label: 'Marketplace', href: '/marketplace' },
+  { icon: Users, label: 'Fornecedores', href: '/fornecedores' },
   { icon: MessageSquare, label: 'Chats', href: '/chats' },
   { icon: Users, label: 'Comunidade', href: '/comunidade' },
   { icon: User, label: 'Profile', href: '/conta' },
