@@ -105,20 +105,24 @@ export default function MarketplacePage() {
         </section>
 
         {/* Novidades Section */}
-        <section className="px-4 md:px-8 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-            <div className="relative aspect-[16/6] w-full rounded-2xl overflow-hidden border-2 border-primary/30 shadow-[0_0_30px_hsl(var(--primary)/0.4)]">
-                <Image 
-                    src="https://i.imgur.com/FhMxEPi.png"
-                    alt="Novidades Black Shoppe"
-                    fill
-                    className="object-cover"
-                />
-                 <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
-                 <div className="absolute inset-0 flex flex-col justify-center p-8 md:p-12 w-full md:w-1/2 lg:w-2/5">
-                    <h2 className="font-headline text-3xl md:text-4xl font-bold text-white neon-orange-text mb-2">BLACK SHOPPE</h2>
-                    <p className="text-xs md:text-sm text-white/80">
-                        A Black Shoppe é a sua loja online definitiva, capturando em tempo real todos os produtos dos maiores centros de comercialização de atacado e varejo. É por isso que você encontra os preços mais baratos do mercado, sem precisar mais ir ao feirão do rolo. Encontrar agora é tudo no seu telefone!
-                    </p>
+        <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+            <div className="text-center px-4 md:px-8">
+                <h2 
+                    className="relative inline-block text-5xl md:text-7xl font-headline font-bold text-white glitch-text uppercase"
+                    data-text="NOVIDADES"
+                >
+                    NOVIDADES
+                </h2>
+            </div>
+            <div className="px-4 md:px-8">
+                <div className="relative aspect-[16/6] w-full rounded-2xl overflow-hidden border-2 border-primary/30 shadow-[0_0_30px_hsl(var(--primary)/0.4)]">
+                    <Image 
+                        src="https://i.imgur.com/FhMxEPi.png"
+                        alt="Novidades Black Shoppe"
+                        fill
+                        className="object-cover"
+                    />
+                     <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
                 </div>
             </div>
         </section>
