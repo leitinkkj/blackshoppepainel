@@ -18,6 +18,7 @@ import { FrenteirosTriggerCard } from '@/components/launcher/FrenteirosTriggerCa
 import { NetflixAulas } from '@/components/launcher/NetflixAulas';
 import { Loader2 } from 'lucide-react';
 import { GainsNotificationsPanel } from '@/components/launcher/GainsNotificationsPanel';
+import { ParticleBackground } from '@/components/launcher/ParticleBackground';
 
 const FrenteirosGrid = React.lazy(() => 
   import('@/components/launcher/FrenteirosGrid').then(module => ({ default: module.FrenteirosGrid }))
@@ -45,6 +46,7 @@ export default function LauncherPage() {
 
   return (
     <div className="min-h-screen flex flex-col sm:flex-row overflow-hidden">
+      <ParticleBackground />
       <Sidebar />
       <main className="flex-1 flex flex-col p-4 sm:p-5 overflow-hidden">
         <TopBar />

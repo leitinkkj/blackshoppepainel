@@ -3,7 +3,6 @@ import './globals.css';
 import { Inter, Orbitron, Audiowide } from 'next/font/google';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
-import { ParticleBackground } from '@/components/launcher/ParticleBackground';
 
 
 const orbitron = Orbitron({
@@ -48,7 +47,6 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans bg-background overflow-x-hidden relative">
-        <ParticleBackground />
         <div className="relative z-10">{children}</div>
         <Toaster />
       </body>
