@@ -143,6 +143,14 @@ const config: Config = {
             '50%': { opacity: '0.8' },
             '70%': { 'box-shadow': '0 0 0 5px hsl(var(--color-pulse) / 0)' },
         },
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-100%)' },
+        },
+        marquee2: {
+          '0%': { transform: 'translateX(100%)' },
+          '100%': { transform: 'translateX(0%)' },
+        },
       },
       animation: {
         'fade-in-up': 'fade-in-up 280ms ease-out forwards',
@@ -160,6 +168,8 @@ const config: Config = {
         'float-3': 'float-3 8s ease-in-out infinite',
         'glow-green': 'glow-green 2.5s ease-in-out infinite',
         'pulse-slow': 'pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'marquee': 'marquee 45s linear infinite',
+        'marquee2': 'marquee2 45s linear infinite',
       },
     },
   },

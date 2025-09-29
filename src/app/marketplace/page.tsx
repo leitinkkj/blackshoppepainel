@@ -62,7 +62,7 @@ export default function MarketplacePage() {
 
     const totalPages = Math.ceil(allProducts.length / PRODUCTS_PER_PAGE);
     const currentProducts = allProducts.slice(
-        (currentPage - 1) * PRODUCTS_PER_PAGE,
+        (currentPage - 1) * PRODUCTS_2ER_PAGE,
         currentPage * PRODUCTS_PER_PAGE
     );
     
@@ -112,13 +112,18 @@ export default function MarketplacePage() {
                     className="object-cover"
                 />
                  <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
-                 <div className="absolute inset-0 flex flex-col justify-center p-6 md:p-10 w-full md:w-2/5">
-                    <h2 className="text-3xl md:text-5xl font-orbitron font-bold uppercase neon-orange-text mb-3">
+                 <div className="absolute inset-0 flex flex-col justify-center p-6 md:p-10 lg:p-12 w-full md:w-2/5">
+                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-orbitron font-bold uppercase neon-orange-text mb-3">
                         BLACK SHOPPE
                     </h2>
-                    <p className="text-sm md:text-base text-white/90">
-                        A Black Shoppe é a sua loja online definitiva, capturando em tempo real todos os produtos dos maiores centros de comercialização de atacado e varejo. É por isso que você encontra os preços mais baratos do mercado, sem precisar mais ir ao feirão do rolo. Encontrar agora é tudo no seu telefone!
-                    </p>
+                    <div className="relative flex overflow-x-hidden">
+                        <p className="animate-marquee whitespace-nowrap text-sm md:text-base text-white/90">
+                            A Black Shoppe é a sua loja online definitiva, capturando em tempo real todos os produtos dos maiores centros de comercialização de atacado e varejo. É por isso que você encontra os preços mais baratos do mercado, sem precisar mais ir ao feirão do rolo. Encontrar agora é tudo no seu telefone!
+                        </p>
+                         <p className="absolute top-0 animate-marquee2 whitespace-nowrap text-sm md:text-base text-white/90">
+                            A Black Shoppe é a sua loja online definitiva, capturando em tempo real todos os produtos dos maiores centros de comercialização de atacado e varejo. É por isso que você encontra os preços mais baratos do mercado, sem precisar mais ir ao feirão do rolo. Encontrar agora é tudo no seu telefone!
+                        </p>
+                    </div>
                  </div>
             </div>
         </section>
