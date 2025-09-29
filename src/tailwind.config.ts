@@ -18,6 +18,7 @@ const config: Config = {
         sans: ['var(--font-inter)', 'sans-serif'],
         orbitron: ['var(--font-orbitron)', 'sans-serif'],
         audiowide: ['var(--font-audiowide)', 'sans-serif'],
+        headline: ['var(--font-orbitron)', 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -173,6 +174,16 @@ const config: Config = {
       },
     },
   },
-  plugins: [require('tailwindcss-animate'), require('tailwind-scrollbar-hide')],
+  plugins: [
+    require('tailwindcss-animate'), 
+    require('tailwind-scrollbar-hide'),
+    function ({ addUtilities }: { addUtilities: any }) {
+      addUtilities({
+        '.pause': {
+          'animation-play-state': 'paused',
+        },
+      })
+    },
+  ],
 };
 export default config;
