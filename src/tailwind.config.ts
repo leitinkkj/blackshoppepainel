@@ -138,10 +138,11 @@ const config: Config = {
             '0%, 100%': { 'box-shadow': '0 0 15px #00ff8890, 0 0 5px #00ff88' },
             '50%': { 'box-shadow': '0 0 25px #00ff88, 0 0 10px #00ff88' },
         },
-        'pulse-fast': {
-            '0%, 100%': { opacity: '1' },
-            '50%': { opacity: '0.6' },
-        }
+        'pulse-slow': {
+            '0%, 100%': { opacity: '1', 'box-shadow': '0 0 0 0px hsl(var(--color-pulse) / 0.7)' },
+            '50%': { opacity: '0.8' },
+            '70%': { 'box-shadow': '0 0 0 5px hsl(var(--color-pulse) / 0)' },
+        },
       },
       animation: {
         'fade-in-up': 'fade-in-up 280ms ease-out forwards',
@@ -158,7 +159,7 @@ const config: Config = {
         'float-2': 'float-2 7s ease-in-out infinite',
         'float-3': 'float-3 8s ease-in-out infinite',
         'glow-green': 'glow-green 2.5s ease-in-out infinite',
-        'pulse-fast': 'pulse-fast 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'pulse-slow': 'pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
       },
     },
   },
