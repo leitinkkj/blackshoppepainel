@@ -69,7 +69,7 @@ export const ParticleBackground = () => {
     }, []);
 
   return (
-    <div className="absolute inset-0 z-0 overflow-hidden bg-black">
+    <div className="fixed inset-0 z-0 overflow-hidden bg-black">
        <div 
         className="absolute inset-0"
         style={{
