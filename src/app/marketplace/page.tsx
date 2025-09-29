@@ -12,6 +12,8 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import { ImageCarousel } from '@/components/black-shoppe/ImageCarousel';
 import { Pagination } from '@/components/ui/pagination';
+import { ParticleBackground } from '@/components/launcher/ParticleBackground';
+
 
 // Função para embaralhar o array de produtos
 const shuffleArray = (array: any[]) => {
@@ -112,6 +114,12 @@ export default function MarketplacePage() {
                     className="object-cover"
                 />
                  <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
+                 <div className="absolute inset-0 flex flex-col justify-center p-8 md:p-12 w-full md:w-1/2 lg:w-2/5">
+                    <h2 className="font-headline text-3xl md:text-4xl font-bold text-white neon-orange-text mb-2">BLACK SHOPPE</h2>
+                    <p className="text-xs md:text-sm text-white/80">
+                        A Black Shoppe é a sua loja online definitiva, capturando em tempo real todos os produtos dos maiores centros de comercialização de atacado e varejo. É por isso que você encontra os preços mais baratos do mercado, sem precisar mais ir ao feirão do rolo. Encontrar agora é tudo no seu telefone!
+                    </p>
+                </div>
             </div>
         </section>
 
