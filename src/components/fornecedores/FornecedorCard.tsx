@@ -29,7 +29,12 @@ export function FornecedorCard({ fornecedor, iconName }: { fornecedor: Fornecedo
     const isOnline = Math.random() > 0.5; // Random online status for visual effect
 
     return (
-        <div className="group relative w-full aspect-[4/5] rounded-xl glassmorphism border border-white/10 overflow-hidden transition-all duration-500 hover:border-primary/50 hover:shadow-2xl hover:shadow-blue-500/20 hover:-translate-y-2">
+        <a 
+            href={fornecedor.link} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="group relative w-full aspect-[4/5] rounded-xl glassmorphism border border-white/10 overflow-hidden transition-all duration-500 hover:border-primary/50 hover:shadow-2xl hover:shadow-blue-500/20 hover:-translate-y-2"
+        >
             
             {/* Holographic background effect */}
             <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[url('https://i.imgur.com/k24Jb75.png')] bg-cover"></div>
@@ -60,14 +65,11 @@ export function FornecedorCard({ fornecedor, iconName }: { fornecedor: Fornecedo
                     <h3 className="font-headline text-lg font-bold text-white truncate w-full group-hover:text-blue-300 transition-colors scan-line-text">{fornecedor.nome}</h3>
                 </div>
 
-                <a href={fornecedor.link} target="_blank" rel="noopener noreferrer" className="w-full">
-                    <Button className="w-full font-bold bg-green-500/90 text-white hover:bg-green-500 animate-glow-green shadow-[0_0_15px_#00ff8890] mt-4">
-                        <WhatsappIcon className="mr-2 h-5 w-5" />
-                        Chamar no WhatsApp
-                    </Button>
-                </a>
+                <Button className="w-full font-bold bg-green-500/90 text-white hover:bg-green-500 animate-glow-green shadow-[0_0_15px_#00ff8890] mt-4">
+                    <WhatsappIcon className="mr-2 h-5 w-5" />
+                    Chamar no WhatsApp
+                </Button>
             </div>
-        </div>
+        </a>
     );
 }
-
