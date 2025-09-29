@@ -26,7 +26,7 @@ const WhatsappIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export function FornecedorCard({ fornecedor, iconName }: { fornecedor: Fornecedor, iconName: keyof typeof iconMap }) {
     const CategoryIcon = iconMap[iconName] || iconMap.Default;
-    const isOnline = Math.random() > 0.5; // Random online status for visual effect
+    const isOnline = true; // Hardcoded to fix hydration error
 
     return (
         <a 
