@@ -112,19 +112,6 @@ export default function MarketplacePage() {
                     className="object-cover"
                 />
                  <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
-                 <div className="absolute top-1/2 left-0 -translate-y-1/2 p-6 md:p-12 w-full md:w-1/2 lg:w-2/5">
-                    <h2 className="font-headline text-2xl md:text-4xl lg:text-5xl font-bold uppercase neon-orange-text mb-4">
-                        BLACK SHOPPE
-                    </h2>
-                    <div className="relative flex overflow-x-hidden group">
-                        <p className="animate-marquee whitespace-nowrap text-sm md:text-base text-white/90 group-hover:pause">
-                            A Black Shoppe é a sua loja online definitiva, capturando em tempo real todos os produtos dos maiores centros de comercialização de atacado e varejo. É por isso que você encontra os preços mais baratos do mercado, sem precisar mais ir ao feirão do rolo. Encontrar agora é tudo no seu telefone!
-                        </p>
-                        <p className="absolute top-0 animate-marquee2 whitespace-nowrap text-sm md:text-base text-white/90 group-hover:pause" aria-hidden="true">
-                            A Black Shoppe é a sua loja online definitiva, capturando em tempo real todos os produtos dos maiores centros de comercialização de atacado e varejo. É por isso que você encontra os preços mais baratos do mercado, sem precisar mais ir ao feirão do rolo. Encontrar agora é tudo no seu telefone!
-                        </p>
-                    </div>
-                </div>
             </div>
         </section>
 
