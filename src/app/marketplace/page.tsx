@@ -55,14 +55,14 @@ export default function MarketplacePage() {
     const [currentPage, setCurrentPage] = useState(1);
 
     useEffect(() => {
-        // Multiplica e embaralha os produtos para criar uma grade maior
-        const expandedProducts = Array(3).fill([...products]).flat();
-        setAllProducts(shuffleArray(expandedProducts));
+      // Esta operação que usa Math.random() agora só roda no cliente.
+      const expandedProducts = Array(3).fill([...products]).flat();
+      setAllProducts(shuffleArray(expandedProducts));
     }, []);
 
     const totalPages = Math.ceil(allProducts.length / PRODUCTS_PER_PAGE);
     const currentProducts = allProducts.slice(
-        (currentPage - 1) * PRODUCTS_2ER_PAGE,
+        (currentPage - 1) * PRODUCTS_PER_PAGE,
         currentPage * PRODUCTS_PER_PAGE
     );
     
