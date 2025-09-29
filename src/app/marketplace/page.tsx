@@ -12,7 +12,6 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import { ImageCarousel } from '@/components/black-shoppe/ImageCarousel';
 import { Pagination } from '@/components/ui/pagination';
-import { ParticleBackground } from '@/components/launcher/ParticleBackground';
 
 
 // Função para embaralhar o array de produtos
@@ -106,7 +105,7 @@ export default function MarketplacePage() {
         {/* Novidades Section */}
         <section className="px-4 md:px-8 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
             <div className="text-center mb-6">
-                <h2 className="text-4xl font-headline font-bold uppercase neon-orange-text">
+                 <h2 className="text-4xl sm:text-5xl md:text-7xl font-headline font-bold uppercase neon-orange-text">
                     NOVIDADES
                 </h2>
             </div>
