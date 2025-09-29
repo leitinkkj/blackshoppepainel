@@ -57,11 +57,14 @@ export function ImageCarousel({ slides }: ImageCarouselProps) {
               />
 
               {slide.title && (
-                <div className={cn("absolute top-1/2 -translate-y-1/2 text-white z-10 max-w-sm md:max-w-md lg:max-w-lg", {
-                    "left-8 md:left-12": slide.textPosition === 'left',
-                    "left-1/2 -translate-x-1/2 text-center w-full px-4": slide.textPosition === 'center',
-                    "right-8 md:right-12 text-right": slide.textPosition === 'right'
-                })}>
+                <div className={cn(
+                    "absolute top-1/2 -translate-y-1/2 text-white z-10 p-8 max-w-sm md:max-w-md lg:max-w-lg", 
+                    {
+                        "left-0 text-left": slide.textPosition === 'left',
+                        "left-1/2 -translate-x-1/2 text-center w-full px-4": slide.textPosition === 'center',
+                        "right-0 text-right": slide.textPosition === 'right'
+                    }
+                )}>
                     <h2 className="font-headline text-2xl md:text-3xl font-bold neon-orange-text mb-2">{slide.title}</h2>
                     {slide.description && <p className="text-xs md:text-sm text-white/80">{slide.description}</p>}
                 </div>
