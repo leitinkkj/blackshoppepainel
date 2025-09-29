@@ -41,13 +41,22 @@ const categoryImages = niches
     bgColor: `bg-card`
   }));
 
-const showcaseImages = products
-  .filter(p => [2, 3, 6, 10, 11, 16, 18, 22, 23, 24].includes(p.id))
-  .map(p => ({
-    src: p.imageUrl,
-    alt: p.name,
-    hint: p.imageHint,
-  }));
+const showcaseSlides = [
+    {
+        src: "https://i.imgur.com/FhMxEPi.png",
+        alt: "Novidades Black Shoppe",
+        title: "BLACK SHOPPE",
+        description: "A Black Shoppe é a sua loja online definitiva, capturando em tempo real todos os produtos dos maiores centros de comercialização de atacado e varejo. É por isso que você encontra os preços mais baratos do mercado, sem precisar mais ir ao feirão do rolo. Encontrar agora é tudo no seu telefone!",
+        textPosition: "left" as const,
+    },
+    {
+        src: "https://i.imgur.com/qQ7jKyA.png",
+        alt: "Lançamento de Pod",
+        title: "POD LANÇAMENTO",
+        description: "Confira o novo pod que está destruindo a concorrência no mercado.",
+        textPosition: "center" as const,
+    }
+];
 
 const PRODUCTS_PER_PAGE = 20;
 
@@ -109,20 +118,8 @@ export default function MarketplacePage() {
                     NOVIDADES
                 </h2>
             </div>
-            <div className="relative aspect-[16/6] w-full rounded-2xl overflow-hidden border-2 border-primary/30 shadow-[0_0_30px_hsl(var(--primary)/0.4)]">
-                <Image 
-                    src="https://i.imgur.com/FhMxEPi.png"
-                    alt="Novidades Black Shoppe"
-                    fill
-                    className="object-cover"
-                />
-                 <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
-                 <div className="absolute top-1/2 -translate-y-1/2 left-8 md:left-12 max-w-sm md:max-w-md lg:max-w-lg text-white z-10">
-                    <h2 className="font-headline text-2xl md:text-3xl font-bold neon-orange-text mb-2">BLACK SHOPPE</h2>
-                    <p className="text-xs md:text-sm text-white/80">
-                        A Black Shoppe é a sua loja online definitiva, capturando em tempo real todos os produtos dos maiores centros de comercialização de atacado e varejo. É por isso que você encontra os preços mais baratos do mercado, sem precisar mais ir ao feirão do rolo. Encontrar agora é tudo no seu telefone!
-                    </p>
-                 </div>
+            <div className="relative aspect-video w-full rounded-2xl overflow-hidden border-2 border-primary/30 shadow-[0_0_30px_hsl(var(--primary)/0.4)]">
+                <ImageCarousel slides={showcaseSlides} />
             </div>
         </section>
 
