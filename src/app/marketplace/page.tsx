@@ -76,8 +76,6 @@ export default function MarketplacePage() {
         
         {/* Welcome Header */}
         <section className="relative w-full py-16 md:py-20 overflow-hidden">
-            <ParticleBackground />
-            <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
             <div 
                 className="absolute inset-0 bg-radial-gradient"
                 style={{ '--gradient-color': 'hsl(var(--primary) / 0.15)' } as React.CSSProperties}
@@ -107,6 +105,11 @@ export default function MarketplacePage() {
 
         {/* Novidades Section */}
         <section className="px-4 md:px-8 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+            <div className="text-center mb-6">
+                <h2 className="text-4xl font-headline font-bold uppercase neon-orange-text">
+                    NOVIDADES
+                </h2>
+            </div>
             <div className="relative aspect-[16/6] w-full rounded-2xl overflow-hidden border-2 border-primary/30 shadow-[0_0_30px_hsl(var(--primary)/0.4)]">
                 <Image 
                     src="https://i.imgur.com/FhMxEPi.png"
