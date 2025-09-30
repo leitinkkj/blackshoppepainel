@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import type { Fornecedor } from '@/lib/fornecedores-data';
 import { iconMap } from '@/lib/fornecedores-data';
+import React from 'react';
 
 const WhatsappIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
@@ -24,7 +25,7 @@ const WhatsappIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 
-export function FornecedorCard({ fornecedor, iconName }: { fornecedor: Fornecedor, iconName: keyof typeof iconMap }) {
+export const FornecedorCard = React.memo(function FornecedorCard({ fornecedor, iconName }: { fornecedor: Fornecedor, iconName: keyof typeof iconMap }) {
     const CategoryIcon = iconMap[iconName] || iconMap.Default;
     const isOnline = true; // Hardcoded to fix hydration error
 
@@ -72,4 +73,5 @@ export function FornecedorCard({ fornecedor, iconName }: { fornecedor: Fornecedo
             </div>
         </a>
     );
-}
+});
+

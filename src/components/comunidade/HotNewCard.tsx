@@ -1,5 +1,6 @@
 
 import Image from 'next/image';
+import React from 'react';
 
 type HotNewCardProps = {
     title: string;
@@ -8,7 +9,7 @@ type HotNewCardProps = {
     tag: string;
 }
 
-export function HotNewCard({ title, description, imageUrl, tag }: HotNewCardProps) {
+export const HotNewCard = React.memo(function HotNewCard({ title, description, imageUrl, tag }: HotNewCardProps) {
   return (
     <div className="group relative h-48 w-full rounded-2xl overflow-hidden border-2 border-transparent transition-all duration-300 hover:border-primary hover:scale-105 hover:shadow-glow cursor-pointer">
       <Image src={imageUrl} alt={title} fill className="object-cover transition-transform duration-500 group-hover:scale-110" />
@@ -26,4 +27,4 @@ export function HotNewCard({ title, description, imageUrl, tag }: HotNewCardProp
       </div>
     </div>
   );
-}
+});

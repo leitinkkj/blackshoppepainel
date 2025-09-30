@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import { Users, Package, MessageSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import React from 'react';
 
 type TrendingCardProps = {
     title: string;
@@ -15,7 +16,7 @@ const iconMap = {
     chat: MessageSquare,
 }
 
-export function TrendingCard({ title, imageUrl, icon }: TrendingCardProps) {
+export const TrendingCard = React.memo(function TrendingCard({ title, imageUrl, icon }: TrendingCardProps) {
     const Icon = iconMap[icon];
   return (
     <div className="group relative w-full aspect-[4/5] rounded-xl overflow-hidden border-2 border-white/10 transition-all duration-300 hover:border-primary hover:scale-105 hover:shadow-glow cursor-pointer">
@@ -30,4 +31,4 @@ export function TrendingCard({ title, imageUrl, icon }: TrendingCardProps) {
       </div>
     </div>
   );
-}
+});

@@ -17,7 +17,7 @@ import {
   PanelResizeHandle,
 } from 'react-resizable-panels';
 
-const ChatListItem = ({ chat, activeChat, onClick }: { chat: Chat, activeChat: Chat | null, onClick: (chat: Chat) => void }) => (
+const ChatListItem = React.memo(({ chat, activeChat, onClick }: { chat: Chat, activeChat: Chat | null, onClick: (chat: Chat) => void }) => (
     <button
         onClick={() => onClick(chat)}
         className={cn(
@@ -39,7 +39,9 @@ const ChatListItem = ({ chat, activeChat, onClick }: { chat: Chat, activeChat: C
             {chat.timestamp}
         </span>
     </button>
-);
+));
+ChatListItem.displayName = 'ChatListItem';
+
 
 const ChatCategoryTitle = ({ title }: { title: string }) => (
     <h2 className="px-4 py-2 text-sm font-bold text-muted-foreground uppercase tracking-wider">
@@ -83,6 +85,10 @@ export default function ChatsPage() {
     setMessages([...messages, newMsg]);
     setNewMessage('');
   };
+  
+  const handleChatClick = React.useCallback((chat: Chat) => {
+    setActiveChat(chat);
+  }, []);
 
   const pinnedChats = chats.filter(c => c.category === 'pinned');
   const communityChats = chats.filter(c => c.category === 'community');
@@ -109,7 +115,7 @@ export default function ChatsPage() {
                     <>
                         <ChatCategoryTitle title="Fixados" />
                         {pinnedChats.map((chat) => (
-                           <ChatListItem key={chat.id} chat={chat} activeChat={activeChat} onClick={setActiveChat} />
+                           <ChatListItem key={chat.id} chat={chat} activeChat={activeChat} onClick={handleChatClick} />
                         ))}
                     </>
                 )}
@@ -117,7 +123,7 @@ export default function ChatsPage() {
                     <div className='mt-4'>
                         <ChatCategoryTitle title="Comunidades do Painel" />
                         {communityChats.map((chat) => (
-                           <ChatListItem key={chat.id} chat={chat} activeChat={activeChat} onClick={setActiveChat} />
+                           <ChatListItem key={chat.id} chat={chat} activeChat={activeChat} onClick={handleChatClick} />
                         ))}
                     </div>
                 )}
@@ -125,7 +131,7 @@ export default function ChatsPage() {
                     <div className='mt-4'>
                         <ChatCategoryTitle title="Mensagens Diretas" />
                         {dmChats.map((chat) => (
-                           <ChatListItem key={chat.id} chat={chat} activeChat={activeChat} onClick={setActiveChat} />
+                           <ChatListItem key={chat.id} chat={chat} activeChat={activeChat} onClick={handleChatClick} />
                         ))}
                     </div>
                 )}

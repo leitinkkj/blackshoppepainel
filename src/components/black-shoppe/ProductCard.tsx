@@ -4,8 +4,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { Button } from '../ui/button';
+import React from 'react';
 
-export function ProductCard({ product }: { product: any }) {
+export const ProductCard = React.memo(function ProductCard({ product }: { product: any }) {
   const { name, price, imageUrl, imageHint, isPromo, rating } = product;
   return (
     <Link href="#" className="group relative block overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all duration-300 hover:shadow-glow hover:border-primary/50">
@@ -38,4 +39,4 @@ export function ProductCard({ product }: { product: any }) {
       </div>
     </Link>
   );
-}
+});

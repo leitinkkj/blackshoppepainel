@@ -1,6 +1,7 @@
 
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
+import React from 'react';
 
 type ChatBubbleProps = {
   avatarURL: string;
@@ -9,7 +10,7 @@ type ChatBubbleProps = {
   role?: 'user' | 'mascote';
 };
 
-export function ChatBubble({ avatarURL, name, text, role = 'user' }: ChatBubbleProps) {
+export const ChatBubble = React.memo(function ChatBubble({ avatarURL, name, text, role = 'user' }: ChatBubbleProps) {
   const isMascote = role === 'mascote';
   return (
     <div className="flex items-start gap-3 animate-bubble-enter">
@@ -36,4 +37,4 @@ export function ChatBubble({ avatarURL, name, text, role = 'user' }: ChatBubbleP
       </div>
     </div>
   );
-}
+});
