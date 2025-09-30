@@ -1,4 +1,3 @@
-
 import {
   Shirt,
   Gem,
@@ -49,7 +48,7 @@ export const iconMap = {
   Pickaxe,
 };
 
-export type Niche = {
+type Niche = {
   name: string;
   slug: string;
   iconName: keyof typeof iconMap;
@@ -59,7 +58,7 @@ export type Niche = {
   isPromo?: boolean;
 };
 
-export type Supplier = {
+type Supplier = {
   id: number;
   name: string;
   nicheSlug: string;
@@ -72,7 +71,7 @@ export type Supplier = {
   productCount: number;
 };
 
-export type Product = {
+type Product = {
   id: number;
   supplierId: number;
   name: string;
@@ -84,7 +83,7 @@ export type Product = {
   rating: number;
 };
 
-export type Course = {
+type Course = {
     id: string;
     title: string;
     slug: string;

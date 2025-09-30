@@ -66,17 +66,17 @@ export default function ChatsPage() {
     if (newMessage.trim() === '' || !activeChat) return;
 
     const newMsg: Message = {
-      id: messages.length + 1,
+      uid: String(Date.now()),
       chatId: activeChat.id,
-      sender: 'me',
+      author: {
+          name: 'Me',
+          avatarURL: 'https://picsum.photos/seed/me/40/40',
+      },
       text: newMessage,
       timestamp: new Date().toLocaleTimeString('pt-BR', {
         hour: '2-digit',
         minute: '2-digit',
       }),
-      uid: String(Date.now()),
-      name: 'Me',
-      avatarURL: 'https://picsum.photos/seed/me/40/40',
       role: 'user',
     };
 
@@ -181,13 +181,13 @@ export default function ChatsPage() {
                               <div
                                   key={message.uid}
                                   className={cn('flex items-end gap-3', {
-                                  'justify-end': message.sender === 'me',
+                                  'justify-end': message.author.name === 'Me',
                                   })}
                               >
-                                  {message.sender !== 'me' && (
+                                  {message.author.name !== 'Me' && (
                                   <Avatar className="h-8 w-8">
-                                      <AvatarImage src={activeChat.avatar} />
-                                      <AvatarFallback>{message.name.charAt(0)}</AvatarFallback>
+                                      <AvatarImage src={message.author.avatarURL} />
+                                      <AvatarFallback>{message.author.name.charAt(0)}</AvatarFallback>
                                   </Avatar>
                                   )}
                                   <div
@@ -195,8 +195,8 @@ export default function ChatsPage() {
                                       'max-w-xs rounded-lg p-3 text-sm md:max-w-md',
                                       {
                                       'bg-primary text-primary-foreground':
-                                          message.sender === 'me',
-                                      'bg-muted': message.sender !== 'me',
+                                          message.author.name === 'Me',
+                                      'bg-muted': message.author.name !== 'Me',
                                       }
                                   )}
                                   >

@@ -16,15 +16,13 @@ export type User = {
 
 export type Message = {
   uid: string;
-  name: string;
-  avatarURL: string;
+  chatId: number;
+  author: User;
   text: string;
+  timestamp: string;
   role: 'user' | 'mascote';
-  chatId?: number;
-  sender?: 'me' | string;
-  timestamp?: string;
-  id?: number;
 };
+
 
 export const allUsers: User[] = [
   { name: 'Ruan', avatarURL: 'https://picsum.photos/seed/ruan/40/40' },
@@ -44,10 +42,18 @@ export const messagePool: string[] = [
   "Onde vcs tão achando os melhores preços de eletrônicos?",
 ];
 
+const meUser: User = { name: 'Me', avatarURL: 'https://picsum.photos/seed/me/40/40' };
+const iaUser: User = { name: 'IA Assistente', avatarURL: 'https://i.imgur.com/InDTaCa.png' };
+const ruanUser: User = { name: 'Ruan', avatarURL: 'https://picsum.photos/seed/user1/200/200' };
+const julianaUser: User = { name: 'Juliana', avatarURL: 'https://picsum.photos/seed/juliana/40/40'};
+const carlosUser: User = { name: 'Carlos', avatarURL: 'https://picsum.photos/seed/carlos/40/40'};
+const adminUser: User = { name: 'Admin', avatarURL: 'https://i.imgur.com/InDTaCa.png' };
+
+
 export const initialMessages: Message[] = [
-  { uid: '1', name: 'Admin', avatarURL: 'https://i.imgur.com/InDTaCa.png', text: 'Bem-vindos ao chat global da Black Shoppe!', role: 'mascote' },
-  { uid: '2', name: 'Ruan', avatarURL: 'https://picsum.photos/seed/ruan/40/40', text: 'E aí pessoal, beleza?', role: 'user' },
-  { uid: '3', name: 'Camila', avatarURL: 'https://picsum.photos/seed/camila/40/40', text: 'Opa, tudo certo!', role: 'user' },
+  { uid: '1', chatId: 0, author: adminUser, text: 'Bem-vindos ao chat global da Black Shoppe!', role: 'mascote', timestamp: '14:20' },
+  { uid: '2', chatId: 0, author: ruanUser, text: 'E aí pessoal, beleza?', role: 'user', timestamp: '14:21' },
+  { uid: '3', chatId: 0, author: { name: 'Camila', avatarURL: 'https://picsum.photos/seed/camila/40/40' }, text: 'Opa, tudo certo!', role: 'user', timestamp: '14:22' },
 ];
 
 
@@ -116,73 +122,55 @@ export const chats: Chat[] = [
 export const messages: Message[] = [
   // Chat 1: IA Assistente
   {
-    id: 1,
+    uid: 'msg-1',
     chatId: 1,
-    sender: 'IA Assistente',
+    author: iaUser,
     text: 'Olá! Bem-vindo à Black Shoppe. Sou sua assistente de negócios. Em que posso ajudar?',
     timestamp: '14:20',
-    uid: 'msg-1',
-    name: 'IA Assistente',
-    avatarURL: '',
     role: 'mascote'
   },
   {
-    id: 2,
+    uid: 'msg-2',
     chatId: 1,
-    sender: 'me',
+    author: meUser,
     text: 'Oi! Queria dicas para aumentar minhas vendas.',
     timestamp: '14:21',
-    uid: 'msg-2',
-    name: 'Me',
-    avatarURL: '',
     role: 'user'
   },
   {
-    id: 3,
+    uid: 'msg-3',
     chatId: 1,
-    sender: 'IA Assistente',
+    author: iaUser,
     text: 'Ótima pergunta! Para começar, podemos analisar seu nicho e criar uma campanha de tráfego pago. Você também já explorou a seção "Aulas Black"? Há conteúdos valiosos lá.',
     timestamp: '14:22',
-    uid: 'msg-3',
-    name: 'IA Assistente',
-    avatarURL: '',
     role: 'mascote'
   },
 
   // Chat 2: Fornecedores Premium
   {
-    id: 4,
+    uid: 'msg-4',
     chatId: 2,
-    sender: 'Admin',
+    author: adminUser,
     text: 'Novo fornecedor de relógios de luxo adicionado à lista VIP. Catálogo disponível na plataforma.',
     timestamp: '14:30',
-    uid: 'msg-4',
-    name: 'Admin',
-    avatarURL: '',
     role: 'mascote'
   },
   {
-    id: 5,
+    uid: 'msg-5',
     chatId: 2,
-    sender: 'Carlos',
+    author: carlosUser,
     text: 'Show! Qual a margem de lucro média?',
     timestamp: '14:31',
-    uid: 'msg-5',
-    name: 'Carlos',
-    avatarURL: '',
     role: 'user'
   },
 
   // Chat 3: Achadinhos Brasil
   {
-    id: 6,
+    uid: 'msg-6',
     chatId: 3,
-    sender: 'Juliana',
+    author: julianaUser,
     text: 'Pessoal, achei um fone bluetooth com uma qualidade incrível por R$50 no atacado. Link na planilha de achados!',
     timestamp: '14:28',
-    uid: 'msg-6',
-    name: 'Juliana',
-    avatarURL: '',
     role: 'user'
   },
 ];

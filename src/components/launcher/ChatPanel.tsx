@@ -34,11 +34,12 @@ export function ChatPanel() {
         
         const text = messagePool[messageCounterRef.current % messagePool.length];
         const newMessage: Message = {
-          uid: `${'\'\'\''}${Date.now()}-${Math.random()}`,
-          name: user.name,
-          avatarURL: user.avatarURL,
+          uid: `${Date.now()}-${Math.random()}`,
+          chatId: 0,
+          author: user,
           text: text,
           role: 'user',
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         };
 
         setMessages(prevMessages => [...prevMessages, newMessage]);
@@ -47,7 +48,7 @@ export function ChatPanel() {
       }, typingDuration);
     };
 
-    const interval = setInterval(simulateChat, 5000); // Increased interval to reduce frequency
+    const interval = setInterval(simulateChat, 5000); 
 
     return () => clearInterval(interval);
   }, []);
@@ -81,7 +82,7 @@ export function ChatPanel() {
       <ScrollArea className="flex-1 p-4 bg-black/20 backdrop-blur-sm" viewportRef={scrollAreaViewportRef}>
         <div className="space-y-4">
           {messages.map(msg => (
-              <ChatBubble key={msg.uid} {...msg} />
+              <ChatBubble key={msg.uid} avatarURL={msg.author.avatarURL} name={msg.author.name} text={msg.text} role={msg.role} />
           ))}
           {typingUser && (
             <div className="flex items-center gap-2 p-2 animate-bubble-enter">
