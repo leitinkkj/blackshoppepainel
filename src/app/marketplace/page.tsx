@@ -49,7 +49,9 @@ export default function MarketplacePage() {
 
     useEffect(() => {
       // Esta operação que usa Math.random() agora só roda no cliente.
-      const expandedProducts = Array(3).fill([...products]).flat();
+      const expandedProducts = Array(3).fill(null).flatMap((_, i) => 
+        products.map(p => ({ ...p, id: `${p.id}-${i}` }))
+      );
       setAllProducts(shuffleArray(expandedProducts));
     }, []);
 
