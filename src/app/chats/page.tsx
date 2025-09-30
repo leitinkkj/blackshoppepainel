@@ -74,9 +74,9 @@ export default function ChatsPage() {
         hour: '2-digit',
         minute: '2-digit',
       }),
-      uid: String(messages.length + 1),
+      uid: String(Date.now()),
       name: 'Me',
-      avatarURL: '',
+      avatarURL: 'https://picsum.photos/seed/me/40/40',
       role: 'user',
     };
 
@@ -87,6 +87,8 @@ export default function ChatsPage() {
   const pinnedChats = chats.filter(c => c.category === 'pinned');
   const communityChats = chats.filter(c => c.category === 'community');
   const dmChats = chats.filter(c => c.category === 'dm');
+
+  const activeChatMessages = messages.filter((m) => m.chatId === activeChat?.id);
 
   return (
     <div className="flex h-screen w-full flex-col bg-transparent text-foreground overflow-hidden">
@@ -175,11 +177,9 @@ export default function ChatsPage() {
                       {/* Messages Area */}
                       <ScrollArea className="flex-1 p-6">
                           <div className="space-y-6">
-                          {messages
-                              .filter((m) => m.chatId === activeChat.id)
-                              .map((message) => (
+                          {activeChatMessages.map((message) => (
                               <div
-                                  key={message.id}
+                                  key={message.uid}
                                   className={cn('flex items-end gap-3', {
                                   'justify-end': message.sender === 'me',
                                   })}
@@ -187,6 +187,7 @@ export default function ChatsPage() {
                                   {message.sender !== 'me' && (
                                   <Avatar className="h-8 w-8">
                                       <AvatarImage src={activeChat.avatar} />
+                                      <AvatarFallback>{message.name.charAt(0)}</AvatarFallback>
                                   </Avatar>
                                   )}
                                   <div

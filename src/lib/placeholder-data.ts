@@ -23,7 +23,31 @@ import {
   Bot,
   Pickaxe,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+
+export const iconMap = {
+  Shirt,
+  Gem,
+  Laptop,
+  SprayCan,
+  Watch,
+  Wind,
+  Dumbbell,
+  Dog,
+  Baby,
+  Package,
+  Armchair,
+  Footprints,
+  Car,
+  Component,
+  Gamepad2,
+  Home,
+  ToyBrick,
+  Sparkles,
+  Ticket,
+  BookOpen,
+  Bot,
+  Pickaxe,
+};
 
 export type Niche = {
   name: string;
@@ -79,32 +103,6 @@ export type Course = {
         }[];
     }[];
 };
-
-export const iconMap = {
-  Shirt,
-  Gem,
-  Laptop,
-  SprayCan,
-  Watch,
-  Wind,
-  Dumbbell,
-  Dog,
-  Baby,
-  Package,
-  Armchair,
-  Footprints,
-  Car,
-  Component,
-  Gamepad2,
-  Home,
-  ToyBrick,
-  Sparkles,
-  Ticket,
-  BookOpen,
-  Bot,
-  Pickaxe,
-};
-
 
 export const niches: Niche[] = [
     { name: "Moda", slug: "moda", iconName: 'Shirt', description: "As últimas tendências do mundo fashion.", isHot: true },
