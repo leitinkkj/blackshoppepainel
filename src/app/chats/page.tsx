@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { ArrowLeft, Paperclip, Phone, Send, Video } from 'lucide-react';
-import { chats, messages as initialMessages, Chat } from '@/lib/chat-data';
+import { chats, messages as initialMessages, type Chat, type Message } from '@/lib/chat-data';
 import {
   Panel,
   PanelGroup,
@@ -49,7 +49,7 @@ const ChatCategoryTitle = ({ title }: { title: string }) => (
 
 export default function ChatsPage() {
   const [activeChat, setActiveChat] = React.useState<Chat | null>(chats[0]);
-  const [messages, setMessages] = React.useState(initialMessages);
+  const [messages, setMessages] = React.useState<Message[]>(initialMessages);
   const [newMessage, setNewMessage] = React.useState('');
   const [isMobile, setIsMobile] = React.useState(false);
 
@@ -65,7 +65,7 @@ export default function ChatsPage() {
   const handleSendMessage = () => {
     if (newMessage.trim() === '' || !activeChat) return;
 
-    const newMsg = {
+    const newMsg: Message = {
       id: messages.length + 1,
       chatId: activeChat.id,
       sender: 'me',
@@ -74,6 +74,10 @@ export default function ChatsPage() {
         hour: '2-digit',
         minute: '2-digit',
       }),
+      uid: String(messages.length + 1),
+      name: 'Me',
+      avatarURL: '',
+      role: 'user',
     };
 
     setMessages([...messages, newMsg]);

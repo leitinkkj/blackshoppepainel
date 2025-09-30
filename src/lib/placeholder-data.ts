@@ -258,3 +258,22 @@ export const courses: Course[] = [
       ]
     }
 ];
+
+export const showcaseSlides = [
+    {
+      src: 'https://i.imgur.com/HlTsiin.png',
+      alt: 'Black Shoppe Showcase',
+      title: 'BLACK SHOPPE',
+      description:
+        'A Black Shoppe é a sua loja online definitiva, capturando em tempo real todos os produtos dos maiores centros de comercialização de atacado e varejo. É por isso que você encontra os preços mais baratos do mercado, sem precisar mais ir ao feirão do rolo. Encontrar agora é tudo no seu telefone!',
+      textPosition: 'left' as const,
+    },
+    {
+      src: 'https://i.imgur.com/8cc9e42.png',
+      alt: 'Lançamento de Pod',
+      title: 'POD LANÇAMENTO',
+      description:
+        'Confira o novo pod que está destruindo a concorrência no mercado.',
+      textPosition: 'center' as const,
+    },
+  ];

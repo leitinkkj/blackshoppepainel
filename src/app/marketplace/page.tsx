@@ -4,7 +4,7 @@
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
 import { ProductGrid } from '@/components/black-shoppe/ProductGrid';
 import { CategoryGrid } from '@/components/black-shoppe/CategoryGrid';
-import { products, niches } from '@/lib/placeholder-data';
+import { products, niches, showcaseSlides } from '@/lib/placeholder-data';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -40,23 +40,6 @@ const categoryImages = niches
     size: (index < 4) ? "large" as const : "small" as const, 
     bgColor: `bg-card`
   }));
-
-const showcaseSlides = [
-    {
-        src: "https://i.imgur.com/FhMxEPi.png",
-        alt: "Novidades Black Shoppe",
-        title: "BLACK SHOPPE",
-        description: "A Black Shoppe é a sua loja online definitiva, capturando em tempo real todos os produtos dos maiores centros de comercialização de atacado e varejo. É por isso que você encontra os preços mais baratos do mercado, sem precisar mais ir ao feirão do rolo. Encontrar agora é tudo no seu telefone!",
-        textPosition: "left" as const,
-    },
-    {
-        src: "https://i.imgur.com/qQ7jKyA.png",
-        alt: "Lançamento de Pod",
-        title: "POD LANÇAMENTO",
-        description: "Confira o novo pod que está destruindo a concorrência no mercado.",
-        textPosition: "center" as const,
-    }
-];
 
 const PRODUCTS_PER_PAGE = 20;
 

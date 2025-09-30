@@ -7,59 +7,12 @@ import { ScrollArea } from '../ui/scroll-area';
 import { ChatBubble } from './ChatBubble';
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { cn } from '@/lib/utils';
-
-type Message = {
-  uid: string;
-  name: string;
-  avatarURL: string;
-  text: string;
-  role: 'user' | 'mascote';
-};
-
-type User = {
-  name: string;
-  avatarURL: string;
-};
-
-const allUsers: User[] = [
-    { name: 'Carlos', avatarURL: 'https://picsum.photos/seed/user1/40/40' },
-    { name: 'Juliana', avatarURL: 'https://picsum.photos/seed/user2/40/40' },
-    { name: 'Fernando', avatarURL: 'https://picsum.photos/seed/user3/40/40' },
-    { name: 'Bia', avatarURL: 'https://picsum.photos/seed/user4/40/40' },
-    { name: 'Leo', avatarURL: 'https://picsum.photos/seed/user5/40/40' },
-    { name: 'Rafa', avatarURL: 'https://picsum.photos/seed/user6/40/40' },
-    { name: 'Gabi', avatarURL: 'https://picsum.photos/seed/user7/40/40' },
-];
-
-const messagePool: string[] = [
-    "Alguém tem um bom fornecedor de camisetas peruanas?",
-    "Opa, fala com o Rafa, ele tem uns contatos ótimos.",
-    "Show! Vou chamar ele no privado, valeu!",
-    "Os pods da 'VaporZone' estão com preço bom essa semana, fica a dica!",
-    "Alguém já testou a qualidade dos relógios da 'Time Keepers'?",
-    "Eu peguei um lote semana passada, qualidade impecável, pode ir sem medo.",
-    "A nova coleção da 'Futura Fashion' tá incrível!",
-    "Estou procurando fornecedor de eletrônicos, alguma recomendação?",
-    "A 'TechGadgets BR' é a melhor, sem dúvidas. Preço bom e entrega rápida.",
-    "Essa notificação de ganhos na tela é muito massa, motiva demais!",
-    "Como faço pra entrar na Sala VIP?",
-    "Ainda não abriu, mas estou na expectativa!",
-    "Dica: sempre peçam uma peça de teste antes de fechar um lote grande.",
-    "Com certeza, já tive dor de cabeça por não fazer isso.",
-    "Onde encontro os melhores preços de perfumes importados?",
-    "A 'Aroma & Cia' tem um catálogo excelente.",
-    "Alguém sabe se o 'Método 6' já está disponível?",
-];
-
-
-const initialMessages: Message[] = [
-  { uid: '1', name: 'Mascote', avatarURL: 'https://i.imgur.com/InDTaCa.png', text: 'Bem-vindo ao Chat Global! Diga oi para a comunidade.', role: 'mascote' },
-  { uid: '2', name: 'Carlos', avatarURL: 'https://picsum.photos/seed/user1/40/40', text: 'Opa, e aí pessoal! Buscando dicas de fornecedores.', role: 'user' },
-];
+import { allUsers, messagePool, initialMessages as chatInitialMessages } from '@/lib/chat-data';
+import type { Message, User } from '@/lib/chat-data';
 
 
 export function ChatPanel() {
-  const [messages, setMessages] = useState<Message[]>(initialMessages);
+  const [messages, setMessages] = useState<Message[]>(chatInitialMessages);
   const messageCounterRef = useRef(0);
   const [typingUser, setTypingUser] = useState<User | null>(null);
   const scrollAreaViewportRef = useRef<HTMLDivElement>(null);
@@ -94,11 +47,11 @@ export function ChatPanel() {
       }, typingDuration);
     };
 
-    const cycleDuration = Math.random() * 4000 + 5000; // entre 5s e 9s
-    const interval = setInterval(simulateChat, cycleDuration);
+    const interval = setInterval(simulateChat, 5000); // Increased interval to reduce frequency
 
     return () => clearInterval(interval);
   }, []);
+
 
   useEffect(() => {
     scrollToBottom();
