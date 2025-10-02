@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -64,41 +65,36 @@ export default function LauncherPage() {
           <TopBar />
         </header>
 
-        <main className="flex-1 flex flex-col overflow-hidden">
-          <div className="flex-1 overflow-y-auto scrollbar-hide p-2 space-y-5">
-            <div className="h-[280px]">
-              <MemoizedHeroCard />
-            </div>
-            <MemoizedFeaturedCarousel />
-            <MemoizedWhatsappGroupsCard />
-            <GainsNotificationsPanel />
-            <MemoizedCharacterCarousel />
-            <div>
-              <FrenteirosTriggerCard 
-                isOpen={showFrenteiros}
-                onClick={() => setShowFrenteiros((prev) => !prev)} 
-              />
-              {showFrenteiros && (
-                <Suspense fallback={
-                  <div className="flex items-center justify-center h-48">
-                    <Loader2 className="w-8 h-8 animate-spin text-primary" />
-                  </div>
-                }>
-                  <div className="overflow-hidden data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up">
-                    <FrenteirosGrid />
-                  </div>
-                </Suspense>
-              )}
-            </div>
-            <div className="mb-5">
-              <MemoizedNetflixAulas />
-            </div>
+        <main className="flex-1 overflow-y-auto scrollbar-hide p-2 space-y-5">
+          <div className="h-[280px]">
+            <MemoizedHeroCard />
           </div>
-
-          <div className="flex-shrink-0 p-2">
-            <div className="h-[250px]">
-              <ChatPanel />
-            </div>
+          <MemoizedFeaturedCarousel />
+          <MemoizedWhatsappGroupsCard />
+          <GainsNotificationsPanel />
+          <MemoizedCharacterCarousel />
+          <div>
+            <FrenteirosTriggerCard 
+              isOpen={showFrenteiros}
+              onClick={() => setShowFrenteiros((prev) => !prev)} 
+            />
+            {showFrenteiros && (
+              <Suspense fallback={
+                <div className="flex items-center justify-center h-48">
+                  <Loader2 className="w-8 h-8 animate-spin text-primary" />
+                </div>
+              }>
+                <div className="overflow-hidden data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up">
+                  <FrenteirosGrid />
+                </div>
+              </Suspense>
+            )}
+          </div>
+          <div className="h-[360px]">
+            <ChatPanel />
+          </div>
+          <div className="mb-5">
+            <MemoizedNetflixAulas />
           </div>
         </main>
       </div>
