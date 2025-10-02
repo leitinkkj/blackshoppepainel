@@ -18,7 +18,7 @@ import { FrenteirosTriggerCard } from '@/components/launcher/FrenteirosTriggerCa
 import { NetflixAulas } from '@/components/launcher/NetflixAulas';
 import { Loader2, Menu } from 'lucide-react';
 import { GainsNotificationsPanel } from '@/components/launcher/GainsNotificationsPanel';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 
 const FrenteirosGrid = React.lazy(() => 
@@ -57,6 +57,7 @@ export default function LauncherPage() {
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="p-0 w-[84px] bg-card/80 border-r border-border">
+              <SheetTitle className="sr-only">Navegação Principal</SheetTitle>
               <Sidebar />
             </SheetContent>
           </Sheet>
@@ -64,13 +65,10 @@ export default function LauncherPage() {
         </header>
 
         <main className="flex-1 flex flex-col overflow-hidden">
-          <div className="flex-shrink-0 p-2">
+          <div className="flex-1 overflow-y-auto scrollbar-hide p-2 space-y-5">
             <div className="h-[280px]">
               <MemoizedHeroCard />
             </div>
-          </div>
-          
-          <div className="flex-1 overflow-y-auto scrollbar-hide p-2 space-y-5">
             <MemoizedFeaturedCarousel />
             <MemoizedWhatsappGroupsCard />
             <GainsNotificationsPanel />
