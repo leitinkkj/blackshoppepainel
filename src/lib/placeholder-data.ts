@@ -1,3 +1,4 @@
+
 import {
   Shirt,
   Gem,
@@ -130,8 +131,6 @@ export const suppliers: Supplier[] = [
   { id: 8, name: "Chrono Wearables", nicheSlug: "acessorios", logoUrl: "https://picsum.photos/seed/chronologo/200/200", rating: 3, status: 'offline', description: "Acessórios inteligentes que unem estilo e tecnologia.", likes: 6200, followers: 11000, productCount: 45 },
   { id: 12, name: "Kickz Society", nicheSlug: "calcados", logoUrl: "https://picsum.photos/seed/kickzlogo/200/200", rating: 5, status: 'online', description: "Os lançamentos mais exclusivos de calçados.", likes: 14000, followers: 25000, productCount: 120 },
   { id: 13, name: "Time Keepers", nicheSlug: "relogios", logoUrl: "https://picsum.photos/seed/timelogo/200/200", rating: 5, status: 'online', description: "Relógios de luxo e colecionáveis.", likes: 18000, followers: 35000, productCount: 80 },
-  { id: 14, name: "Elegance Hub", nicheSlug: "esporte-fino", logoUrl: "https://picsum.photos/seed/elegancelogo/200/200", rating: 4, status: 'offline', description: "Peças de esporte fino para um visual impecável.", likes: 7500, followers: 12000, productCount: 90 },
-
 ];
 
 export const products: Product[] = [
@@ -152,7 +151,7 @@ export const products: Product[] = [
   { id: 18, supplierId: 8, name: 'Cyber Ring', category: 'Acessórios', price: 450.0, imageUrl: 'https://picsum.photos/seed/cyberring/400/300', imageHint: 'smart ring', isPromo: false, rating: 5 },
   { id: 22, supplierId: 12, name: 'Sneaker "Ghost"', category: 'Calçados', price: 1200.0, imageUrl: 'https://picsum.photos/seed/ghostsneaker/400/300', imageHint: 'white sneakers', isPromo: true, rating: 5 },
   { id: 23, supplierId: 13, name: 'Relógio "Quantum"', category: 'Relógios', price: 3500.0, imageUrl: 'https://picsum.photos/seed/quantumwatch/400/300', imageHint: 'luxury watch', isPromo: false, rating: 5 },
-  { id: 24, supplierId: 14, name: 'Blazer de Linho Tech', category: 'Esporte Fino', price: 899.90, imageUrl: 'https://picsum.photos/seed/blazer/400/300', imageHint: 'linen blazer', isPromo: false, rating: 5 },
+  { id: 24, supplierId: 2, name: 'Blazer de Linho Tech', category: 'Esporte Fino', price: 899.90, imageUrl: 'https://picsum.photos/seed/blazer/400/300', imageHint: 'linen blazer', isPromo: false, rating: 5 },
 ];
 
 
@@ -257,22 +256,57 @@ export const courses: Course[] = [
 
 export const showcaseSlides = [
     {
-      src: 'https://i.imgur.com/HlTsiin.png',
-      alt: 'Black Shoppe Showcase',
-      title: 'BLACK SHOPPE',
-      description:
-        'A Black Shoppe é a sua loja online definitiva, capturando em tempo real todos os produtos dos maiores centros de comercialização de atacado e varejo. É por isso que você encontra os preços mais baratos do mercado, sem precisar mais ir ao feirão do rolo. Encontrar agora é tudo no seu telefone!',
+      src: 'https://i.imgur.com/3wN61si.png',
+      alt: 'Marketplace Black Shoppe',
+      title: 'MARKETPLACE BLACK SHOPPE',
+      description: 'O maior ecossistema de atacado e varejo do Brasil. Tenha acesso às promoções dos maiores centros comerciais na palma da sua mão.',
       textPosition: 'left' as const,
     },
     {
-      src: 'https://i.imgur.com/8cc9e42.png',
-      alt: 'Lançamento de Pod',
-      title: 'POD LANÇAMENTO',
-      description:
-        'Confira o novo pod que está destruindo a concorrência no mercado.',
+      src: 'https://i.imgur.com/PG0WjOy.png',
+      alt: 'Novo Pod e Fone',
+      title: 'NOVO POD + FONE',
+      description: 'Um sucesso de vendas com preço de revenda altamente lucrativo. Aproveite esta onda na BLACK SHOPPE!',
+      textPosition: 'right' as const,
+    },
+    {
+      src: 'https://i.imgur.com/QRNCXNb.jpeg',
+      alt: 'Conjunto Crochê Old Money',
+      title: 'CONJUNTO CROCHÊ OLD MONEY',
+      description: 'Traga a tendência de moda que virou febre para sua loja e surpreenda seus clientes.',
       textPosition: 'center' as const,
     },
+    {
+      src: 'https://i.imgur.com/jhF05sw.png', // Placeholder para o vídeo
+      alt: 'Relógios de Luxo',
+      title: 'RELÓGIOS DE LUXO IMPORTADOS',
+      description: 'Peças exclusivas com valores incríveis chegaram neste update. Confira a área de relógios!',
+      textPosition: 'left' as const,
+    },
+    {
+      src: 'https://i.imgur.com/AvWFt4J.png',
+      alt: 'Tênis BMW + Puma',
+      title: 'NOVO TÊNIS BMW + PUMA',
+      description: 'Parcerias de tempo limitado chegaram no Update 2.0. Explore agora os fornecedores de calçados.',
+      textPosition: 'right' as const,
+    },
+    {
+      src: 'https://i.imgur.com/132EXBQ.jpeg',
+      alt: 'Promoção Camisas de Time Tailandesas',
+      title: 'MEGA PROMO: CAMISAS TAILANDESAS',
+      description: 'Qualidade máxima a R$35 no atacado. Revenda por mais de R$100 e domine a concorrência.',
+      textPosition: 'center' as const,
+    },
+    {
+      src: 'https://i.imgur.com/OmOnohs.jpeg',
+      alt: 'Promoção Perfumes Miniatura',
+      title: 'PROMO: PERFUMES MINIATURA',
+      description: 'Originais das marcas mais famosas por apenas R$13 no atacado. Sucesso garantido na Black Shoppe!',
+      textPosition: 'left' as const,
+    },
   ];
-
+  
 // Removido para limpeza, já que os tipos de chat foram movidos para chat-data.ts
 // export type { User, Message };
+
+    
