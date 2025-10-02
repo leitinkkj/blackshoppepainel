@@ -21,6 +21,7 @@ import { Loader2, Menu } from 'lucide-react';
 import { GainsNotificationsPanel } from '@/components/launcher/GainsNotificationsPanel';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
+import { NavigationMenuMobile } from '@/components/launcher/NavigationMenuMobile';
 
 const FrenteirosGrid = React.lazy(() => 
   import('@/components/launcher/FrenteirosGrid').then(module => ({ default: module.FrenteirosGrid }))
@@ -58,9 +59,9 @@ export default function LauncherPage() {
                 <Menu className="w-6 h-6 text-foreground" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="p-0 w-[84px] bg-card/80 border-r border-border">
+            <SheetContent side="left" className="p-0 w-[280px] bg-card/95 border-r border-border backdrop-blur-md">
               <SheetTitle className="sr-only">Navegação Principal</SheetTitle>
-              <Sidebar />
+              <NavigationMenuMobile onLinkClick={() => setSidebarOpen(false)} />
             </SheetContent>
           </Sheet>
           <TopBar />
@@ -91,11 +92,11 @@ export default function LauncherPage() {
               </Suspense>
             )}
           </div>
-          <div className="h-[360px]">
-            <MemoizedChatPanel />
-          </div>
           <div className="mb-5">
             <MemoizedNetflixAulas />
+          </div>
+           <div className="h-[360px]">
+            <MemoizedChatPanel />
           </div>
         </main>
       </div>
