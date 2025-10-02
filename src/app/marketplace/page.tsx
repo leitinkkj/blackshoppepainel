@@ -32,9 +32,12 @@ const categoryImages = niches
     title: niche.name,
     slug: niche.slug,
     imageUrl: niche.imageUrl!,
-    size: (index < 4) ? "large" as const : "small" as const, 
+    size: ["pods-cigarros-eletronicos", "street-wear", "perfumes", "acessorios"].includes(niche.slug) ? "large" as const : "small" as const,
     bgColor: `bg-card`
-  }));
+  }))
+  .sort((a, b) => (a.size === 'large' ? -1 : 1)) // Garante que os grandes venham primeiro
+  .slice(0, 8); // Limita a 8 categorias
+
 
 const PRODUCTS_PER_PAGE = 20;
 
@@ -43,7 +46,7 @@ export default function MarketplacePage() {
     const [currentPage, setCurrentPage] = useState(1);
 
     useEffect(() => {
-      // Esta operação que usa Math.random() agora só roda no cliente.
+      // Esta operação que usa Math.random() agora só roda no cliente, após a hidratação.
       const expandedProducts = Array(3).fill(null).flatMap((_, i) => 
         products.map(p => ({ ...p, id: `${p.id}-${i}` }))
       );
