@@ -8,8 +8,15 @@ import React from 'react';
 
 export const ProductCard = React.memo(function ProductCard({ product }: { product: any }) {
   const { name, price, imageUrl, imageHint, isPromo, rating } = product;
+  const whatsappUrl = "https://api.whatsapp.com/send?phone=5567996058345";
+
   return (
-    <Link href="#" className="group relative block overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all duration-300 hover:shadow-glow hover:border-primary/50">
+    <a 
+      href={whatsappUrl} 
+      target="_blank" 
+      rel="noopener noreferrer"
+      className="group relative block overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all duration-300 hover:shadow-glow hover:border-primary/50"
+    >
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image
           src={imageUrl}
@@ -37,6 +44,6 @@ export const ProductCard = React.memo(function ProductCard({ product }: { produc
           Ver Produto
         </Button>
       </div>
-    </Link>
+    </a>
   );
 });
