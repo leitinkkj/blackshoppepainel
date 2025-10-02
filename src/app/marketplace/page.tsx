@@ -80,19 +80,6 @@ export default function MarketplacePage() {
             <CategoryGrid categories={categoryImages} />
         </section>
 
-        {/* Novidades Section */}
-        <section className="px-4 md:px-8 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-            <div className="text-center mb-6">
-                 <h2 className="text-4xl sm:text-5xl md:text-7xl font-headline font-bold uppercase neon-orange-text">
-                    NOVIDADES
-                </h2>
-            </div>
-            <div className="relative aspect-video w-full rounded-2xl overflow-hidden border-2 border-primary/30 shadow-[0_0_30px_hsl(var(--primary)/0.4)]">
-                <ImageCarousel slides={showcaseSlides} />
-            </div>
-        </section>
-
-
         {/* Todos os Produtos */}
         <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '600ms' }}>
             <div className="px-4 md:px-8">
