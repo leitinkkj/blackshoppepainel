@@ -121,7 +121,11 @@
     "realme_60x": "https://i.imgur.com/cJP2Gz9.jpeg",
     "realme_c61": "https://i.imgur.com/cXU4HFX.jpeg",
     "realme_c71": "https://i.imgur.com/jBHXvdW.png",
-    "realme_c75x": "https://i.imgur.com/fakCDtx.png"
+    "realme_c75x": "https://i.imgur.com/fakCDtx.png",
+    "macbook_air_m2": "https://picsum.photos/seed/macbook1/400/300",
+    "macbook_pro_m3": "https://picsum.photos/seed/macbook2/400/300",
+    "scooter_x1": "https://picsum.photos/seed/scooter1/400/300",
+    "scooter_pro": "https://picsum.photos/seed/scooter2/400/300"
   },
   "courses": {
     "vip_1": "https://picsum.photos/seed/vip1/600/400",
@@ -295,3 +299,5 @@
     "notification_10": "https://picsum.photos/seed/n10/40"
   }
 }
+
+    

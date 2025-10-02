@@ -6,20 +6,22 @@ import { products as allProducts } from '@/lib/placeholder-data';
 import React from 'react';
 
 const productSections = [
-  { title: "Redmi Xiaomi", category: "Redmi Xiaomi" },
-  { title: "Honor", category: "Honor" },
-  { title: "Motorola", category: "Motorola" },
-  { title: "Robôs Xiaomi", category: "Robos Xiomi" },
-  { title: "Linha OPPO", category: "Linha Oppo" },
+  { title: "Celulares Xiaomi", category: "Celulares Xiaomi" },
+  { title: "Celulares Honor", category: "Celulares Honor" },
+  { title: "Celulares Motorola", category: "Celulares Motorola" },
+  { title: "Celulares OPPO", category: "Celulares OPPO" },
+  { title: "Celulares Samsung", category: "Celulares Samsung" },
+  { title: "Celulares Realme", category: "Celulares Realme" },
+  { title: "iPhones", category: "iPhones" },
+  { title: "iPads", category: "iPads" },
+  { title: "MacBooks", category: "MacBooks" },
+  { title: "Apple Watches", category: "Apple Watches" },
+  { title: "Tablets Samsung", category: "Tablets Samsung" },
+  { title: "Tablets Xiaomi", category: "Tablets Xiaomi" },
+  { title: "Robôs Aspiradores", category: "Robôs Aspiradores" },
   { title: "Caixas de Som", category: "Caixas de Som" },
   { title: "Video Games", category: "Video Games" },
-  { title: "Apple Watches", category: "Apple watchs" },
-  { title: "Tablets Samsung", category: "Tablets Samsung" },
-  { title: "Tablets Xiaomi", category: "Tabletes xiomi" },
-  { title: "iPad", category: "Ipad" },
-  { title: "iPhones Lacrados", category: "Iphones lacrados" },
-  { title: "Samsungs", category: "Samsungs" },
-  { title: "Realme", category: "Realms" },
+  { title: "Patinetes Elétricos", category: "Patinetes Elétricos" },
 ];
 
 export function ElectronicsPageLayout() {
@@ -39,3 +41,5 @@ export function ElectronicsPageLayout() {
     </div>
   );
 }
+
+    
