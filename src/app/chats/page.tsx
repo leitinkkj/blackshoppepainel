@@ -115,7 +115,7 @@ export default function ChatsPage() {
       return (
         <div className="flex h-screen w-full flex-col bg-transparent text-foreground overflow-hidden">
           <AppHeader />
-          <main className="flex flex-1 overflow-hidden">
+          <div className="flex flex-1 overflow-hidden">
               {showChatList ? (
                 <div className="w-full flex flex-col border-r bg-muted/20">
                     <div className="p-4">
@@ -252,7 +252,7 @@ export default function ChatsPage() {
                   )}
               </div>
             )}
-          </main>
+          </div>
         </div>
       )
   }

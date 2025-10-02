@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -37,36 +38,8 @@ const MageMascotAnimation = () => (
             style={{ '--gradient-color': 'hsl(var(--primary) / 0.2)' } as React.CSSProperties}
         />
         
-        {/* Platform */}
-        <div className="absolute bottom-[20%] left-1/2 -translate-x-1/2 w-3/4 h-1/2 perspective-[500px]">
-            <div className="w-full h-full rounded-[50%] bg-primary/20" style={{ boxShadow: '0 0 40px hsl(var(--primary)/0.6)' }} />
-        </div>
-
-        {/* Particles */}
-        <div className="absolute inset-0 overflow-hidden">
-            {[...Array(30)].map((_, i) => {
-                const duration = Math.random() * 5 + 3; // 3 to 8 seconds
-                const delay = Math.random() * duration;
-                const left = `${Math.random() * 100}%`;
-                const size = Math.random() * 3 + 1;
-                return (
-                    <div 
-                        key={i}
-                        className="absolute bottom-0 rounded-full bg-primary"
-                        style={{
-                            width: `${size}px`,
-                            height: `${size}px`,
-                            left: left,
-                            animation: `particle-rise ${duration}s linear ${delay}s infinite`,
-                            boxShadow: '0 0 8px hsl(var(--primary))',
-                        }}
-                    />
-                );
-            })}
-        </div>
-
         {/* Mascot */}
-        <div className="relative z-10 w-48 h-48 animate-mascot-float">
+        <div className="relative z-10 w-48 h-48">
             <Image 
                 src={placeholderImages.mascot.mage}
                 alt="Mascote Mago da Black Shoppe"
@@ -75,12 +48,6 @@ const MageMascotAnimation = () => (
             />
         </div>
         
-        {/* Floating Icons */}
-        <Gem className="w-8 h-8 text-primary absolute top-[15%] left-[20%] drop-shadow-glow" />
-        <Ticket className="w-8 h-8 text-primary absolute top-[25%] right-[18%] drop-shadow-glow" />
-        <Flame className="w-8 h-8 text-primary absolute bottom-[30%] left-[25%] drop-shadow-glow" />
-        <Package className="w-8 h-8 text-primary absolute bottom-[40%] right-[22%] drop-shadow-glow" />
-
         <h2 className="relative z-10 text-2xl font-headline font-bold text-white soft-glow mt-4">Aguardando seu comando...</h2>
         <p className="relative z-10 text-muted-foreground max-w-md">
             Selecione um nicho e inicie a busca pelas melhores oportunidades.

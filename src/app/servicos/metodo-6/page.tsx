@@ -1,3 +1,4 @@
+
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -6,7 +7,7 @@ import Image from 'next/image';
 import placeholderImages from '@/app/lib/placeholder-images.json';
 
 const ModuleCard = ({ number, title, description, progress, isLocked, mascotPose }: { number: number, title: string, description: string, progress: number, isLocked: boolean, mascotPose?: string }) => (
-    <div className="glassmorphism rounded-xl border border-white/10 w-80 flex-shrink-0 p-6 flex flex-col relative overflow-hidden transition-all duration-300 hover:border-primary/50 hover:-translate-y-1">
+    <div className="glassmorphism rounded-xl border border-white/10 w-full sm:w-80 flex-shrink-0 p-6 flex flex-col relative overflow-hidden transition-all duration-300 hover:border-primary/50 hover:-translate-y-1">
         {mascotPose && (
             <div className="absolute -top-8 -right-8 opacity-80 group-hover:opacity-100 transition-opacity">
                 <Image 
@@ -35,8 +36,8 @@ export default function Metodo6Page() {
   return (
       <div className="min-h-screen bg-transparent text-foreground flex flex-col">
         <AppHeader />
-        <main className="flex-1 flex flex-col items-center justify-center text-center p-8 overflow-y-auto">
-            <div className="relative mb-6 animate-fade-in-up">
+        <main className="flex-1 flex flex-col items-center justify-center text-center p-4 sm:p-8 overflow-y-auto">
+            <div className="relative mb-6">
                 <Image 
                     src={placeholderImages.mascot.mentor}
                     alt="Mascote Black Shoppe Mentor"
@@ -52,7 +53,7 @@ export default function Metodo6Page() {
             </p>
 
             <div className="w-full flex justify-center">
-                <div className="flex gap-8 pb-4 overflow-x-auto scrollbar-hide">
+                <div className="flex flex-col sm:flex-row gap-8 pb-4 overflow-x-auto sm:overflow-x-visible scrollbar-hide">
                     <ModuleCard number={1} title="Encontrando Fornecedores Lucrativos" description="Identifique fornecedores confiáveis e avalie margens de lucro usando buscadores e ferramentas online." progress={0} isLocked={true} mascotPose={placeholderImages.mascot.celebrating} />
                     <ModuleCard number={2} title="Automatizando Pesquisas com IAs" description="Use IAs para analisar tendências, criar alertas e rastrear preços, otimizando seu tempo." progress={0} isLocked={true} />
                     <ModuleCard number={3} title="Alavancando Estoque e Vendas" description="Precificação inteligente, planejamento de estoque baseado em dados e logística eficiente." progress={0} isLocked={true} />

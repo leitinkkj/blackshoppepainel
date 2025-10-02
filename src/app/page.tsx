@@ -31,6 +31,7 @@ const MemoizedFeaturedCarousel = React.memo(FeaturedCarousel);
 const MemoizedWhatsappGroupsCard = React.memo(WhatsappGroupsCard);
 const MemoizedCharacterCarousel = React.memo(CharacterCarousel);
 const MemoizedNetflixAulas = React.memo(NetflixAulas);
+const MemoizedChatPanel = React.memo(ChatPanel);
 
 
 export default function LauncherPage() {
@@ -91,7 +92,7 @@ export default function LauncherPage() {
             )}
           </div>
           <div className="h-[360px]">
-            <ChatPanel />
+            <MemoizedChatPanel />
           </div>
           <div className="mb-5">
             <MemoizedNetflixAulas />
@@ -121,7 +122,7 @@ export default function LauncherPage() {
               </PanelResizeHandle>
               <Panel defaultSize={25} minSize={20} className="overflow-hidden">
                  <div className="h-full">
-                  <ChatPanel />
+                  <MemoizedChatPanel />
                 </div>
               </Panel>
             </PanelGroup>

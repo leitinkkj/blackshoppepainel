@@ -35,7 +35,7 @@ export const FornecedorCard = React.memo(function FornecedorCard({ fornecedor, i
             href={fornecedor.link} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="group relative w-full aspect-[4/5] rounded-xl glassmorphism border border-white/10 overflow-hidden transition-all duration-500 hover:border-primary/50 hover:shadow-2xl hover:shadow-blue-500/20 hover:-translate-y-2"
+            className="group relative w-full aspect-[4/5] rounded-xl glassmorphism border border-white/10 overflow-hidden transition-all duration-500 hover:border-primary/50 hover:shadow-2xl hover:shadow-blue-500/20 hover:-translate-y-1"
         >
             
             {/* Holographic background effect */}
@@ -58,16 +58,16 @@ export const FornecedorCard = React.memo(function FornecedorCard({ fornecedor, i
                             height={80}
                             className="rounded-full w-16 h-16 sm:w-20 sm:h-20"
                         />
-                        <div className={cn(
-                            "absolute -inset-1 rounded-full border-2 animate-pulse-slow",
-                            isOnline ? 'border-green-400' : 'border-gray-500'
+                         <div className={cn(
+                            "absolute -inset-1 rounded-full border-2",
+                            isOnline ? 'border-green-400 animate-pulse' : 'border-gray-500'
                         )} />
                     </div>
 
-                    <h3 className="font-headline text-base sm:text-lg font-bold text-white truncate w-full group-hover:text-blue-300 transition-colors scan-line-text">{fornecedor.nome}</h3>
+                    <h3 data-text={fornecedor.nome} className="font-headline text-base sm:text-lg font-bold text-white truncate w-full group-hover:text-blue-300 transition-colors scan-line-text">{fornecedor.nome}</h3>
                 </div>
 
-                <Button size="sm" className="w-full font-bold bg-green-500/90 text-white hover:bg-green-500 animate-glow-green shadow-[0_0_15px_#00ff8890] mt-4 text-xs sm:text-sm h-9 sm:h-10">
+                <Button size="sm" className="w-full font-bold bg-green-500/90 text-white hover:bg-green-500 shadow-[0_0_15px_#00ff8890] mt-4 text-xs sm:text-sm h-9 sm:h-10">
                     <WhatsappIcon className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
                     WhatsApp
                 </Button>

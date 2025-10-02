@@ -1,3 +1,4 @@
+
 'use client';
 
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
@@ -9,8 +10,7 @@ import placeholderImages from '@/app/lib/placeholder-images.json';
 
 const FeatureCard = ({ icon: Icon, title, description, delay, tag }: { icon: React.ElementType, title: string, description: string, delay: number, tag?: string }) => (
     <div 
-        className="relative group glassmorphism p-6 rounded-2xl border border-white/10 flex flex-col items-center text-center animate-fade-in-up h-full transition-all duration-300 hover:border-primary/50 hover:shadow-primary/20 hover:shadow-2xl"
-        style={{ animationDelay: `${delay}ms`}}
+        className="relative group glassmorphism p-6 rounded-2xl border border-white/10 flex flex-col items-center text-center h-full transition-all duration-300 hover:border-primary/50 hover:shadow-primary/20 hover:shadow-2xl"
     >
         {tag && (
             <div className="absolute -top-3 right-3 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-full shadow-lg neon-orange-box-shadow">
@@ -63,7 +63,7 @@ export default function SalaVipPage() {
         </div>
 
         <div className="relative z-10 flex flex-col items-center text-center w-full max-w-7xl">
-            <div className="relative mb-8 animate-fade-in-up flex flex-col items-center">
+            <div className="relative mb-8 flex flex-col items-center">
                 <div className="relative w-64 h-64 md:w-[448px] md:h-[448px]">
                      <Image 
                         src={placeholderImages.mascot.vip}
@@ -74,14 +74,12 @@ export default function SalaVipPage() {
                 </div>
                
                 <h1 
-                    className="-mt-16 md:-mt-32 text-5xl md:text-8xl font-headline font-bold uppercase text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500 animate-fade-in-up"
-                    style={{ animationDelay: '100ms'}}
+                    className="-mt-16 md:-mt-32 text-5xl md:text-8xl font-headline font-bold uppercase text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500"
                 >
                     SALA VIP
                 </h1>
                  <p 
-                    className="text-muted-foreground mt-2 max-w-3xl text-base md:text-xl animate-fade-in-up"
-                    style={{ animationDelay: '200ms'}}
+                    className="text-muted-foreground mt-2 max-w-3xl text-base md:text-xl"
                 >
                     Onde os negócios acontecem em outro nível. Tenha acesso exclusivo às ferramentas, contatos e estratégias mais poderosas da Black Shoppe.
                 </p>
@@ -112,7 +110,7 @@ export default function SalaVipPage() {
                 />
             </div>
             
-            <div className="w-full space-y-16 animate-fade-in-up" style={{ animationDelay: '700ms' }}>
+            <div className="w-full space-y-16">
                  {/* Aulas Exclusivas */}
                 <div className="text-center">
                     <h2 className="text-3xl md:text-4xl font-headline font-bold text-white uppercase soft-glow">Aulas <span className="neon-orange-text">Exclusivas</span></h2>
@@ -133,7 +131,7 @@ export default function SalaVipPage() {
                         <FeatureCard icon={Zap} title="Grupos de Nicho" description="Conexões focadas em áreas específicas como eletrônicos, moda e mais." delay={100} />
                     </div>
                     <div className="relative group">
-                        <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-amber-500 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+                        <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-amber-500 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
                         <div className="relative aspect-video rounded-2xl overflow-hidden glassmorphism p-4 flex items-center justify-center border border-primary/30 shadow-lg">
                              <Image src={placeholderImages.backgrounds.ofertaEspecial} alt="Oferta Especial" fill className="object-cover opacity-10 group-hover:opacity-20 transition-opacity" />
                              <div className="relative text-center">
@@ -146,7 +144,7 @@ export default function SalaVipPage() {
                 </div>
             </div>
 
-            <div className="mt-24 animate-fade-in-up" style={{ animationDelay: '900ms' }}>
+            <div className="mt-24">
                  <Button 
                     size="lg" 
                     disabled
