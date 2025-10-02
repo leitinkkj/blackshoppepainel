@@ -48,7 +48,7 @@ export const iconMap = {
   Pickaxe,
 };
 
-type Niche = {
+export type Niche = {
   name: string;
   slug: string;
   iconName: keyof typeof iconMap;
@@ -58,7 +58,7 @@ type Niche = {
   isPromo?: boolean;
 };
 
-type Supplier = {
+export type Supplier = {
   id: number;
   name: string;
   nicheSlug: string;
@@ -71,7 +71,7 @@ type Supplier = {
   productCount: number;
 };
 
-type Product = {
+export type Product = {
   id: number;
   supplierId: number;
   name: string;
@@ -83,7 +83,7 @@ type Product = {
   rating: number;
 };
 
-type Course = {
+export type Course = {
     id: string;
     title: string;
     slug: string;
@@ -110,7 +110,6 @@ export const niches: Niche[] = [
     { name: "Acessórios", slug: "acessorios", iconName: 'Watch', description: "Complete seu estilo com acessórios únicos.", imageUrl: "https://i.imgur.com/coOsyuI.png" },
     { name: "Moda", slug: "moda", iconName: 'Shirt', description: "As últimas tendências do mundo fashion.", isHot: true },
     { name: "Beleza", slug: "beleza", iconName: 'Gem', description: "Cosméticos e produtos para realçar sua beleza." },
-    { name: "Esporte Fino", slug: "esporte-fino", iconName: 'Shirt', description: "Roupas elegantes para ocasiões especiais.", imageUrl: "https://i.imgur.com/whCFBbu.png" },
     { name: "Eletrônicos", slug: "eletronicos", iconName: 'Laptop', description: "Tecnologia de ponta para o seu dia a dia.", imageUrl: "https://i.imgur.com/bpLhL0u.png", isPromo: true },
     { name: "Calçados", slug: "calcados", iconName: 'Footprints', description: "Os melhores calçados para todos os estilos e ocasiões.", imageUrl: "https://i.imgur.com/xSbJSx8.png" },
     { name: "Relógios", slug: "relogios", iconName: 'Watch', description: "Precisão e estilo no seu pulso.", imageUrl: "https://i.imgur.com/jhF05sw.png" },
@@ -274,3 +273,6 @@ export const showcaseSlides = [
       textPosition: 'center' as const,
     },
   ];
+
+// Removido para limpeza, já que os tipos de chat foram movidos para chat-data.ts
+// export type { User, Message };
