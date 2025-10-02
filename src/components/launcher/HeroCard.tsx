@@ -3,12 +3,13 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Play } from 'lucide-react';
 import Link from 'next/link';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 export function HeroCard() {
   return (
     <div className="relative aspect-[840/360] w-full h-full min-h-[360px] rounded-xl bg-card border border-border shadow-default overflow-hidden group animate-fade-in-up hero-card-container">
       <Image
-        src="https://i.imgur.com/HlTsiin.png"
+        src={placeholderImages.backgrounds.hero}
         alt="Black Shoppe Hero"
         fill
         className="object-cover transition-transform duration-slow ease-in-out group-hover:scale-105"

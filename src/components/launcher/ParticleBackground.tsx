@@ -2,7 +2,7 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 
-const SHAPE_COUNT = 200; // Aumentado para 200 para um fundo "poluído"
+const SHAPE_COUNT = 50; 
 
 type Shape = {
   id: number;
@@ -15,12 +15,12 @@ const generateShapes = (): Shape[] => {
   const colors = ['bg-primary', 'bg-black'];
 
   for (let i = 0; i < SHAPE_COUNT; i++) {
-    const size = Math.random() * 40 + 10; // 10px to 50px
-    const duration = Math.random() * 30 + 20; // 20s to 50s
+    const size = Math.random() * 20 + 5; 
+    const duration = Math.random() * 40 + 30; 
     const delay = Math.random() * -duration;
     const top = `${Math.random() * 100}%`;
     const left = `${Math.random() * 100}%`;
-    const opacity = Math.random() * 0.2 + 0.1; // 0.1 to 0.3
+    const opacity = Math.random() * 0.1 + 0.05; 
     
     const shapeType = Math.random();
     let shapeClass = 'absolute';
@@ -47,7 +47,6 @@ const generateShapes = (): Shape[] => {
       style.height = '0';
       style.borderLeft = `${size / 2}px solid transparent`;
       style.borderRight = `${size / 2}px solid transparent`;
-      // Usando CSS variable para a cor da borda para funcionar com o gradiente
       const isOrange = Math.random() > 0.5;
       style.borderBottom = `${size}px solid ${isOrange ? 'hsl(var(--primary))' : 'hsl(var(--bk-panel))'}`;
     }
@@ -65,36 +64,24 @@ export const ParticleBackground = () => {
     const [shapes, setShapes] = useState<Shape[]>([]);
 
     useEffect(() => {
-        // Gerar as formas apenas no cliente, após a hidratação.
+        // Generate shapes only on the client, after hydration.
         setShapes(generateShapes());
     }, []);
 
   return (
-    <div className="fixed inset-0 z-0 overflow-hidden bg-black">
+    <div className="fixed inset-0 z-0 overflow-hidden bg-black pointer-events-none">
        <div 
         className="absolute inset-0"
         style={{
-          background: 'radial-gradient(ellipse at center, hsl(var(--background)) 30%, hsl(var(--primary) / 0.3) 100%)',
+          background: 'radial-gradient(ellipse at center, hsl(var(--background)) 30%, hsl(var(--primary) / 0.1) 100%)',
           opacity: 0.5
         }}
        />
       <style>{`
         @keyframes particle-orbit {
-          0% {
-            transform: translate(0, 0) rotate(0deg) scale(1);
-          }
-          25% {
-            transform: translate(-15vw, 20vh) rotate(90deg) scale(0.8);
-          }
-          50% {
-            transform: translate(10vw, -15vh) rotate(180deg) scale(1.2);
-          }
-          75% {
-            transform: translate(5vw, 10vh) rotate(270deg) scale(0.9);
-          }
-          100% {
-            transform: translate(0, 0) rotate(360deg) scale(1);
-          }
+          0% { transform: translate(0, 0); }
+          50% { transform: translate(5vw, -10vh); }
+          100% { transform: translate(0, 0); }
         }
       `}</style>
       {shapes.map((shape) => (

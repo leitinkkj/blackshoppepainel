@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { CheckCircle, Lock, PlayCircle } from 'lucide-react';
 import Image from 'next/image';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 const ModuleCard = ({ number, title, description, progress, isLocked, mascotPose }: { number: number, title: string, description: string, progress: number, isLocked: boolean, mascotPose?: string }) => (
     <div className="glassmorphism rounded-xl border border-white/10 w-80 flex-shrink-0 p-6 flex flex-col relative overflow-hidden transition-all duration-300 hover:border-primary/50 hover:-translate-y-1">
@@ -37,7 +38,7 @@ export default function Metodo6Page() {
         <main className="flex-1 flex flex-col items-center justify-center text-center p-8 overflow-y-auto">
             <div className="relative mb-6 animate-fade-in-up">
                 <Image 
-                    src="https://i.imgur.com/InDTaCa.png"
+                    src={placeholderImages.mascot.mentor}
                     alt="Mascote Black Shoppe Mentor"
                     width={120}
                     height={120}
@@ -52,7 +53,7 @@ export default function Metodo6Page() {
 
             <div className="w-full flex justify-center">
                 <div className="flex gap-8 pb-4 overflow-x-auto scrollbar-hide">
-                    <ModuleCard number={1} title="Encontrando Fornecedores Lucrativos" description="Identifique fornecedores confiáveis e avalie margens de lucro usando buscadores e ferramentas online." progress={0} isLocked={true} mascotPose="https://i.imgur.com/6SPCgVK.png" />
+                    <ModuleCard number={1} title="Encontrando Fornecedores Lucrativos" description="Identifique fornecedores confiáveis e avalie margens de lucro usando buscadores e ferramentas online." progress={0} isLocked={true} mascotPose={placeholderImages.mascot.celebrating} />
                     <ModuleCard number={2} title="Automatizando Pesquisas com IAs" description="Use IAs para analisar tendências, criar alertas e rastrear preços, otimizando seu tempo." progress={0} isLocked={true} />
                     <ModuleCard number={3} title="Alavancando Estoque e Vendas" description="Precificação inteligente, planejamento de estoque baseado em dados e logística eficiente." progress={0} isLocked={true} />
                     <ModuleCard number={4} title="Estratégias Avançadas de Venda" description="Cadastre produtos em marketplaces, acelere vendas com tráfego pago e use as redes sociais a seu favor." progress={0} isLocked={true} mascotPose="https://i.imgur.com/ivbGYOh.png" />

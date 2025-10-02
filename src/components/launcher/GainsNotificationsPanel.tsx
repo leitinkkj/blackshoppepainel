@@ -7,6 +7,7 @@ import { Flame, Gem } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { notifications as allNotifications, type Notification as MinerNotification } from '@/lib/minerador-data';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 const NotificationCard = ({ notification }: { notification: MinerNotification }) => {
   const isHighlight = notification.type === 'highlight';
@@ -62,7 +63,7 @@ export function GainsNotificationsPanel() {
     <div 
       className="relative w-full h-[360px] rounded-xl flex flex-col border border-border"
       style={{
-          backgroundImage: 'url(https://i.imgur.com/1uCrs2M.png)',
+          backgroundImage: `url(${placeholderImages.backgrounds.launcherWidgets})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
       }}
@@ -86,5 +87,3 @@ export function GainsNotificationsPanel() {
     </div>
   );
 }
-
-

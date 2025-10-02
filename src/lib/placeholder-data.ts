@@ -1,4 +1,5 @@
 
+import placeholderImages from '@/app/lib/placeholder-images.json';
 import {
   Shirt,
   Gem,
@@ -105,15 +106,15 @@ export type Course = {
 };
 
 export const niches: Niche[] = [
-    { name: "Street Wear", slug: "street-wear", iconName: 'Shirt', description: "O estilo urbano que domina as ruas.", isHot: true, imageUrl: "https://i.imgur.com/K6TKg6o.png" },
-    { name: "Perfumes", slug: "perfumes", iconName: 'SprayCan', description: "Fragrâncias que marcam momentos.", imageUrl: "https://i.imgur.com/zaRiMjv.png" },
+    { name: "Street Wear", slug: "street-wear", iconName: 'Shirt', description: "O estilo urbano que domina as ruas.", isHot: true, imageUrl: placeholderImages.community.hot_new_1 },
+    { name: "Perfumes", slug: "perfumes", iconName: 'SprayCan', description: "Fragrâncias que marcam momentos.", imageUrl: placeholderImages.community.hot_new_2 },
     { name: "Pods e Vapes", slug: "pods-cigarros-eletronicos", iconName: 'Wind', description: "A maior variedade de pods e vapes do mercado.", imageUrl: "https://i.imgur.com/qQ7jKyA.png", isHot: true },
     { name: "Acessórios", slug: "acessorios", iconName: 'Watch', description: "Complete seu estilo com acessórios únicos.", imageUrl: "https://i.imgur.com/coOsyuI.png" },
     { name: "Moda", slug: "moda", iconName: 'Shirt', description: "As últimas tendências do mundo fashion.", isHot: true },
     { name: "Beleza", slug: "beleza", iconName: 'Gem', description: "Cosméticos e produtos para realçar sua beleza." },
-    { name: "Eletrônicos", slug: "eletronicos", iconName: 'Laptop', description: "Tecnologia de ponta para o seu dia a dia.", imageUrl: "https://i.imgur.com/bpLhL0u.png", isPromo: true },
+    { name: "Eletrônicos", slug: "eletronicos", iconName: 'Laptop', description: "Tecnologia de ponta para o seu dia a dia.", imageUrl: placeholderImages.backgrounds.ofertaEspecial, isPromo: true },
     { name: "Calçados", slug: "calcados", iconName: 'Footprints', description: "Os melhores calçados para todos os estilos e ocasiões.", imageUrl: "https://i.imgur.com/xSbJSx8.png" },
-    { name: "Relógios", slug: "relogios", iconName: 'Watch', description: "Precisão e estilo no seu pulso.", imageUrl: "https://i.imgur.com/jhF05sw.png" },
+    { name: "Relógios", slug: "relogios", iconName: 'Watch', description: "Precisão e estilo no seu pulso.", imageUrl: placeholderImages.courses.vip_3 },
     { name: "Automotivo", slug: "automotivo", iconName: 'Car', description: "Peças e acessórios para seu veículo." },
     { name: "Games", slug: "games", iconName: 'Gamepad2', description: "Consoles, jogos e acessórios para gamers." },
     { name: "Casa e Decoração", slug: "casa-decoracao", iconName: 'Home', description: "Tudo para deixar sua casa mais bonita e aconchegante." },
@@ -200,7 +201,6 @@ export const products: Product[] = [
   { id: "honor-x7c-256", supplierId: 3, name: 'Honor X7C 256', category: 'Eletrônicos', price: 930.00, imageUrl: 'https://i.imgur.com/m7AMTav.jpeg', imageHint: 'smartphone', isPromo: false, rating: 4.5 },
   { id: "honor-magic-7-lite", supplierId: 3, name: 'Honor Magic 7 Lite 512/12', category: 'Eletrônicos', price: 1889.00, imageUrl: 'https://i.imgur.com/i5EpJIx.png', imageHint: 'smartphone', isPromo: false, rating: 4.5 },
   { id: "moto-e15-64", supplierId: 3, name: 'Moto E15 64', category: 'Eletrônicos', price: 498.00, imageUrl: 'https://i.imgur.com/mWcu7A5.jpeg', imageHint: 'smartphone', isPromo: false, rating: 4.5 },
-  { id: "moto-g05-128", supplierId: 3, name: 'Moto G05 128', category: 'Eletrônicos', price: 574.00, imageUrl: 'https://i.imgur.com/HRsnfmX.jpeg', imageHint: 'smartphone', isPromo: false, rating: 4.5 },
   { id: "moto-g15-power", supplierId: 3, name: 'Moto G15 Power 256/8', category: 'Eletrônicos', price: 849.00, imageUrl: 'https://i.imgur.com/HRsnfmX.jpeg', imageHint: 'smartphone', isPromo: false, rating: 4.5 },
   { id: "robo-s20-plus", supplierId: 3, name: 'Robo S20+', category: 'Eletrônicos', price: 1875.00, imageUrl: 'https://i.imgur.com/PRJP0vu.jpeg', imageHint: 'robot vacuum', isPromo: false, rating: 4.5 },
   { id: "robo-x20-pro", supplierId: 3, name: 'Robo X20 Pro', category: 'Eletrônicos', price: 2361.00, imageUrl: 'https://i.imgur.com/PAyIUG3.jpeg', imageHint: 'robot vacuum', isPromo: false, rating: 4.5 },
@@ -291,7 +291,6 @@ export const products: Product[] = [
   { id: "realme-p3-256-12", supplierId: 3, name: 'Realme P3 256/12 5G', category: 'Eletrônicos', price: 1415.38, imageUrl: 'https://i.imgur.com/uwLSimf.jpeg', imageHint: 'smartphone', isPromo: false, rating: 4.5 },
   { id: "realme-p3-512", supplierId: 3, name: 'Realme P3 512/12 5G', category: 'Eletrônicos', price: 1540.04, imageUrl: 'https://i.imgur.com/uwLSimf.jpeg', imageHint: 'smartphone', isPromo: false, rating: 4.5 },
   { id: "realme-60x-64", supplierId: 3, name: 'Realme 60X 64/3', category: 'Eletrônicos', price: 466.88, imageUrl: 'https://i.imgur.com/cJP2Gz9.jpeg', imageHint: 'smartphone', isPromo: false, rating: 4.5 },
-  { id: "realme-c61-128", supplierId: থ, name: 'Realme C61 128/4', category: 'Eletrônicos', price: 618.64, imageUrl: 'https://i.imgur.com/cXU4HFX.jpeg', imageHint: 'smartphone', isPromo: false, rating: 4.5 },
   { id: "realme-c61-256", supplierId: 3, name: 'Realme C61 256/8', category: 'Eletrônicos', price: 737.88, imageUrl: 'https://i.imgur.com/cXU4HFX.jpeg', imageHint: 'smartphone', isPromo: false, rating: 4.5 },
   { id: "realme-c71-256", supplierId: 3, name: 'Realme C71 256/8', category: 'Eletrônicos', price: 830.02, imageUrl: 'https://i.imgur.com/jBHXvdW.png', imageHint: 'smartphone', isPromo: false, rating: 4.5 },
   { id: "realme-c75x-128", supplierId: 3, name: 'Realme C75x 128/6', category: 'Eletrônicos', price: 754.14, imageUrl: 'https://i.imgur.com/fakCDtx.png', imageHint: 'smartphone', isPromo: false, rating: 4.5 },
@@ -306,7 +305,7 @@ export const courses: Course[] = [
       title: "Copywriting para Vendas",
       slug: "copywriting-para-vendas",
       description: "Aprenda técnicas de escrita persuasiva para anúncios, páginas de vendas e redes sociais que realmente convertem e vendem.",
-      thumbnail: "https://i.imgur.com/aew085y.png",
+      thumbnail: placeholderImages.courses.copywriting,
       instructor: {
         name: "Juliana Costa",
         avatar: "https://picsum.photos/seed/frenteiro2/200/200"
@@ -326,7 +325,7 @@ export const courses: Course[] = [
       title: "Tráfego Pago Inteligente",
       slug: "trafego-pago-inteligente",
       description: "Domine as estratégias de anúncios pagos no Facebook, Instagram e TikTok. Aprenda sobre segmentação, otimização de ROI e crie campanhas de sucesso.",
-      thumbnail: "https://i.imgur.com/c9hbeGF.png",
+      thumbnail: placeholderImages.courses.trafego,
       instructor: {
         name: "Carlos Silva",
         avatar: "https://picsum.photos/seed/frenteiro1/200/200"
@@ -345,7 +344,7 @@ export const courses: Course[] = [
       title: "Branding e Identidade Visual",
       slug: "branding-e-identidade-visual",
       description: "Aprenda a construir uma marca forte, desde a criação do logotipo e paleta de cores até o posicionamento no mercado.",
-      thumbnail: "https://i.imgur.com/IZx9rqa.png",
+      thumbnail: placeholderImages.courses.branding,
       instructor: {
         name: "Mariana Lima",
         avatar: "https://picsum.photos/seed/frenteiro4/200/200"
@@ -364,7 +363,7 @@ export const courses: Course[] = [
       title: "Destravando o Instagram",
       slug: "destravando-o-instagram",
       description: "Descubra estratégias para crescer organicamente, engajar sua audiência e transformar seguidores em clientes no Instagram.",
-      thumbnail: "https://i.imgur.com/rVZC7BT.png",
+      thumbnail: placeholderImages.courses.instagram,
       instructor: {
         name: "Bruno Rocha",
         avatar: "https://picsum.photos/seed/frenteiro5/200/200"
@@ -383,7 +382,7 @@ export const courses: Course[] = [
       title: "Criativos que Convertem",
       slug: "criativos-que-convertem",
       description: "Uma aula prática que ensina a criar imagens e vídeos para anúncios que geram vendas. Domine design, cores e copy visual.",
-      thumbnail: "https://i.imgur.com/iyl0dKB.png",
+      thumbnail: placeholderImages.courses.criativos,
       instructor: {
         name: "Juliana Costa",
         avatar: "https://picsum.photos/seed/frenteiro2/200/200"
@@ -422,7 +421,7 @@ export const showcaseSlides = [
       textPosition: 'center' as const,
     },
     {
-      src: 'https://i.imgur.com/jhF05sw.png', // Placeholder para o vídeo
+      src: 'https://i.imgur.com/jhF05sw.png', 
       alt: 'Relógios de Luxo',
       title: 'RELÓGIOS DE LUXO IMPORTADOS',
       description: 'Peças exclusivas com valores incríveis chegaram neste update. Confira a área de relógios!',

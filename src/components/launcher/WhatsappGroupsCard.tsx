@@ -1,6 +1,7 @@
 
 import { Button } from '@/components/ui/button';
 import { ArrowDown } from 'lucide-react';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
@@ -25,7 +26,7 @@ export function WhatsappGroupsCard() {
     <div className="relative w-full h-full rounded-xl bg-card border border-border shadow-default overflow-hidden group">
       <div 
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: 'url(https://i.imgur.com/fGMwqHz.png)' }}
+        style={{ backgroundImage: `url(${placeholderImages.backgrounds.whatsapp})` }}
       />
       <div className="absolute inset-0 bg-black/60" />
       

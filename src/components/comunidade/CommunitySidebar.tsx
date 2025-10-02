@@ -3,6 +3,7 @@ import { Package, Users, Star, User } from 'lucide-react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { fornecedores, networking, comunidades } from '@/lib/comunidade-data';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 const ContactItem = ({ name, avatar, status, info }: { name: string, avatar: string, status: 'online' | 'offline', info: string }) => (
     <div className="flex items-center gap-3 p-2 rounded-md hover:bg-white/5 cursor-pointer">
@@ -36,7 +37,7 @@ export function CommunitySidebar() {
   return (
     <aside className="w-64 flex-shrink-0 bg-[#1a1a1a] border-l border-white/10 flex flex-col p-4 space-y-6 overflow-y-auto scrollbar-hide">
         <div className="text-center">
-            <Image src="https://picsum.photos/seed/mainuser/80/80" alt="User" width={80} height={80} className="rounded-full mx-auto mb-2 border-2 border-primary" />
+            <Image src={placeholderImages.avatars.mainUser} alt="User" width={80} height={80} className="rounded-full mx-auto mb-2 border-2 border-primary" />
             <h2 className="font-bold text-lg text-white">Usuário Black</h2>
             <p className="text-sm text-muted-foreground">Level 15</p>
         </div>

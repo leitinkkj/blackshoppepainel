@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import type { Fornecedor } from '@/lib/fornecedores-data';
 import { iconMap } from '@/lib/fornecedores-data';
 import React from 'react';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 const WhatsappIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
@@ -38,7 +39,7 @@ export const FornecedorCard = React.memo(function FornecedorCard({ fornecedor, i
         >
             
             {/* Holographic background effect */}
-            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[url('https://i.imgur.com/k24Jb75.png')] bg-cover"></div>
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-cover" style={{ backgroundImage: `url(${placeholderImages.backgrounds.holographic})` }}></div>
             <div className="absolute inset-0 bg-gradient-to-tr from-black/90 via-black/80 to-blue-900/40 opacity-80 group-hover:opacity-100 transition-opacity"></div>
             
             <div className="relative h-full flex flex-col items-center justify-between text-center p-4 z-10">

@@ -1,22 +1,23 @@
 import { FrenteiroCard } from "./FrenteiroCard";
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 const frenteirosData = [
-  { name: "Seong Gi-hun", id: "#456", avatarUrl: "https://picsum.photos/seed/456/48" },
-  { name: "Cho Sang-woo", id: "#218", avatarUrl: "https://picsum.photos/seed/218/48" },
-  { name: "Kang Sae-byeok", id: "#067", avatarUrl: "https://picsum.photos/seed/067/48" },
-  { name: "Ali Abdul", id: "#199", avatarUrl: "https://picsum.photos/seed/199/48" },
-  { name: "Jang Deok-su", id: "#101", avatarUrl: "https://picsum.photos/seed/101/48" },
-  { name: "Han Mi-nyeo", id: "#212", avatarUrl: "https://picsum.photos/seed/212/48" },
-  { name: "Oh Il-nam", id: "#001", avatarUrl: "https://picsum.photos/seed/001/48" },
-  { name: "Ji-yeong", id: "#240", avatarUrl: "https://picsum.photos/seed/240/48" },
-  { name: "Byeong-gi", id: "#111", avatarUrl: "https://picsum.photos/seed/111/48" },
-  { name: "Ruan", id: "#179", avatarUrl: "https://picsum.photos/seed/179/48" },
-  { name: "Camila", id: "#088", avatarUrl: "https://picsum.photos/seed/088/48" },
-  { name: "Lucas", id: "#322", avatarUrl: "https://picsum.photos/seed/322/48" },
-  { name: "Sofia", id: "#250", avatarUrl: "https://picsum.photos/seed/250/48" },
-  { name: "Pedro", id: "#401", avatarUrl: "https://picsum.photos/seed/401/48" },
-  { name: "Ana", id: "#013", avatarUrl: "https://picsum.photos/seed/013/48" },
-  { name: "Thiago", id: "#202", avatarUrl: "https://picsum.photos/seed/202/48" },
+  { name: "Seong Gi-hun", id: "#456", avatarUrl: placeholderImages.placeholders.frenteiro_card_1 },
+  { name: "Cho Sang-woo", id: "#218", avatarUrl: placeholderImages.placeholders.frenteiro_card_2 },
+  { name: "Kang Sae-byeok", id: "#067", avatarUrl: placeholderImages.placeholders.frenteiro_card_3 },
+  { name: "Ali Abdul", id: "#199", avatarUrl: placeholderImages.placeholders.frenteiro_card_4 },
+  { name: "Jang Deok-su", id: "#101", avatarUrl: placeholderImages.placeholders.frenteiro_card_5 },
+  { name: "Han Mi-nyeo", id: "#212", avatarUrl: placeholderImages.placeholders.frenteiro_card_6 },
+  { name: "Oh Il-nam", id: "#001", avatarUrl: placeholderImages.placeholders.frenteiro_card_7 },
+  { name: "Ji-yeong", id: "#240", avatarUrl: placeholderImages.placeholders.frenteiro_card_8 },
+  { name: "Byeong-gi", id: "#111", avatarUrl: placeholderImages.placeholders.frenteiro_card_9 },
+  { name: "Ruan", id: "#179", avatarUrl: placeholderImages.placeholders.frenteiro_card_10 },
+  { name: "Camila", id: "#088", avatarUrl: placeholderImages.placeholders.frenteiro_card_11 },
+  { name: "Lucas", id: "#322", avatarUrl: placeholderImages.placeholders.frenteiro_card_12 },
+  { name: "Sofia", id: "#250", avatarUrl: placeholderImages.placeholders.frenteiro_card_13 },
+  { name: "Pedro", id: "#401", avatarUrl: placeholderImages.placeholders.frenteiro_card_14 },
+  { name: "Ana", id: "#013", avatarUrl: placeholderImages.placeholders.frenteiro_card_15 },
+  { name: "Thiago", id: "#202", avatarUrl: placeholderImages.placeholders.frenteiro_card_16 },
 ];
 
 const layout = [1, 2, 3, 4, 3, 2, 1];

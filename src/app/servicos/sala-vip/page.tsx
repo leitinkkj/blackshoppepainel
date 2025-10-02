@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Crown, Users, Target, Wrench, ArrowRight, Video, MessageCircle, Zap, Palette, Flame, Lock } from 'lucide-react';
 import Image from 'next/image';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 const FeatureCard = ({ icon: Icon, title, description, delay, tag }: { icon: React.ElementType, title: string, description: string, delay: number, tag?: string }) => (
     <div 
@@ -52,7 +53,7 @@ export default function SalaVipPage() {
         <div 
           className="absolute inset-0 bg-black/50 bg-blend-multiply"
           style={{
-            backgroundImage: 'url(https://i.imgur.com/sTQSdvL.png)',
+            backgroundImage: `url(${placeholderImages.backgrounds.salaVip})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat',
@@ -66,7 +67,7 @@ export default function SalaVipPage() {
             <div className="relative mb-8 animate-fade-in-up flex flex-col items-center">
                 <div className="relative w-96 h-96 md:w-[448px] md:h-[448px]">
                      <Image 
-                        src="https://i.imgur.com/GAivTbq.png"
+                        src={placeholderImages.mascot.vip}
                         fill
                         alt="Mascote Black Shoppe Mentor"
                         className="object-contain drop-shadow-[0_10px_25px_rgba(0,0,0,0.7)]"
@@ -119,10 +120,10 @@ export default function SalaVipPage() {
                     <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">Aulas práticas e de alto valor para você aplicar e ter resultados imediatos.</p>
                 </div>
                 <div className="flex gap-6 pb-4 -mx-8 px-8 overflow-x-auto scrollbar-hide">
-                    <LessonCard title="Tráfego Pago Eficiente" description="Aprenda a rodar campanhas que convertem sem desperdiçar dinheiro." thumbnail="https://picsum.photos/seed/vip1/600/400" />
-                    <LessonCard title="Criativos em Vídeo" description="Crie vídeos curtos e impactantes que vendem qualquer produto." thumbnail="https://picsum.photos/seed/vip2/600/400" />
-                    <LessonCard title="Página de Vendas Matadora" description="Estruture uma página que quebra objeções e convence o cliente." thumbnail="https://picsum.photos/seed/vip3/600/400" />
-                    <LessonCard title="Precificação Estratégica" description="Técnicas para definir preços que maximizam seu lucro e competitividade." thumbnail="https://picsum.photos/seed/vip4/600/400" />
+                    <LessonCard title="Tráfego Pago Eficiente" description="Aprenda a rodar campanhas que convertem sem desperdiçar dinheiro." thumbnail={placeholderImages.courses.vip_1} />
+                    <LessonCard title="Criativos em Vídeo" description="Crie vídeos curtos e impactantes que vendem qualquer produto." thumbnail={placeholderImages.courses.vip_2} />
+                    <LessonCard title="Página de Vendas Matadora" description="Estruture uma página que quebra objeções e convence o cliente." thumbnail={placeholderImages.courses.vip_3} />
+                    <LessonCard title="Precificação Estratégica" description="Técnicas para definir preços que maximizam seu lucro e competitividade." thumbnail={placeholderImages.courses.vip_4} />
                 </div>
 
                 {/* Grupos e Ofertas */}
@@ -135,7 +136,7 @@ export default function SalaVipPage() {
                     <div className="relative group">
                         <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-amber-500 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
                         <div className="relative aspect-video rounded-2xl overflow-hidden glassmorphism p-4 flex items-center justify-center border border-primary/30 shadow-lg">
-                             <Image src="https://i.imgur.com/bpLhL0u.png" alt="Oferta Especial" fill className="object-cover opacity-10 group-hover:opacity-20 transition-opacity" />
+                             <Image src={placeholderImages.backgrounds.ofertaEspecial} alt="Oferta Especial" fill className="object-cover opacity-10 group-hover:opacity-20 transition-opacity" />
                              <div className="relative text-center">
                                 <h3 className="font-headline text-3xl font-bold text-primary glitch-text" data-text="OFERTA RELÂMPAGO">OFERTA RELÂMPAGO</h3>
                                 <p className="text-white mt-2 text-lg">Smartwatch V9 com 30% OFF</p>

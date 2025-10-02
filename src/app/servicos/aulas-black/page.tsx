@@ -10,6 +10,7 @@ import { Play, Plus, BookOpen, Gem } from 'lucide-react';
 import { NetflixModuleCard } from '@/components/launcher/NetflixModuleCard';
 import Link from 'next/link';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 export default function AulasBlackPage() {
   const featuredCourse = courses[0]; // Pega o primeiro curso como destaque
@@ -22,7 +23,7 @@ export default function AulasBlackPage() {
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="https://i.imgur.com/9FXV9GU.png"
+            src={placeholderImages.backgrounds.aulasBlack}
             alt="Fundo Aulas Black Shoppe"
             fill
             className="object-cover"
@@ -37,14 +38,14 @@ export default function AulasBlackPage() {
           <div className="w-3/5 flex items-center justify-center pr-10 relative">
              <div className="absolute -top-24 -right-10 w-48 h-48 opacity-30">
                 <Image 
-                    src="https://i.imgur.com/InDTaCa.png"
+                    src={placeholderImages.mascot.mentor}
                     alt="Mascote Black Shoppe"
                     fill
-                    className="object-contain animate-icon-float-1"
+                    className="object-contain"
                 />
             </div>
-            <BookOpen className="w-10 h-10 text-primary absolute top-20 right-0 animate-icon-float-2 opacity-20" />
-            <Gem className="w-10 h-10 text-primary absolute bottom-40 right-20 animate-icon-float-3 opacity-20" />
+            <BookOpen className="w-10 h-10 text-primary absolute top-20 right-0 opacity-20" />
+            <Gem className="w-10 h-10 text-primary absolute bottom-40 right-20 opacity-20" />
 
             <div className="pl-8 md:pl-16 lg:pl-24">
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white uppercase tracking-wider neon-glow font-orbitron">

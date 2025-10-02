@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Bot, Lightbulb, Send } from 'lucide-react';
 import Image from 'next/image';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 const QuickTipCard = ({ tip, icon: Icon }: { tip: string, icon: React.ElementType }) => (
     <div className="glassmorphism p-4 rounded-lg flex items-center gap-4 border border-white/10 hover:border-primary/50 transition-colors">
@@ -20,7 +21,7 @@ export default function AssistenteVirtualPage() {
             <div className="relative w-full max-w-4xl flex flex-col items-center text-center">
                  <div className="absolute -top-20 -right-10 animate-fade-in-up">
                     <Image 
-                        src="https://i.imgur.com/lOmxGhh.png" 
+                        src={placeholderImages.mascot.thoughtful}
                         alt="Mascote Black Shoppe Pensativo" 
                         width={180}
                         height={180}

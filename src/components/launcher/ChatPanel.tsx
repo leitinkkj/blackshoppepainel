@@ -6,9 +6,9 @@ import { Input } from '../ui/input';
 import { ScrollArea } from '../ui/scroll-area';
 import { ChatBubble } from './ChatBubble';
 import React, { useEffect, useState, useRef, useCallback } from 'react';
-import { cn } from '@/lib/utils';
 import { allUsers, messagePool, initialMessages as chatInitialMessages } from '@/lib/chat-data';
 import type { Message, User } from '@/lib/chat-data';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 
 export function ChatPanel() {
@@ -61,16 +61,15 @@ export function ChatPanel() {
 
   return (
     <div 
-        className="relative w-full h-[360px] rounded-xl flex flex-col animate-fade-in-up border border-border" 
+        className="relative w-full h-[360px] rounded-xl flex flex-col border border-border" 
         style={{
-            animationDelay: '150ms',
-            backgroundImage: 'url(https://i.imgur.com/1uCrs2M.png)',
+            backgroundImage: `url(${placeholderImages.backgrounds.launcherWidgets})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
         }}
     >
       <div className="flex items-center justify-between p-4 border-b border-white/10 bg-black/30 backdrop-blur-sm rounded-t-xl">
-        <h2 className="font-orbitron font-bold text-white chat-header-glitch" data-text="Chat Global">Chat Global</h2>
+        <h2 className="font-orbitron font-bold text-white">Chat Global</h2>
         <div className="flex items-center gap-1.5 h-6 px-2 rounded-full bg-secondary">
           <Zap className="w-3 h-3 text-bk-success" />
           <span className="text-xs font-semibold text-muted-foreground">

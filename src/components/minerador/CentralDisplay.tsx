@@ -7,6 +7,7 @@ import { Input } from "../ui/input";
 import type { Centro } from '@/lib/minerador-data';
 import { MiningAnimation } from '../black-shoppe/MiningAnimation';
 import { Flame, Gem, Ticket, Package } from 'lucide-react';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 const MiningInput = ({ title, placeholder }: { title: string, placeholder:string }) => (
     <div className="glassmorphism rounded-xl p-4 flex-1 border border-white/10 flex flex-col gap-3 min-w-[280px]">
@@ -38,7 +39,7 @@ const MageMascotAnimation = () => (
         
         {/* Platform */}
         <div className="absolute bottom-[20%] left-1/2 -translate-x-1/2 w-3/4 h-1/2 perspective-[500px]">
-            <div className="w-full h-full rounded-[50%] bg-primary/20 animate-platform-rotate" style={{ boxShadow: '0 0 40px hsl(var(--primary)/0.6)' }} />
+            <div className="w-full h-full rounded-[50%] bg-primary/20" style={{ boxShadow: '0 0 40px hsl(var(--primary)/0.6)' }} />
         </div>
 
         {/* Particles */}
@@ -67,7 +68,7 @@ const MageMascotAnimation = () => (
         {/* Mascot */}
         <div className="relative z-10 w-48 h-48 animate-mascot-float">
             <Image 
-                src="https://i.imgur.com/InDTaCa.png"
+                src={placeholderImages.mascot.mage}
                 alt="Mascote Mago da Black Shoppe"
                 fill
                 className="object-contain drop-shadow-glow"
@@ -75,10 +76,10 @@ const MageMascotAnimation = () => (
         </div>
         
         {/* Floating Icons */}
-        <Gem className="w-8 h-8 text-primary absolute top-[15%] left-[20%] animate-icon-float-1 drop-shadow-glow" />
-        <Ticket className="w-8 h-8 text-primary absolute top-[25%] right-[18%] animate-icon-float-2 drop-shadow-glow" />
-        <Flame className="w-8 h-8 text-primary absolute bottom-[30%] left-[25%] animate-icon-float-3 drop-shadow-glow" />
-        <Package className="w-8 h-8 text-primary absolute bottom-[40%] right-[22%] animate-icon-float-4 drop-shadow-glow" />
+        <Gem className="w-8 h-8 text-primary absolute top-[15%] left-[20%] drop-shadow-glow" />
+        <Ticket className="w-8 h-8 text-primary absolute top-[25%] right-[18%] drop-shadow-glow" />
+        <Flame className="w-8 h-8 text-primary absolute bottom-[30%] left-[25%] drop-shadow-glow" />
+        <Package className="w-8 h-8 text-primary absolute bottom-[40%] right-[22%] drop-shadow-glow" />
 
         <h2 className="relative z-10 text-2xl font-headline font-bold text-white soft-glow mt-4">Aguardando seu comando...</h2>
         <p className="relative z-10 text-muted-foreground max-w-md">

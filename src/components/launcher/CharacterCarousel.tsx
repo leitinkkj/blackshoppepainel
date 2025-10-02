@@ -7,24 +7,25 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { CharacterCard } from './CharacterCard';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 const characters = [
-    { imageUrl: "https://i.imgur.com/cTnbDvv.png", alt: "Character 1" },
-    { imageUrl: "https://i.imgur.com/pKdzFW8.png", alt: "Character 2" },
-    { imageUrl: "https://i.imgur.com/WjETyn0.png", alt: "Character 3" },
-    { imageUrl: "https://i.imgur.com/6aEiV04.png", alt: "Character 4" },
-    { imageUrl: "https://i.imgur.com/4MMk4PO.png", alt: "Character 5" },
-    { imageUrl: "https://i.imgur.com/vUOfqXD.png", alt: "Character 6" },
-    { imageUrl: "https://i.imgur.com/3LIrFnv.png", alt: "Character 7" },
-    { imageUrl: "https://i.imgur.com/a1gMIpz.png", alt: "Character 8" },
-    { imageUrl: "https://i.imgur.com/4B7grlV.png", alt: "Character 9" },
-    { imageUrl: "https://i.imgur.com/o6PSZwA.png", alt: "Character 10" },
+    { imageUrl: placeholderImages.launcher.char_1, alt: "Character 1" },
+    { imageUrl: placeholderImages.launcher.char_2, alt: "Character 2" },
+    { imageUrl: placeholderImages.launcher.char_3, alt: "Character 3" },
+    { imageUrl: placeholderImages.launcher.char_4, alt: "Character 4" },
+    { imageUrl: placeholderImages.launcher.char_5, alt: "Character 5" },
+    { imageUrl: placeholderImages.launcher.char_6, alt: "Character 6" },
+    { imageUrl: placeholderImages.launcher.char_7, alt: "Character 7" },
+    { imageUrl: placeholderImages.launcher.char_8, alt: "Character 8" },
+    { imageUrl: placeholderImages.launcher.char_9, alt: "Character 9" },
+    { imageUrl: placeholderImages.launcher.char_10, alt: "Character 10" },
 ];
 
 
 export function CharacterCarousel() {
   return (
-    <div className="relative w-full animate-fade-in-up" style={{animationDelay: '600ms'}}>
+    <div className="relative w-full">
       <Carousel
         opts={{
           align: 'start',

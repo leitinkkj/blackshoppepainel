@@ -12,14 +12,15 @@ import {
 } from '@/components/ui/carousel';
 import { NetflixModuleCard } from "./NetflixModuleCard";
 import Link from "next/link";
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 const modules = [
-  { title: "Estratégias de Vendas", thumbnailUrl: "https://i.imgur.com/A5IYcDw.png", slug: "copywriting-para-vendas" },
-  { title: "Marketing Digital", thumbnailUrl: "https://i.imgur.com/FVCmtrS.png", slug: "trafego-pago-inteligente" },
-  { title: "Design e Branding", thumbnailUrl: "https://i.imgur.com/nLCUTHa.png", slug: "branding-e-identidade-visual" },
-  { title: "Crescimento de Negócios", thumbnailUrl: "https://i.imgur.com/hzJCSHu.png", slug: "destravando-o-instagram" },
-  { title: 'Copywriting para Vendas', thumbnailUrl: 'https://i.imgur.com/aew085y.png', slug: "copywriting-para-vendas" },
-  { title: 'Tráfego Pago Inteligente', thumbnailUrl: 'https://i.imgur.com/c9hbeGF.png', slug: "trafego-pago-inteligente" },
+  { title: "Estratégias de Vendas", thumbnailUrl: placeholderImages.courses.estrategias_vendas, slug: "copywriting-para-vendas" },
+  { title: "Marketing Digital", thumbnailUrl: placeholderImages.courses.mkt_digital, slug: "trafego-pago-inteligente" },
+  { title: "Design e Branding", thumbnailUrl: placeholderImages.courses.design_branding, slug: "branding-e-identidade-visual" },
+  { title: "Crescimento de Negócios", thumbnailUrl: placeholderImages.courses.crescimento_negocios, slug: "destravando-o-instagram" },
+  { title: 'Copywriting para Vendas', thumbnailUrl: placeholderImages.courses.copywriting, slug: "copywriting-para-vendas" },
+  { title: 'Tráfego Pago Inteligente', thumbnailUrl: placeholderImages.courses.trafego, slug: "trafego-pago-inteligente" },
 ];
 
 export function NetflixAulas() {
@@ -28,7 +29,7 @@ export function NetflixAulas() {
     <div 
       className="relative w-full rounded-[30px] shadow-[0_0_20px_hsl(var(--primary)/0.3)] overflow-hidden p-4 md:p-8 lg:p-10 border border-border"
       style={{
-          backgroundImage: 'url(https://i.imgur.com/1uCrs2M.png)',
+          backgroundImage: `url(${placeholderImages.backgrounds.launcherWidgets})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
       }}
@@ -37,7 +38,7 @@ export function NetflixAulas() {
       {/* Banner Superior */}
       <div className="relative h-[300px] md:h-[400px] w-full flex flex-col justify-center rounded-2xl overflow-hidden">
         <Image 
-            src="https://i.imgur.com/9FXV9GU.png" 
+            src={placeholderImages.courses.banner_aulas}
             alt="Banner Aulas Black Shoppe"
             fill
             className="object-cover"

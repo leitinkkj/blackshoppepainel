@@ -29,6 +29,7 @@ import { AppHeader } from '@/components/black-shoppe/AppHeader';
 import { Loader2 } from 'lucide-react';
 import Image from 'next/image';
 import { sendPartnerRequest, SendPartnerRequestInput } from '@/ai/flows/send-partner-request-flow';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 
 const formSchema = z.object({
@@ -99,7 +100,7 @@ export default function SejaParceiroPage() {
         <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div className="relative animate-fade-in-up hidden md:flex flex-col items-center text-center">
                 <Image 
-                    src="https://i.imgur.com/InDTaCa.png"
+                    src={placeholderImages.mascot.mentor}
                     alt="Mascote Black Shoppe Mentor"
                     width={250}
                     height={250}

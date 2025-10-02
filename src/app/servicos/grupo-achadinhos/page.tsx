@@ -3,6 +3,7 @@ import { AppHeader } from '@/components/black-shoppe/AppHeader';
 import { Button } from '@/components/ui/button';
 import { Heart, MessageSquare, Share2 } from 'lucide-react';
 import Image from 'next/image';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 const PostCard = ({ userAvatar, userName, postText, postImage, likes, comments }: { userAvatar: string, userName: string, postText: string, postImage: string, likes: number, comments: number }) => (
     <div className="glassmorphism rounded-xl border border-white/10 w-full max-w-lg mx-auto p-5 animate-fade-in-up">
@@ -46,17 +47,17 @@ export default function GrupoAchadinhosPage() {
             <div className="w-full space-y-8">
                 <PostCard 
                     userName="Camila" 
-                    userAvatar="https://picsum.photos/seed/user1/40/40"
+                    userAvatar={placeholderImages.avatars.user1}
                     postText="Olha esse smartwatch que achei por um preço incrível! Qualidade top."
-                    postImage="https://picsum.photos/seed/achado1/500/500"
+                    postImage={placeholderImages.products.post_achadinho_1}
                     likes={128}
                     comments={15}
                 />
                  <PostCard 
                     userName="Fernando" 
-                    userAvatar="https://picsum.photos/seed/user2/40/40"
+                    userAvatar={placeholderImages.avatars.user2}
                     postText="Pra quem curte vapes, esse modelo novo é sensacional. Recomendo!"
-                    postImage="https://picsum.photos/seed/achado2/500/500"
+                    postImage={placeholderImages.products.post_achadinho_2}
                     likes={256}
                     comments={42}
                 />

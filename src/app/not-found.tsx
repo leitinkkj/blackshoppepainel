@@ -4,13 +4,14 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 export default function NotFound() {
   return (
     <div className="flex h-screen w-screen flex-col items-center justify-center bg-background text-foreground">
       <div className="relative mb-8 w-48 h-48">
         <Image
-          src="https://i.imgur.com/lOmxGhh.png"
+          src={placeholderImages.mascot.thoughtful}
           alt="Mascote Pensativo"
           width={200}
           height={200}
