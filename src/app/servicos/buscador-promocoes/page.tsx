@@ -1,4 +1,3 @@
-
 'use client';
 
 import * as React from 'react';
@@ -15,7 +14,7 @@ export default function BuscadorPromocoesPage() {
     <div className="min-h-screen w-full text-white font-sans flex flex-col">
       <div className="relative z-10 flex flex-col flex-grow w-full h-full">
         <Header />
-        <main className="flex-grow flex flex-col lg:flex-row gap-4 p-4 w-full min-h-0">
+        <main className="flex-grow flex flex-col gap-4 p-4 w-full min-h-0">
           <div className="w-full lg:w-[280px] lg:flex-shrink-0">
             <LeftSidebar 
               selectedCenter={selectedCenter}
@@ -25,7 +24,7 @@ export default function BuscadorPromocoesPage() {
           <div className="flex-grow flex w-full min-h-[400px]">
             <CentralDisplay selectedCenter={selectedCenter} />
           </div>
-          <div className="w-full lg:w-[320px] lg:flex-shrink-0">
+          <div className="w-full lg:w-[320px] lg:flex-shrink-0 mt-4 lg:mt-0">
             <RightSidebar selectedCenter={selectedCenter} />
           </div>
         </main>

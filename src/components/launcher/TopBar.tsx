@@ -1,4 +1,3 @@
-
 import { Bell, Zap, Instagram } from 'lucide-react';
 
 const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -21,12 +20,8 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export function TopBar() {
   return (
-    <div className="h-12 flex items-center justify-between px-5">
-      <div className="flex items-center gap-3">
-        {/* O botão de serviços foi removido daqui */}
-      </div>
-
-      <div className="flex-1 flex justify-center">
+    <div className="h-12 flex items-center justify-between px-2 sm:px-5">
+      <div className="flex-1 flex justify-start sm:justify-center">
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2 h-7 px-2.5 rounded-full bg-secondary">
             <Zap className="w-4 h-4 text-bk-success" />
@@ -37,10 +32,10 @@ export function TopBar() {
         </div>
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-2 sm:gap-4">
         <a href="#" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
           <WhatsAppIcon className="w-5 h-5" />
-          <span className="text-sm font-medium">Suporte</span>
+          <span className="text-sm font-medium hidden md:inline">Suporte</span>
         </a>
         <a href="#" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
           <Instagram className="w-5 h-5" />

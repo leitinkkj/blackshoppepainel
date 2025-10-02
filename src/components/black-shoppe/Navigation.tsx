@@ -1,4 +1,3 @@
-
 "use client"
 
 import * as React from "react"
@@ -42,19 +41,54 @@ const components: { title: string; href: string; description: string }[] = [
   },
 ]
 
-export function Navigation() {
+type NavigationProps = {
+  isMobile?: boolean;
+  onLinkClick?: () => void;
+};
+
+export function Navigation({ isMobile = false, onLinkClick }: NavigationProps) {
+
+  const handleLinkClick = (href: string) => {
+    if (onLinkClick) {
+      onLinkClick();
+    }
+  };
+
+  if (isMobile) {
+    return (
+      <nav className="flex flex-col gap-4 text-lg font-medium">
+        <Link href="/marketplace" onClick={() => handleLinkClick('/marketplace')} className="hover:text-primary">Marketplace</Link>
+        <Link href="/servicos/aulas-black" onClick={() => handleLinkClick('/servicos/aulas-black')} className="hover:text-primary">Aulas Black</Link>
+        
+        <div className="flex flex-col gap-2">
+            <p className="font-bold text-muted-foreground">Serviços</p>
+            {components.map((component) => (
+                <Link key={component.title} href={component.href} onClick={() => handleLinkClick(component.href)} className="text-base text-foreground/80 hover:text-primary ml-2">{component.title}</Link>
+            ))}
+        </div>
+
+        <Link href="/servicos/sala-vip" onClick={() => handleLinkClick('/servicos/sala-vip')} className="flex items-center font-bold text-primary hover:text-primary/90">
+            <Gem className="mr-2 h-5 w-5" />
+            Sala VIP
+        </Link>
+        <Link href="/servicos/seja-parceiro" onClick={() => handleLinkClick('/servicos/seja-parceiro')} className="hover:text-primary">Seja um Parceiro</Link>
+        <Link href="/conta" onClick={() => handleLinkClick('/conta')} className="hover:text-primary pt-4 border-t mt-2">Minha Conta</Link>
+      </nav>
+    );
+  }
+
   return (
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <Link href="/marketplace" asChild>
+          <Link href="/marketplace" legacyBehavior passHref>
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>
               Marketplace
             </NavigationMenuLink>
           </Link>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <Link href="/servicos/aulas-black" asChild>
+          <Link href="/servicos/aulas-black" legacyBehavior passHref>
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>
               Aulas Black
             </NavigationMenuLink>
@@ -79,7 +113,7 @@ export function Navigation() {
         </NavigationMenuItem>
         
         <NavigationMenuItem>
-          <Link href="/servicos/sala-vip" asChild>
+          <Link href="/servicos/sala-vip" legacyBehavior passHref>
             <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "font-bold text-primary hover:text-primary/90")}>
               <Gem className="mr-2 h-4 w-4" />
               Sala VIP
@@ -88,7 +122,7 @@ export function Navigation() {
         </NavigationMenuItem>
 
         <NavigationMenuItem>
-          <Link href="/servicos/seja-parceiro" asChild>
+          <Link href="/servicos/seja-parceiro" legacyBehavior passHref>
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>
               Seja um Parceiro
             </NavigationMenuLink>

@@ -1,4 +1,3 @@
-
 'use client';
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -27,7 +26,7 @@ export function NetflixAulas() {
   const featuredCourse = modules[0];
   return (
     <div 
-      className="relative w-full rounded-[30px] shadow-[0_0_20px_hsl(var(--primary)/0.3)] overflow-hidden p-4 md:p-8 lg:p-10 border border-border"
+      className="relative w-full rounded-2xl md:rounded-[30px] shadow-[0_0_20px_hsl(var(--primary)/0.3)] overflow-hidden p-4 md:p-8 lg:p-10 border border-border"
       style={{
           backgroundImage: `url(${placeholderImages.backgrounds.launcherWidgets})`,
           backgroundSize: 'cover',
@@ -36,7 +35,7 @@ export function NetflixAulas() {
     >
       <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
       {/* Banner Superior */}
-      <div className="relative h-[300px] md:h-[400px] w-full flex flex-col justify-center rounded-2xl overflow-hidden">
+      <div className="relative h-[250px] md:h-[400px] w-full flex flex-col justify-center rounded-2xl overflow-hidden">
         <Image 
             src={placeholderImages.courses.banner_aulas}
             alt="Banner Aulas Black Shoppe"
@@ -44,21 +43,21 @@ export function NetflixAulas() {
             className="object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent" />
-        <div className="relative z-10 p-6 md:p-10 max-w-2xl">
-            <h1 className="text-3xl md:text-5xl font-extrabold text-white uppercase tracking-wider neon-glow font-orbitron">
+        <div className="relative z-10 p-4 sm:p-6 md:p-10 max-w-2xl">
+            <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-white uppercase tracking-wider neon-glow font-orbitron">
                 Aulas Black Shoppe
             </h1>
-            <p className="mt-4 text-sm md:text-base text-gray-300">
+            <p className="mt-2 sm:mt-4 text-xs sm:text-base text-gray-300">
                 Aprenda com os melhores conteúdos exclusivos da Black Shoppe para escalar seus negócios e dominar novas estratégias.
             </p>
-            <div className="mt-6 flex items-center gap-4">
+            <div className="mt-4 sm:mt-6 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
                 <Link href={`/servicos/aulas-black/${featuredCourse.slug}`}>
-                    <Button className="font-bold text-base md:text-lg bg-primary text-primary-foreground h-12 px-6 rounded-lg animate-button-pulse hover:bg-primary/90">
-                        <Play className="w-6 h-6 mr-2 fill-current" />
+                    <Button className="font-bold text-sm md:text-lg bg-primary text-primary-foreground h-10 sm:h-12 px-4 sm:px-6 rounded-lg animate-button-pulse hover:bg-primary/90">
+                        <Play className="w-5 h-5 sm:w-6 sm:h-6 mr-2 fill-current" />
                         Assistir Agora
                     </Button>
                 </Link>
-                <Button variant="outline" className="font-bold text-base md:text-lg border-primary text-white h-12 px-6 rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors">
+                <Button variant="outline" className="font-bold text-sm md:text-lg border-primary text-white h-10 sm:h-12 px-4 sm:px-6 rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors">
                     Ver Mais Tarde
                 </Button>
             </div>
@@ -66,7 +65,7 @@ export function NetflixAulas() {
       </div>
 
       {/* Carrossel de Módulos */}
-      <div className="relative mt-8 md:mt-12">
+      <div className="relative mt-6 md:mt-12">
         <h2 className="text-xl md:text-2xl font-bold text-white mb-4">Módulos Disponíveis</h2>
         <Carousel
             opts={{ align: 'start', loop: false }}
@@ -81,8 +80,8 @@ export function NetflixAulas() {
                     </CarouselItem>
                 ))}
             </CarouselContent>
-            <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2" />
-            <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2" />
+            <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:-translate-x-8 hidden sm:flex" />
+            <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-8 hidden sm:flex" />
         </Carousel>
       </div>
     </div>

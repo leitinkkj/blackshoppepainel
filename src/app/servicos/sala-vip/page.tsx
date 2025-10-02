@@ -1,4 +1,3 @@
-
 'use client';
 
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
@@ -27,7 +26,7 @@ const FeatureCard = ({ icon: Icon, title, description, delay, tag }: { icon: Rea
 );
 
 const LessonCard = ({ title, description, thumbnail }: { title: string, description: string, thumbnail: string }) => (
-    <div className="group relative glassmorphism p-4 rounded-lg border border-white/10 flex flex-col items-start gap-4 h-full w-80 flex-shrink-0 overflow-hidden transition-all duration-300 hover:scale-105 hover:border-primary/50">
+    <div className="group relative glassmorphism p-4 rounded-lg border border-white/10 flex flex-col items-start gap-4 h-full w-[300px] sm:w-80 flex-shrink-0 overflow-hidden transition-all duration-300 hover:scale-105 hover:border-primary/50">
         <div className="relative w-full h-32 rounded-md overflow-hidden mb-2">
             <Image src={thumbnail} alt={title} fill className="object-cover transition-transform duration-300 group-hover:scale-110"/>
              <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
@@ -47,7 +46,7 @@ export default function SalaVipPage() {
     <div className="min-h-screen bg-transparent text-foreground flex flex-col">
       <AppHeader />
       <main 
-        className="flex-1 flex flex-col items-center p-4 md:p-8 w-full relative overflow-hidden"
+        className="flex-1 flex flex-col items-center p-4 md:p-8 w-full relative overflow-y-auto"
       >
         {/* Background Effects */}
         <div 
@@ -65,7 +64,7 @@ export default function SalaVipPage() {
 
         <div className="relative z-10 flex flex-col items-center text-center w-full max-w-7xl">
             <div className="relative mb-8 animate-fade-in-up flex flex-col items-center">
-                <div className="relative w-96 h-96 md:w-[448px] md:h-[448px]">
+                <div className="relative w-64 h-64 md:w-[448px] md:h-[448px]">
                      <Image 
                         src={placeholderImages.mascot.vip}
                         fill
@@ -75,13 +74,13 @@ export default function SalaVipPage() {
                 </div>
                
                 <h1 
-                    className="-mt-24 md:-mt-32 text-6xl md:text-8xl font-headline font-bold uppercase text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500 animate-fade-in-up"
+                    className="-mt-16 md:-mt-32 text-5xl md:text-8xl font-headline font-bold uppercase text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500 animate-fade-in-up"
                     style={{ animationDelay: '100ms'}}
                 >
                     SALA VIP
                 </h1>
                  <p 
-                    className="text-muted-foreground mt-2 max-w-3xl text-lg md:text-xl animate-fade-in-up"
+                    className="text-muted-foreground mt-2 max-w-3xl text-base md:text-xl animate-fade-in-up"
                     style={{ animationDelay: '200ms'}}
                 >
                     Onde os negócios acontecem em outro nível. Tenha acesso exclusivo às ferramentas, contatos e estratégias mais poderosas da Black Shoppe.
@@ -90,7 +89,7 @@ export default function SalaVipPage() {
 
 
             <div 
-                className="my-12 w-full grid grid-cols-1 lg:grid-cols-3 gap-6"
+                className="my-12 w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
             >
                 <FeatureCard 
                     icon={Users} 
@@ -116,10 +115,10 @@ export default function SalaVipPage() {
             <div className="w-full space-y-16 animate-fade-in-up" style={{ animationDelay: '700ms' }}>
                  {/* Aulas Exclusivas */}
                 <div className="text-center">
-                    <h2 className="text-4xl font-headline font-bold text-white uppercase soft-glow">Aulas <span className="neon-orange-text">Exclusivas</span></h2>
+                    <h2 className="text-3xl md:text-4xl font-headline font-bold text-white uppercase soft-glow">Aulas <span className="neon-orange-text">Exclusivas</span></h2>
                     <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">Aulas práticas e de alto valor para você aplicar e ter resultados imediatos.</p>
                 </div>
-                <div className="flex gap-6 pb-4 -mx-8 px-8 overflow-x-auto scrollbar-hide">
+                <div className="flex gap-6 pb-4 -mx-4 px-4 overflow-x-auto scrollbar-hide">
                     <LessonCard title="Tráfego Pago Eficiente" description="Aprenda a rodar campanhas que convertem sem desperdiçar dinheiro." thumbnail={placeholderImages.courses.vip_1} />
                     <LessonCard title="Criativos em Vídeo" description="Crie vídeos curtos e impactantes que vendem qualquer produto." thumbnail={placeholderImages.courses.vip_2} />
                     <LessonCard title="Página de Vendas Matadora" description="Estruture uma página que quebra objeções e convence o cliente." thumbnail={placeholderImages.courses.vip_3} />
