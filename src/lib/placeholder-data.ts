@@ -135,23 +135,6 @@ export const suppliers: Supplier[] = [
 ];
 
 export const products: Product[] = [
-  { id: 1, supplierId: 1, name: 'Vape NeonX', category: 'Pods e Cigarros Eletronicos', price: 499.99, imageUrl: 'https://picsum.photos/seed/vape/400/300', imageHint: 'futuristic vape', isPromo: true, rating: 5 },
-  { id: 2, supplierId: 2, name: 'Chrono-Tee', category: 'Moda', price: 89.9, imageUrl: 'https://picsum.photos/seed/tee/400/300', imageHint: 'graphic t-shirt', isPromo: false, rating: 4 },
-  { id: 3, supplierId: 3, name: 'Neuro-Link VR', category: 'Eletrônicos', price: 1250.0, imageUrl: 'https://picsum.photos/seed/vr/400/300', imageHint: 'vr headset', isPromo: false, rating: 5 },
-  { id: 5, supplierId: 1, name: 'Pod Descartável Astro', category: 'Pods e Cigarros Eletronicos', price: 220.0, imageUrl: 'https://picsum.photos/seed/pod/400/300', imageHint: 'disposable pod', isPromo: false, rating: 5 },
-  { id: 6, supplierId: 2, name: 'Gravity-Defy Sneakers', category: 'Moda', price: 450.0, imageUrl: 'https://picsum.photos/seed/sneakers/400/300', imageHint: 'futuristic sneakers', isPromo: true, rating: 5 },
-  { id: 7, supplierId: 3, name: 'Quantum Laptop X', category: 'Eletrônicos', price: 2999.99, imageUrl: 'https://picsum.photos/seed/laptop/400/300', imageHint: 'sleek laptop', isPromo: false, rating: 5 },
-  { id: 9, supplierId: 1, name: 'Juice Galáctico - Sabor Cosmos', category: 'Pods e Cigarros Eletronicos', price: 129.99, imageUrl: 'https://picsum.photos/seed/juice/400/300', imageHint: 'vape juice', isPromo: false, rating: 4 },
-  { id: 10, supplierId: 2, name: 'AR Visor Sunglasses', category: 'Acessórios', price: 680.0, imageUrl: 'https://picsum.photos/seed/sunglasses/400/300', imageHint: 'futuristic sunglasses', isPromo: false, rating: 5 },
-  { id: 11, supplierId: 3, name: 'Personal Drone Assistant', category: 'Eletrônicos', price: 1800.0, imageUrl: 'https://picsum.photos/seed/drone/400/300', imageHint: 'personal drone', isPromo: true, rating: 5 },
-  { id: 13, supplierId: 1, name: 'E-Cigarrum V2', category: 'Pods e Cigarros Eletronicos', price: 350.0, imageUrl: 'https://picsum.photos/seed/ecig/400/300', imageHint: 'e-cigarette', isPromo: false, rating: 4 },
-  { id: 14, supplierId: 1, name: 'Kit Essências Nebulosa', category: 'Pods e Cigarros Eletronicos', price: 180.0, imageUrl: 'https://picsum.photos/seed/essences/400/300', imageHint: 'vape essences', isPromo: true, rating: 5 },
-  { id: 15, supplierId: 7, name: 'Sérum Anti-idade', category: 'Beleza', price: 180.0, imageUrl: 'https://picsum.photos/seed/serum/400/300', imageHint: 'skincare product', isPromo: false, rating: 5 },
-  { id: 16, supplierId: 7, name: 'Máscara Facial LED', category: 'Beleza', price: 350.0, imageUrl: 'https://picsum.photos/seed/ledmask/400/300', imageHint: 'led face mask', isPromo: true, rating: 5 },
-  { id: 17, supplierId: 8, name: 'Smartwatch V8', category: 'Acessórios', price: 799.0, imageUrl: 'https://picsum.photos/seed/smartwatch/400/300', imageHint: 'smartwatch', isPromo: false, rating: 4 },
-  { id: 18, supplierId: 8, name: 'Cyber Ring', category: 'Acessórios', price: 450.0, imageUrl: 'https://picsum.photos/seed/cyberring/400/300', imageHint: 'smart ring', isPromo: false, rating: 5 },
-  { id: 22, supplierId: 12, name: 'Sneaker "Ghost"', category: 'Calçados', price: 1200.0, imageUrl: 'https://picsum.photos/seed/ghostsneaker/400/300', imageHint: 'white sneakers', isPromo: true, rating: 5 },
-  { id: 23, supplierId: 13, name: 'Relógio "Quantum"', category: 'Relógios', price: 3500.0, imageUrl: 'https://picsum.photos/seed/quantumwatch/400/300', imageHint: 'luxury watch', isPromo: false, rating: 5 },
   { id: "redmi-a5-64", supplierId: 3, name: 'Redmi A5 64/3', category: 'Celulares Xiaomi', price: 471.65, imageUrl: placeholderImages.products.redmi_a5, imageHint: 'smartphone', isPromo: false, rating: 4.5 },
   { id: "redmi-a5-128", supplierId: 3, name: 'Redmi A5 128/4', category: 'Celulares Xiaomi', price: 520.35, imageUrl: placeholderImages.products.redmi_a5, imageHint: 'smartphone', isPromo: false, rating: 4.5 },
   { id: "redmi-14c-128", supplierId: 3, name: 'Redmi 14C 128/4', category: 'Celulares Xiaomi', price: 612.31, imageUrl: placeholderImages.products.redmi_14c, imageHint: 'smartphone', isPromo: false, rating: 4.5 },
