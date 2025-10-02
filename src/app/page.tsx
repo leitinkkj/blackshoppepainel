@@ -16,8 +16,10 @@ import { WhatsappGroupsCard } from '@/components/launcher/WhatsappGroupsCard';
 import { CharacterCarousel } from '@/components/launcher/CharacterCarousel';
 import { FrenteirosTriggerCard } from '@/components/launcher/FrenteirosTriggerCard';
 import { NetflixAulas } from '@/components/launcher/NetflixAulas';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Menu } from 'lucide-react';
 import { GainsNotificationsPanel } from '@/components/launcher/GainsNotificationsPanel';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Button } from '@/components/ui/button';
 
 const FrenteirosGrid = React.lazy(() => 
   import('@/components/launcher/FrenteirosGrid').then(module => ({ default: module.FrenteirosGrid }))
@@ -33,6 +35,7 @@ const MemoizedNetflixAulas = React.memo(NetflixAulas);
 export default function LauncherPage() {
   const [isMobile, setIsMobile] = React.useState(false);
   const [showFrenteiros, setShowFrenteiros] = React.useState(false);
+  const [isSidebarOpen, setSidebarOpen] = React.useState(false);
 
   React.useEffect(() => {
     const checkIsMobile = () => {
@@ -43,6 +46,67 @@ export default function LauncherPage() {
     return () => window.removeEventListener('resize', checkIsMobile);
   }, []);
 
+  if (isMobile) {
+    return (
+      <div className="h-screen w-screen flex flex-col overflow-hidden">
+        <header className="flex-shrink-0 flex items-center justify-between p-2 bg-card/80 border-b border-border z-20">
+          <Sheet open={isSidebarOpen} onOpenChange={setSidebarOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Menu className="w-6 h-6 text-foreground" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left" className="p-0 w-[84px] bg-card/80 border-r border-border">
+              <Sidebar />
+            </SheetContent>
+          </Sheet>
+          <TopBar />
+        </header>
+
+        <main className="flex-1 flex flex-col overflow-hidden">
+          <div className="flex-shrink-0 p-2">
+            <div className="h-[280px]">
+              <MemoizedHeroCard />
+            </div>
+          </div>
+          
+          <div className="flex-1 overflow-y-auto scrollbar-hide p-2 space-y-5">
+            <MemoizedFeaturedCarousel />
+            <MemoizedWhatsappGroupsCard />
+            <GainsNotificationsPanel />
+            <MemoizedCharacterCarousel />
+            <div>
+              <FrenteirosTriggerCard 
+                isOpen={showFrenteiros}
+                onClick={() => setShowFrenteiros((prev) => !prev)} 
+              />
+              {showFrenteiros && (
+                <Suspense fallback={
+                  <div className="flex items-center justify-center h-48">
+                    <Loader2 className="w-8 h-8 animate-spin text-primary" />
+                  </div>
+                }>
+                  <div className="overflow-hidden data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up">
+                    <FrenteirosGrid />
+                  </div>
+                </Suspense>
+              )}
+            </div>
+            <div className="mb-5">
+              <MemoizedNetflixAulas />
+            </div>
+          </div>
+
+          <div className="flex-shrink-0 p-2">
+            <div className="h-[250px]">
+              <ChatPanel />
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col sm:flex-row overflow-hidden">
       
@@ -52,16 +116,16 @@ export default function LauncherPage() {
         <div className="overflow-auto scrollbar-hide flex-1">
           <div className="mt-4 flex flex-col gap-5">
             
-            <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="min-h-[360px]">
-              <Panel defaultSize={isMobile ? 100 : 75} minSize={30} className="overflow-hidden">
+            <PanelGroup direction={'horizontal'} className="min-h-[360px]">
+              <Panel defaultSize={75} minSize={30} className="overflow-hidden">
                 <div className="h-full">
                   <MemoizedHeroCard />
                 </div>
               </Panel>
-              <PanelResizeHandle className={isMobile ? 'h-4 w-full flex justify-center' : 'w-4 flex items-center justify-center bg-transparent group'}>
-                <div className={isMobile ? 'h-1 w-10 mx-auto rounded-full bg-border group-hover:bg-primary transition-colors' : "w-1 h-10 rounded-full bg-border group-hover:bg-primary transition-colors"} />
+              <PanelResizeHandle className={'w-4 flex items-center justify-center bg-transparent group'}>
+                <div className={"w-1 h-10 rounded-full bg-border group-hover:bg-primary transition-colors"} />
               </PanelResizeHandle>
-              <Panel defaultSize={isMobile ? 100 : 25} minSize={20} className="overflow-hidden">
+              <Panel defaultSize={25} minSize={20} className="overflow-hidden">
                  <div className="h-full">
                   <ChatPanel />
                 </div>
@@ -72,16 +136,16 @@ export default function LauncherPage() {
               <MemoizedFeaturedCarousel />
             </div>
 
-            <PanelGroup direction={isMobile ? 'vertical' : 'horizontal'} className="min-h-[360px]">
-              <Panel defaultSize={isMobile ? 100 : 60} minSize={30} className="overflow-hidden">
+            <PanelGroup direction={'horizontal'} className="min-h-[360px]">
+              <Panel defaultSize={60} minSize={30} className="overflow-hidden">
                 <div className="h-full">
                   <MemoizedWhatsappGroupsCard />
                 </div>
               </Panel>
-               <PanelResizeHandle className={isMobile ? 'h-4 w-full flex justify-center' : 'w-4 flex items-center justify-center bg-transparent group'}>
-                <div className={isMobile ? 'h-1 w-10 mx-auto rounded-full bg-border group-hover:bg-primary transition-colors' : "w-1 h-10 rounded-full bg-border group-hover:bg-primary transition-colors"} />
+               <PanelResizeHandle className={'w-4 flex items-center justify-center bg-transparent group'}>
+                <div className={"w-1 h-10 rounded-full bg-border group-hover:bg-primary transition-colors"} />
               </PanelResizeHandle>
-              <Panel defaultSize={isMobile ? 100 : 40} minSize={25} className="overflow-hidden">
+              <Panel defaultSize={40} minSize={25} className="overflow-hidden">
                   <div className="h-full">
                     <GainsNotificationsPanel />
                   </div>
