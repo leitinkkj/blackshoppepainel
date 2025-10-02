@@ -4,10 +4,9 @@
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
 import { ProductGrid } from '@/components/black-shoppe/ProductGrid';
 import { CategoryGrid } from '@/components/black-shoppe/CategoryGrid';
-import { products, niches, showcaseSlides } from '@/lib/placeholder-data';
+import { products, niches } from '@/lib/placeholder-data';
 import { useEffect, useState } from 'react';
 import { Pagination } from '@/components/ui/pagination';
-import { ShowcaseCarousel } from '@/components/black-shoppe/ShowcaseCarousel';
 
 
 // Função para embaralhar o array de produtos
@@ -74,11 +73,6 @@ export default function MarketplacePage() {
                 </h2>
             </div>
             <CategoryGrid categories={categoryImages} />
-        </section>
-
-        {/* Novidades Showcase */}
-        <section className="px-4 md:px-8 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-          <ShowcaseCarousel slides={showcaseSlides} />
         </section>
 
         {/* Todos os Produtos */}
