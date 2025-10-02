@@ -42,21 +42,21 @@ export const FornecedorCard = React.memo(function FornecedorCard({ fornecedor, i
             <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-cover" style={{ backgroundImage: `url(${placeholderImages.backgrounds.holographic})` }}></div>
             <div className="absolute inset-0 bg-gradient-to-tr from-black/90 via-black/80 to-blue-900/40 opacity-80 group-hover:opacity-100 transition-opacity"></div>
             
-            <div className="relative h-full flex flex-col items-center justify-between text-center p-4 z-10">
+            <div className="relative h-full flex flex-col items-center justify-between text-center p-3 sm:p-4 z-10">
                 <div className="w-full flex justify-between items-center">
                     <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/10">
                         <CategoryIcon className="w-5 h-5 text-blue-400" />
                     </div>
                 </div>
 
-                <div className="flex flex-col items-center">
+                <div className="flex flex-col items-center flex-grow justify-center">
                     <div className="relative mb-3">
                         <Image 
                             src={fornecedor.avatarUrl}
                             alt={fornecedor.nome}
                             width={80}
                             height={80}
-                            className="rounded-full"
+                            className="rounded-full w-16 h-16 sm:w-20 sm:h-20"
                         />
                         <div className={cn(
                             "absolute -inset-1 rounded-full border-2 animate-pulse-slow",
@@ -64,12 +64,12 @@ export const FornecedorCard = React.memo(function FornecedorCard({ fornecedor, i
                         )} />
                     </div>
 
-                    <h3 className="font-headline text-lg font-bold text-white truncate w-full group-hover:text-blue-300 transition-colors scan-line-text">{fornecedor.nome}</h3>
+                    <h3 className="font-headline text-base sm:text-lg font-bold text-white truncate w-full group-hover:text-blue-300 transition-colors scan-line-text">{fornecedor.nome}</h3>
                 </div>
 
-                <Button className="w-full font-bold bg-green-500/90 text-white hover:bg-green-500 animate-glow-green shadow-[0_0_15px_#00ff8890] mt-4">
-                    <WhatsappIcon className="mr-2 h-5 w-5" />
-                    Chamar no WhatsApp
+                <Button size="sm" className="w-full font-bold bg-green-500/90 text-white hover:bg-green-500 animate-glow-green shadow-[0_0_15px_#00ff8890] mt-4 text-xs sm:text-sm h-9 sm:h-10">
+                    <WhatsappIcon className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+                    WhatsApp
                 </Button>
             </div>
         </a>

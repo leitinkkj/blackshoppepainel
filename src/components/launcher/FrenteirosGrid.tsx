@@ -1,3 +1,4 @@
+
 import { FrenteiroCard } from "./FrenteiroCard";
 import placeholderImages from '@/app/lib/placeholder-images.json';
 
@@ -27,7 +28,7 @@ export function FrenteirosGrid() {
 
   return (
     <div className="flex flex-col items-center py-8">
-      <div className="flex flex-col items-center gap-0 -space-y-10">
+      <div className="flex flex-col items-center gap-0 -space-y-8 sm:-space-y-10">
         {layout.map((count, rowIndex) => {
           const rowFrenteiros = frenteirosData.slice(currentIndex, currentIndex + count);
           currentIndex += count;

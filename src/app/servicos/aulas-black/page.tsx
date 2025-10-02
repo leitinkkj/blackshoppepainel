@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -18,7 +19,7 @@ export default function AulasBlackPage() {
     <div className="h-screen w-screen flex flex-col overflow-hidden">
       <AppHeader />
 
-      <main className="flex-1 relative flex overflow-hidden">
+      <main className="flex-1 relative flex flex-col overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -28,13 +29,13 @@ export default function AulasBlackPage() {
             className="object-cover"
           />
           <div className="absolute inset-0 bg-black/60" />
-           <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent" />
+           <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-black via-black/70 to-transparent" />
         </div>
 
         {/* Content */}
-        <div className="relative z-10 w-full h-full flex flex-col md:flex-row">
-          {/* Left Side */}
-          <div className="w-full md:w-3/5 flex items-center justify-center p-4 text-center md:text-left">
+        <div className="relative z-10 w-full h-full flex flex-col flex-1">
+          {/* Top Section */}
+          <div className="w-full flex-grow flex items-center justify-center p-4 text-center md:text-left">
             <div className="md:pl-8 lg:pl-16">
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white uppercase tracking-wider neon-glow font-orbitron">
                 Aulas Black Shoppe
@@ -57,12 +58,12 @@ export default function AulasBlackPage() {
             </div>
           </div>
 
-          {/* Right Side */}
-          <div className="w-full md:w-2/5 flex flex-col justify-center h-full py-6 md:py-10">
-             <ScrollArea className="h-full w-full px-4 md:pr-4">
-                <div className="flex flex-row md:flex-col items-center gap-5">
+          {/* Bottom Section - Carousel */}
+          <div className="w-full flex-shrink-0 py-6 md:py-10">
+             <ScrollArea className="w-full px-4 md:pr-4">
+                <div className="flex items-center gap-5 pb-4">
                     {courses.map((course) => (
-                        <Link key={course.id} href={`/servicos/aulas-black/${course.slug}`} className="w-full max-w-xs md:w-[320px] flex-shrink-0">
+                        <Link key={course.id} href={`/servicos/aulas-black/${course.slug}`} className="w-full max-w-[300px] sm:w-[320px] flex-shrink-0">
                             <NetflixModuleCard 
                                 title={course.title}
                                 thumbnailUrl={course.thumbnail}
