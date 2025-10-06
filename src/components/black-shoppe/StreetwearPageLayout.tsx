@@ -6,6 +6,11 @@ import { products as allProducts } from '@/lib/placeholder-data';
 import React from 'react';
 
 const productSections = [
+  { title: "Blusas e Moletons (Novo Fornecedor)", category: "Blusas/Moletons" },
+  { title: "Camisas e Polos (Novo Fornecedor)", category: "Camisas/Polos" },
+  { title: "Calças, Bermudas e Shorts (Novo Fornecedor)", category: "Calças/Bermudas/Shorts" },
+  { title: "Cuecas (Novo Fornecedor)", category: "Cuecas" },
+  { title: "Meias (Novo Fornecedor)", category: "Meias" },
   { title: "Calças, Shorts e Cuecas", category: "Calças/Shorts/Cuecas" },
   { title: "Camisas", category: "Camisas" },
   { title: "Camisas de Time", category: "Camisas de Time" },
@@ -30,3 +35,5 @@ export function StreetwearPageLayout() {
     </div>
   );
 }
+
+    
