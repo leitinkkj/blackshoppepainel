@@ -2,32 +2,70 @@
 'use client';
 
 import { ProductGrid } from '@/components/black-shoppe/ProductGrid';
-import { products as allProducts } from '@/lib/placeholder-data';
-import React from 'react';
+import { products as allProducts, Product } from '@/lib/placeholder-data';
+import React, { useMemo } from 'react';
 
-const productSections = [
-  { title: "Blusas e Moletons (Novo Fornecedor)", category: "Blusas/Moletons" },
-  { title: "Camisas e Polos (Novo Fornecedor)", category: "Camisas/Polos" },
-  { title: "Calças, Bermudas e Shorts (Novo Fornecedor)", category: "Calças/Bermudas/Shorts" },
-  { title: "Cuecas (Novo Fornecedor)", category: "Cuecas" },
-  { title: "Meias (Novo Fornecedor)", category: "Meias" },
-  { title: "Calças, Shorts e Cuecas", category: "Calças/Shorts/Cuecas" },
-  { title: "Camisas", category: "Camisas" },
-  { title: "Camisas de Time", category: "Camisas de Time" },
-  { title: "Moda Infantil", category: "Moda Infantil" },
-  { title: "Área Feminina", category: "Área Feminina" },
-];
+// Mapeamento de categorias originais para novas subcategorias mais limpas
+const subcategoryMap: Record<string, string> = {
+  'Blusas/Moletons': 'Blusas e Moletons',
+  'Camisas/Polos': 'Camisas e Polos',
+  'Calças/Bermudas/Shorts': 'Calças, Bermudas e Shorts',
+  'Cuecas': 'Cuecas',
+  'Meias': 'Meias',
+  'Calças/Shorts/Cuecas': 'Calças, Shorts e Cuecas (SS)',
+  'Camisas': 'Camisas (SS)',
+  'Camisas de Time': 'Camisas de Time',
+  'Moda Infantil': 'Moda Infantil',
+  'Área Feminina': 'Moda Feminina',
+};
+
+// Função para agrupar produtos por subcategoria
+const groupProductsBySubcategory = (products: Product[]) => {
+  return products.reduce((acc, product) => {
+    const subCategory = subcategoryMap[product.category] || 'Outros';
+    if (!acc[subCategory]) {
+      acc[subCategory] = [];
+    }
+    acc[subCategory].push(product);
+    return acc;
+  }, {} as Record<string, Product[]>);
+};
 
 export function StreetwearPageLayout() {
+  const streetwearProducts = useMemo(() => allProducts.filter(p => 
+    Object.keys(subcategoryMap).includes(p.category)
+  ), []);
+
+  const groupedProducts = useMemo(() => groupProductsBySubcategory(streetwearProducts), [streetwearProducts]);
+  
+  // Ordem de exibição desejada
+  const displayOrder = [
+    'Blusas e Moletons',
+    'Camisas e Polos',
+    'Calças, Bermudas e Shorts',
+    'Cuecas',
+    'Meias',
+    'Camisas (SS)',
+    'Calças, Shorts e Cuecas (SS)',
+    'Camisas de Time',
+    'Moda Infantil',
+    'Moda Feminina',
+    'Outros'
+  ];
+
+  const sortedSubcategories = useMemo(() => 
+    displayOrder.filter(sub => groupedProducts[sub] && groupedProducts[sub].length > 0)
+  , [groupedProducts]);
+
   return (
     <div className="w-full max-w-screen-2xl mx-auto p-4 md:p-8 space-y-12">
-      {productSections.map(section => {
-        const sectionProducts = allProducts.filter(p => p.category === section.category);
-        if (sectionProducts.length === 0) return null;
+      {sortedSubcategories.map(subCategory => {
+        const sectionProducts = groupedProducts[subCategory];
+        if (!sectionProducts || sectionProducts.length === 0) return null;
 
         return (
-          <section key={section.title}>
-            <h2 className="text-2xl md:text-3xl font-headline font-bold text-white soft-glow mb-6">{section.title}</h2>
+          <section key={subCategory}>
+            <h2 className="text-2xl md:text-3xl font-headline font-bold text-white soft-glow mb-6">{subCategory}</h2>
             <ProductGrid products={sectionProducts} />
           </section>
         );
@@ -35,5 +73,3 @@ export function StreetwearPageLayout() {
     </div>
   );
 }
-
-    
