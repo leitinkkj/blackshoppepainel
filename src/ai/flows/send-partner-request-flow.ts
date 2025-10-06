@@ -65,8 +65,6 @@ const sendPartnerRequestFlow = ai.defineFlow(
     outputSchema: SendPartnerRequestOutputSchema,
   },
   async (input) => {
-    console.log('Recebida solicitação de parceria:', input);
-
     // TODO: Substituir este bloco pela lógica real de envio de email.
     // Exemplo:
     //

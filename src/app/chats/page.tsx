@@ -236,7 +236,7 @@ export default function ChatsPage() {
                               <Button variant="ghost" size="icon">
                               <Paperclip className="h-5 w-5" />
                               </Button>
-                              <Button size="sm" onClick={handleSendMessage}>
+                              <Button size="icon" onClick={handleSendMessage} className="w-9 h-9">
                                <Send className="h-4 w-4" />
                               </Button>
                           </div>
