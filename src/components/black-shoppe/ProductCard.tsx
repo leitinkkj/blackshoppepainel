@@ -7,12 +7,13 @@ import { Button } from '../ui/button';
 import React from 'react';
 
 export const ProductCard = React.memo(function ProductCard({ product }: { product: any }) {
-  const { name, price, imageUrl, imageHint, isPromo, rating } = product;
-  const whatsappUrl = "https://api.whatsapp.com/send?phone=5567996058345";
+  const { name, price, imageUrl, imageHint, isPromo, rating, redirectUrl } = product;
+  const defaultWhatsappUrl = "https://api.whatsapp.com/send?phone=5567996058345";
+  const targetUrl = redirectUrl || defaultWhatsappUrl;
 
   return (
     <a 
-      href={whatsappUrl} 
+      href={targetUrl} 
       target="_blank" 
       rel="noopener noreferrer"
       className="group relative block overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all duration-300 hover:shadow-glow hover:border-primary/50"

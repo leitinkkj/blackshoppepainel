@@ -7,6 +7,7 @@ import { products, suppliers, niches } from '@/lib/placeholder-data';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ElectronicsPageLayout } from '@/components/black-shoppe/ElectronicsPageLayout';
+import { StreetwearPageLayout } from '@/components/black-shoppe/StreetwearPageLayout';
 
 export default function NichePage({ params }: { params: { slug: string } }) {
   const { slug } = params;
@@ -23,6 +24,18 @@ export default function NichePage({ params }: { params: { slug: string } }) {
         <main className="flex-1 flex flex-col w-full overflow-y-auto">
            <NicheHeader niche={niche} />
            <ElectronicsPageLayout />
+        </main>
+      </div>
+    )
+  }
+
+  if (slug === 'street-wear') {
+    return (
+       <div className="min-h-screen bg-transparent text-foreground flex flex-col">
+        <AppHeader />
+        <main className="flex-1 flex flex-col w-full overflow-y-auto">
+           <NicheHeader niche={niche} />
+           <StreetwearPageLayout />
         </main>
       </div>
     )
