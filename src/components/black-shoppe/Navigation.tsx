@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -81,14 +82,14 @@ export function Navigation({ isMobile = false, onLinkClick }: NavigationProps) {
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <Link href="/marketplace" passHref>
+          <Link href="/marketplace" legacyBehavior passHref>
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>
               Marketplace
             </NavigationMenuLink>
           </Link>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <Link href="/servicos/aulas-black" passHref>
+          <Link href="/servicos/aulas-black" legacyBehavior passHref>
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>
               Aulas Black
             </NavigationMenuLink>
@@ -113,7 +114,7 @@ export function Navigation({ isMobile = false, onLinkClick }: NavigationProps) {
         </NavigationMenuItem>
         
         <NavigationMenuItem>
-          <Link href="/servicos/sala-vip" passHref>
+          <Link href="/servicos/sala-vip" legacyBehavior passHref>
             <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "font-bold text-primary hover:text-primary/90")}>
               <Gem className="mr-2 h-4 w-4" />
               Sala VIP
@@ -122,7 +123,7 @@ export function Navigation({ isMobile = false, onLinkClick }: NavigationProps) {
         </NavigationMenuItem>
 
         <NavigationMenuItem>
-          <Link href="/servicos/seja-parceiro" passHref>
+          <Link href="/servicos/seja-parceiro" legacyBehavior passHref>
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>
               Seja um Parceiro
             </NavigationMenuLink>
