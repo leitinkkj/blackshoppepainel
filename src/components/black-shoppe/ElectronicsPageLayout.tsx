@@ -4,6 +4,7 @@
 import { ProductGrid } from '@/components/black-shoppe/ProductGrid';
 import { products as allProducts, Product } from '@/lib/placeholder-data';
 import React, { useMemo } from 'react';
+import { SubcategoryNav } from './SubcategoryNav';
 
 // Função para agrupar produtos por uma chave (neste caso, 'category')
 const groupProductsByCategory = (products: Product[]) => {
@@ -31,20 +32,24 @@ export function ElectronicsPageLayout() {
   const groupedProducts = useMemo(() => groupProductsByCategory(electronicProducts), [electronicProducts]);
   const sortedCategories = useMemo(() => Object.keys(groupedProducts).sort((a, b) => a.localeCompare(b)), [groupedProducts]);
 
-
   return (
-    <div className="w-full max-w-screen-2xl mx-auto p-4 md:p-8 space-y-12">
-      {sortedCategories.map(category => {
-        const sectionProducts = groupedProducts[category];
-        if (!sectionProducts || sectionProducts.length === 0) return null;
+    <div className="w-full max-w-screen-2xl mx-auto md:p-8 space-y-12">
+        <SubcategoryNav subcategories={sortedCategories} />
+        <div className="p-4 md:p-0">
+            {sortedCategories.map(category => {
+                const sectionProducts = groupedProducts[category];
+                if (!sectionProducts || sectionProducts.length === 0) return null;
 
-        return (
-          <section key={category}>
-            <h2 className="text-2xl md:text-3xl font-headline font-bold text-white soft-glow mb-6">{category}</h2>
-            <ProductGrid products={sectionProducts} />
-          </section>
-        );
-      })}
+                const sectionId = category.toLowerCase().replace(/ /g, '-').replace(/[^a-z0-9-]/g, '');
+
+                return (
+                <section key={category} id={sectionId} className="pt-20 -mt-20">
+                    <h2 className="text-2xl md:text-3xl font-headline font-bold text-white soft-glow mb-6">{category}</h2>
+                    <ProductGrid products={sectionProducts} />
+                </section>
+                );
+            })}
+        </div>
     </div>
   );
 }
