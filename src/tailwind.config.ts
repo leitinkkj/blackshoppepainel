@@ -110,6 +110,10 @@ const config: Config = {
           '90%': { 'clip-path': 'inset(80% 0 10% 0)' },
           '100%': { 'clip-path': 'inset(90% 0 0% 0)' },
         },
+        'bubble-enter': {
+          from: { opacity: '0', transform: 'scale(0.9) translateY(5px)' },
+          to: { opacity: '1', transform: 'scale(1) translateY(0)' },
+        }
       },
       animation: {
         'fade-in-up': 'fade-in-up 280ms ease-out forwards',
@@ -118,6 +122,7 @@ const config: Config = {
         'button-pulse': 'button-pulse 2s infinite',
         'neon-breath': 'neon-breath 4s ease-in-out infinite',
         'glow-green': 'glow-green 2.5s ease-in-out infinite',
+        'bubble-enter': 'bubble-enter 200ms ease-out forwards',
       },
     },
   },
