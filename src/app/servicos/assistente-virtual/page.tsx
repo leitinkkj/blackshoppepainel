@@ -67,11 +67,8 @@ export default function AssistenteVirtualPage() {
             
             let assistantResponse = 'Não recebi uma resposta válida.';
             if (typeof data === 'object' && data !== null) {
-                // Tenta extrair a mensagem de propriedades comuns.
-                // Se a propriedade existir, usa ela, senão tenta a próxima.
-                assistantResponse = data.message || data.answer || data.text || JSON.stringify(data, null, 2);
+                assistantResponse = data.output || data.message || data.answer || data.text || JSON.stringify(data, null, 2);
             } else if (typeof data === 'string') {
-                // Se a resposta já for uma string, usa diretamente.
                 assistantResponse = data;
             }
 
@@ -90,7 +87,6 @@ export default function AssistenteVirtualPage() {
     const handleTipClick = (tip: string) => {
         if (isLoading) return;
         setInputValue(tip);
-        // Foca no input após clicar na dica
         document.getElementById('chat-input')?.focus();
     }
 
