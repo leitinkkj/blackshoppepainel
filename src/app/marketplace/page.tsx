@@ -36,7 +36,7 @@ const categoryImages = niches
     bgColor: `bg-card`
   }))
   .sort((a, b) => (a.size === 'large' ? -1 : 1)) // Garante que os grandes venham primeiro
-  .slice(0, 8); // Limita a 8 categorias
+  .slice(0, 8);
 
 
 const PRODUCTS_PER_PAGE = 20;
