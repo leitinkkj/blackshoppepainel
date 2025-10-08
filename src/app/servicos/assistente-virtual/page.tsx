@@ -65,8 +65,12 @@ export default function AssistenteVirtualPage() {
 
             const data = await response.json();
             
-            // Assumindo que a resposta do n8n venha em um formato como { answer: "..." } ou similar
-            const assistantResponse = data.answer || data.text || (typeof data === 'string' ? data : 'Não recebi uma resposta válida.');
+            let assistantResponse = 'Não recebi uma resposta válida.';
+            if (typeof data === 'object' && data !== null) {
+                assistantResponse = data.message || data.answer || data.text || JSON.stringify(data);
+            } else if (typeof data === 'string') {
+                assistantResponse = data;
+            }
 
             const assistantMessage: Message = { role: 'assistant', content: assistantResponse };
             setMessages(prev => [...prev, assistantMessage]);
