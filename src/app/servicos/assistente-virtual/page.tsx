@@ -67,8 +67,11 @@ export default function AssistenteVirtualPage() {
             
             let assistantResponse = 'Não recebi uma resposta válida.';
             if (typeof data === 'object' && data !== null) {
-                assistantResponse = data.message || data.answer || data.text || JSON.stringify(data);
+                // Tenta extrair a mensagem de propriedades comuns.
+                // Se a propriedade existir, usa ela, senão tenta a próxima.
+                assistantResponse = data.message || data.answer || data.text || JSON.stringify(data, null, 2);
             } else if (typeof data === 'string') {
+                // Se a resposta já for uma string, usa diretamente.
                 assistantResponse = data;
             }
 
@@ -136,7 +139,7 @@ export default function AssistenteVirtualPage() {
                                             ? 'bg-primary text-primary-foreground'
                                             : 'bg-muted'
                                     )}>
-                                        <p>{msg.content}</p>
+                                        <p className="whitespace-pre-wrap">{msg.content}</p>
                                     </div>
                                      {msg.role === 'user' && (
                                         <Avatar className="w-10 h-10">
@@ -172,7 +175,7 @@ export default function AssistenteVirtualPage() {
                             disabled={isLoading}
                             className="w-full rounded-full pl-12 pr-24 py-6 text-lg border-2 border-primary/50 bg-input focus:border-primary focus:shadow-[0_0_15px_hsl(var(--primary)/0.5)]"
                         />
-                        <Button type="submit" size="icon" disabled={isLoading} className="absolute right-3 rounded-full w-12 h-12 bg-primary hover:bg-primary/90 neon-orange-box-shadow">
+                        <Button type="submit" size="icon" disabled={isLoading || !inputValue.trim()} className="absolute right-3 rounded-full w-12 h-12 bg-primary hover:bg-primary/90 neon-orange-box-shadow">
                             {isLoading ? <div className="w-6 h-6 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin" /> : <Send className="w-6 h-6" />}
                         </Button>
                     </form>
