@@ -1,4 +1,5 @@
 
+
 import placeholderImages from '@/app/lib/placeholder-images.json';
 import {
   Shirt,
@@ -138,8 +139,14 @@ export const suppliers: Supplier[] = [
 
 const ssRedirectUrl = "https://instabio.cc/Grupossconfeccoes";
 const newSupplierRedirectUrl = "https://wa.me/message/3U4WVMIQOQXGK1";
+const accessoriesRedirectUrl = "https://wa.me/message/3U4WVMIQOQXGK1";
 
 export const products: Product[] = [
+  ...[
+    { name: "BONES PREMIUM", price: 18.99, images: ["https://i.imgur.com/TU7xJJe.jpeg", "https://i.imgur.com/qKlGhCi.jpeg", "https://i.imgur.com/ZzI7tq1.jpeg", "https://i.imgur.com/a9jdkJG.jpeg", "https://i.imgur.com/Oj9rMZ4.jpeg", "https://i.imgur.com/DufEbUq.jpeg", "https://i.imgur.com/HJFtfl9.jpeg", "https://i.imgur.com/9sQzxlp.jpeg"]},
+    { name: "BONÉ LACOSTE SPORT", price: 29.99, images: ["https://i.imgur.com/YpIW16d.jpeg", "https://i.imgur.com/X0G2Ba0.jpeg", "https://i.imgur.com/fHQwMmv.jpeg", "https://i.imgur.com/sw4uXlx.jpeg", "https://i.imgur.com/ALYCwhJ.jpeg", "https://i.imgur.com/WmDSSom.jpeg"]},
+  ].flatMap((product, pIndex) => product.images.map((img, iIndex) => ({ id: `acessorio-bone-${pIndex}-${iIndex}`, supplierId: 8, name: `${product.name} ${product.images.length > 1 ? iIndex + 1 : ''}`, category: 'Bonés', price: product.price, imageUrl: img, imageHint: 'cap', isPromo: true, rating: 4.9, redirectUrl: accessoriesRedirectUrl }))),
+
   ...[
     { name: "MOLETOM GOLA CARECA 3 CABOS", price: 39.99, images: ["https://i.imgur.com/Y0jjMDY.jpeg", "https://i.imgur.com/vumeEfm.jpeg", "https://i.imgur.com/nlll4nr.jpeg", "https://i.imgur.com/7i2ni78.jpeg", "https://i.imgur.com/sR8yZtO.jpeg", "https://i.imgur.com/PPJv5io.jpeg", "https://i.imgur.com/H8waNQL.jpeg", "https://i.imgur.com/Y1Gitp8.jpeg", "https://i.imgur.com/2258eZo.jpeg", "https://i.imgur.com/rKzgvO6.jpeg", "https://i.imgur.com/wN6r0cW.jpeg"] },
     { name: "MOLETOM CANGURU 3 CABOS", price: 45.99, images: ["https://i.imgur.com/qNZQlj6.jpeg", "https://i.imgur.com/ftzZzaH.jpeg", "https://i.imgur.com/RZKSNke.jpeg", "https://i.imgur.com/Hd2bzvs.jpeg", "https://i.imgur.com/5jlOq6p.jpeg", "https://i.imgur.com/0oDKwYr.jpeg", "https://i.imgur.com/ru6MYTc.jpeg", "https://i.imgur.com/txbKLeD.jpeg"] },

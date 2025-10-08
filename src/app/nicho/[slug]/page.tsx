@@ -10,6 +10,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ElectronicsPageLayout } from '@/components/black-shoppe/ElectronicsPageLayout';
 import { StreetwearPageLayout } from '@/components/black-shoppe/StreetwearPageLayout';
+import { AccessoriesPageLayout } from '@/components/black-shoppe/AccessoriesPageLayout';
 
 export default function NichePage({ params }: { params: { slug: string } }) {
   const { slug } = params;
@@ -26,6 +27,10 @@ export default function NichePage({ params }: { params: { slug: string } }) {
 
       if (slug === 'street-wear') {
         return <StreetwearPageLayout />;
+      }
+      
+      if (slug === 'acessorios') {
+        return <AccessoriesPageLayout />;
       }
 
       const nicheSuppliers = suppliers.filter(s => s.nicheSlug === slug).map(supplier => ({
