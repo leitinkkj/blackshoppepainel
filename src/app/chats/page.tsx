@@ -73,7 +73,7 @@ export default function ChatsPage() {
 
   const handleSendMessage = () => {
     if (newMessage.trim() === '' || !activeChat) return;
-
+    const now = new Date();
     const newMsg: Message = {
       uid: String(Date.now()),
       chatId: activeChat.id,
@@ -82,10 +82,7 @@ export default function ChatsPage() {
           avatarURL: 'https://picsum.photos/seed/me/40/40',
       },
       text: newMessage,
-      timestamp: new Date().toLocaleTimeString('pt-BR', {
-        hour: '2-digit',
-        minute: '2-digit',
-      }),
+      timestamp: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
       role: 'user',
     };
 
