@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -18,7 +19,7 @@ import Link from 'next/link';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
 
 const mainNavItems = [
-  { icon: Play, label: 'Launch', href: '/' },
+  { icon: Play, label: 'Início', href: '/' },
   { icon: ShoppingBag, label: 'Marketplace', href: '/marketplace' },
   { icon: CommunityIcon, label: 'Fornecedores', href: '/fornecedores' },
   { icon: MessageSquare, label: 'Chats', href: '/chats' },
