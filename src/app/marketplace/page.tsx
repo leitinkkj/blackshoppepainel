@@ -32,7 +32,7 @@ const categoryImages = niches
     title: niche.name,
     slug: niche.slug,
     imageUrl: niche.imageUrl!,
-    size: ["pods-cigarros-eletronicos", "street-wear", "perfumes", "acessorios"].includes(niche.slug) ? "large" as const : "small" as const,
+    size: ["pods-cigarros-eletronicos", "street-wear", "perfumes", "acessorios", "relogios", "eletronicos"].includes(niche.slug) ? "large" as const : "small" as const,
     bgColor: `bg-card`
   }))
   .sort((a, b) => (a.size === 'large' ? -1 : 1)) // Garante que os grandes venham primeiro
