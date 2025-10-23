@@ -82,14 +82,14 @@ export function Navigation({ isMobile = false, onLinkClick }: NavigationProps) {
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <Link href="/marketplace" legacyBehavior passHref>
+          <Link href="/marketplace" legacyBehavior={false} passHref>
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>
               Marketplace
             </NavigationMenuLink>
           </Link>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <Link href="/servicos/aulas-black" legacyBehavior passHref>
+          <Link href="/servicos/aulas-black" legacyBehavior={false} passHref>
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>
               Aulas Black
             </NavigationMenuLink>
@@ -114,7 +114,7 @@ export function Navigation({ isMobile = false, onLinkClick }: NavigationProps) {
         </NavigationMenuItem>
         
         <NavigationMenuItem>
-          <Link href="/servicos/sala-vip" legacyBehavior passHref>
+          <Link href="/servicos/sala-vip" legacyBehavior={false} passHref>
             <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "font-bold text-primary hover:text-primary/90")}>
               <Gem className="mr-2 h-4 w-4" />
               Sala VIP
@@ -123,7 +123,7 @@ export function Navigation({ isMobile = false, onLinkClick }: NavigationProps) {
         </NavigationMenuItem>
 
         <NavigationMenuItem>
-          <Link href="/servicos/seja-parceiro" legacyBehavior passHref>
+          <Link href="/servicos/seja-parceiro" legacyBehavior={false} passHref>
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>
               Seja um Parceiro
             </NavigationMenuLink>
@@ -142,21 +142,22 @@ const ListItem = React.forwardRef<
   return (
     <li>
       <NavigationMenuLink asChild>
-        <Link
-          href={props.href || ''}
+        <a
           ref={ref}
           className={cn(
             "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
             className
           )}
+          {...props}
         >
           <div className="text-sm font-medium leading-none">{title}</div>
           <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
             {children}
           </p>
-        </Link>
+        </a>
       </NavigationMenuLink>
     </li>
   )
 })
 ListItem.displayName = "ListItem"
+
