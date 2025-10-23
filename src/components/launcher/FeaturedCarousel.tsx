@@ -9,15 +9,16 @@ import {
 import { FeaturedCard } from './FeaturedCard';
 import placeholderImages from '@/app/lib/placeholder-images.json';
 
-const featuredItems = [
-    { title: "Aulas Black", subtitle: "Estratégias para decolar seu negócio.", imageUrl: placeholderImages.launcher.featured_1 },
-    { title: "Assistente Virtual", subtitle: "Seu coach de IA para resolver problemas.", imageUrl: placeholderImages.launcher.featured_1 },
-    { title: "Buscador de Promoções", subtitle: "Garimpe as melhores ofertas do país.", imageUrl: placeholderImages.launcher.featured_1 },
-    { title: "Sala VIP", subtitle: "Acesso exclusivo e networking de elite.", imageUrl: placeholderImages.launcher.featured_1 },
+const featuredItems: { title: string; subtitle: string; imageUrl: string }[] = [
+    // Itens removidos conforme solicitado.
 ];
 
 
 export function FeaturedCarousel() {
+  if (featuredItems.length === 0) {
+    return null; // Não renderiza o carrossel se não houver itens.
+  }
+
   return (
     <div className="relative w-full">
       <Carousel
