@@ -18,7 +18,7 @@ import Link from 'next/link';
 import { BlackShoppeLogo } from '../black-shoppe/BlackShoppeLogo';
 
 const mainNavItems = [
-  { icon: Play, label: 'Launch', href: '/' },
+  { icon: Play, label: 'Início', href: '/' },
   { icon: ShoppingBag, label: 'Marketplace', href: '/marketplace' },
   { icon: CommunityIcon, label: 'Fornecedores', href: '/fornecedores' },
   { icon: MessageSquare, label: 'Chats', href: '/chats' },
@@ -45,7 +45,7 @@ type NavLinkProps = {
 }
 
 const NavLink = ({ icon: Icon, label, href, onClick }: NavLinkProps) => (
-    <Link href={href} onClick={onClick} className="flex items-center gap-4 p-3 rounded-lg text-foreground/80 hover:bg-white/5 hover:text-white transition-colors">
+    <Link href={href} onClick={onClick} prefetch={false} className="flex items-center gap-4 p-3 rounded-lg text-foreground/80 hover:bg-white/5 hover:text-white transition-colors">
         <Icon className="w-6 h-6 text-primary" />
         <span className="font-semibold text-base">{label}</span>
     </Link>

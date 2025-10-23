@@ -53,7 +53,7 @@ const SidebarButton = ({
      <TooltipProvider delayDuration={100}>
         <Tooltip>
             <TooltipTrigger asChild>
-                {href ? <Link href={href}>{buttonContent}</Link> : <button>{buttonContent}</button>}
+                {href ? <Link href={href} prefetch={false}>{buttonContent}</Link> : <button>{buttonContent}</button>}
             </TooltipTrigger>
             <TooltipContent side="right" className="ml-2">
                 <p>{label}</p>
