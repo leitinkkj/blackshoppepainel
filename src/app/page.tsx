@@ -5,7 +5,6 @@ import * as React from 'react';
 import { Suspense } from 'react';
 import { TopBar } from '@/components/launcher/TopBar';
 import { HeroCard } from '@/components/launcher/HeroCard';
-import { ChatPanel } from '@/components/launcher/ChatPanel';
 import { FeaturedCarousel } from '@/components/launcher/FeaturedCarousel';
 import { Sidebar } from '@/components/launcher/Sidebar';
 import {
@@ -32,7 +31,7 @@ const MemoizedFeaturedCarousel = React.memo(FeaturedCarousel);
 const MemoizedWhatsappGroupsCard = React.memo(WhatsappGroupsCard);
 const MemoizedCharacterCarousel = React.memo(CharacterCarousel);
 const MemoizedNetflixAulas = React.memo(NetflixAulas);
-const MemoizedChatPanel = React.memo(ChatPanel);
+const MemoizedGainsNotificationsPanel = React.memo(GainsNotificationsPanel);
 
 
 export default function LauncherPage() {
@@ -73,7 +72,7 @@ export default function LauncherPage() {
           </div>
           <MemoizedFeaturedCarousel />
           <MemoizedWhatsappGroupsCard />
-          <GainsNotificationsPanel />
+          <MemoizedGainsNotificationsPanel />
           <MemoizedCharacterCarousel />
           <div>
             <FrenteirosTriggerCard 
@@ -94,9 +93,6 @@ export default function LauncherPage() {
           </div>
           <div className="mb-5">
             <MemoizedNetflixAulas />
-          </div>
-           <div className="h-[360px]">
-            <MemoizedChatPanel />
           </div>
         </main>
       </div>
@@ -123,7 +119,7 @@ export default function LauncherPage() {
               </PanelResizeHandle>
               <Panel defaultSize={25} minSize={20} className="overflow-hidden">
                  <div className="h-full">
-                  <MemoizedChatPanel />
+                  <MemoizedGainsNotificationsPanel />
                 </div>
               </Panel>
             </PanelGroup>
@@ -132,21 +128,9 @@ export default function LauncherPage() {
               <MemoizedFeaturedCarousel />
             </div>
 
-            <PanelGroup direction={'horizontal'} className="min-h-[360px]">
-              <Panel defaultSize={60} minSize={30} className="overflow-hidden">
-                <div className="h-full">
-                  <MemoizedWhatsappGroupsCard />
-                </div>
-              </Panel>
-               <PanelResizeHandle className={'w-4 flex items-center justify-center bg-transparent group'}>
-                <div className={"w-1 h-10 rounded-full bg-border group-hover:bg-primary transition-colors"} />
-              </PanelResizeHandle>
-              <Panel defaultSize={40} minSize={25} className="overflow-hidden">
-                  <div className="h-full">
-                    <GainsNotificationsPanel />
-                  </div>
-              </Panel>
-            </PanelGroup>
+            <div>
+              <MemoizedWhatsappGroupsCard />
+            </div>
 
             <div>
               <MemoizedCharacterCarousel />

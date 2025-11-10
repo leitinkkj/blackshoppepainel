@@ -11,7 +11,6 @@ import {
   Bot,
   Pickaxe,
   Gem,
-  MessageSquare,
   Users as CommunityIcon, // Renomeado para evitar conflito
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -22,8 +21,6 @@ const mainNavItems = [
   { icon: Play, label: 'Início', href: '/' },
   { icon: ShoppingBag, label: 'Marketplace', href: '/marketplace' },
   { icon: CommunityIcon, label: 'Fornecedores', href: '/fornecedores' },
-  { icon: MessageSquare, label: 'Chats', href: '/chats' },
-  { icon: CommunityIcon, label: 'Comunidade', href: '/comunidade' },
   { icon: User, label: 'Profile', href: '/conta' },
 ];
 
