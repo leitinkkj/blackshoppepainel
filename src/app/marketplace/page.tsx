@@ -1,55 +1,56 @@
 
 'use client';
 
+import * as React from 'react';
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
 import { ProductGrid } from '@/components/black-shoppe/ProductGrid';
-import { CategoryGrid } from '@/components/black-shoppe/CategoryGrid';
 import { products, niches, showcaseSlides } from '@/lib/placeholder-data';
-import { useEffect, useState } from 'react';
+import type { Product, Niche } from '@/lib/placeholder-data';
 import { Pagination } from '@/components/ui/pagination';
 import { ShowcaseCarousel } from '@/components/black-shoppe/ShowcaseCarousel';
-
-
-const categoryImages = niches
-  .filter(niche => niche.imageUrl)
-  .map((niche) => ({
-    title: niche.name,
-    slug: niche.slug,
-    imageUrl: niche.imageUrl!,
-    size: ["pods-cigarros-eletronicos", "street-wear", "perfumes", "acessorios", "relogios", "eletronicos"].includes(niche.slug) ? "large" as const : "small" as const,
-    bgColor: `bg-card`
-  }))
-  .sort((a, b) => {
-    // Prioriza "large"
-    if (a.size === 'large' && b.size !== 'large') return -1;
-    if (b.size === 'large' && a.size !== 'large') return 1;
-    return 0;
-  })
-  .slice(0, 8);
-
+import { CategoryFilter } from '@/components/black-shoppe/CategoryFilter';
 
 const PRODUCTS_PER_PAGE = 20;
 
 export default function MarketplacePage() {
-    const [allProducts, setAllProducts] = useState<(typeof products)>([]);
-    const [currentPage, setCurrentPage] = useState(1);
+    const [allProducts] = React.useState<Product[]>(() => {
+        const sortedProducts = [...products].sort((a, b) => (a.id > b.id ? 1 : -1));
+        return Array(3).fill(null).flatMap((_, i) => 
+            sortedProducts.map(p => ({ ...p, id: `${p.id}-${i}` }))
+        );
+    });
 
-    useEffect(() => {
-      // Ordena os produtos de forma consistente para evitar a mudança de ordem a cada carregamento
-      const sortedProducts = [...products].sort((a, b) => (a.id > b.id ? 1 : -1));
-      const expandedProducts = Array(3).fill(null).flatMap((_, i) => 
-        sortedProducts.map(p => ({ ...p, id: `${p.id}-${i}` }))
-      );
-      setAllProducts(expandedProducts);
-    }, []);
+    const [currentPage, setCurrentPage] = React.useState(1);
+    const [selectedCategory, setSelectedCategory] = React.useState<string>('all');
 
-    const totalPages = Math.ceil(allProducts.length / PRODUCTS_PER_PAGE);
-    const currentProducts = allProducts.slice(
+    const filteredProducts = React.useMemo(() => {
+        if (selectedCategory === 'all') {
+            return allProducts;
+        }
+        const niche = niches.find(n => n.slug === selectedCategory);
+        if (niche) {
+            // Se for uma categoria principal (ex: 'eletronicos'), filtra pelo slug do nicho
+            return allProducts.filter(p => {
+                const productNiche = niches.find(n => n.name === p.category || n.slug === p.category.toLowerCase().replace(/ /g, '-'));
+                // Esta lógica é um placeholder, o ideal seria ter `nicheSlug` em cada produto.
+                // Por agora, vamos simplificar.
+                return p.category.toLowerCase().includes(niche.name.toLowerCase());
+            });
+        }
+        // Se for uma subcategoria (ex: 'Celulares Xiaomi')
+        return allProducts.filter(p => p.category === selectedCategory);
+    }, [allProducts, selectedCategory]);
+
+    React.useEffect(() => {
+        setCurrentPage(1);
+    }, [selectedCategory]);
+
+    const totalPages = Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE);
+    const currentProducts = filteredProducts.slice(
         (currentPage - 1) * PRODUCTS_PER_PAGE,
         currentPage * PRODUCTS_PER_PAGE
     );
     
-
   return (
     <div className="min-h-screen bg-transparent text-foreground flex flex-col">
       <AppHeader />
@@ -60,42 +61,49 @@ export default function MarketplacePage() {
             <ShowcaseCarousel slides={showcaseSlides} />
         </section>
 
-        {/* Categorias */}
-        <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-            <div className="text-center px-4 md:px-8">
-                <h2 
-                    className="relative inline-block text-5xl md:text-7xl font-headline font-bold text-white glitch-text uppercase"
-                    data-text="CATEGORIAS"
-                >
-                    CATEGORIAS
-                </h2>
-            </div>
-            <CategoryGrid categories={categoryImages} />
-        </section>
-
-        {/* Todos os Produtos */}
-        <section className="space-y-6 animate-fade-in-up" style={{ animationDelay: '400ms' }}>
-            <div className="px-4 md:px-8">
+        {/* Seção Principal com Sidebar e Produtos */}
+        <section className="px-4 md:px-8 space-y-6 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+            <div className="text-left">
                 <h2 className="text-3xl md:text-4xl font-headline font-bold text-white soft-glow">Explore a Black Shoppe</h2>
                 <p className="text-lg text-muted-foreground max-w-3xl">
                     Navegue por um universo de produtos e encontre exatamente o que você precisa para sua loja.
                 </p>
             </div>
-            <div className="px-4 md:px-8">
-               <ProductGrid products={currentProducts} />
-            </div>
-             {totalPages > 1 && (
-                <div className="px-4 md:px-8 flex justify-center mt-8">
-                    <Pagination
-                        currentPage={currentPage}
-                        totalPages={totalPages}
-                        onPageChange={(page) => setCurrentPage(page)}
-                    />
+            
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                {/* Sidebar de Filtros */}
+                <aside className="lg:col-span-1">
+                    <div className="sticky top-24">
+                        <CategoryFilter
+                            selectedCategory={selectedCategory}
+                            onCategoryChange={setSelectedCategory}
+                        />
+                    </div>
+                </aside>
+
+                {/* Grade de Produtos e Paginação */}
+                <div className="lg:col-span-3">
+                    {currentProducts.length > 0 ? (
+                        <ProductGrid products={currentProducts} />
+                    ) : (
+                        <div className="flex items-center justify-center h-64 rounded-lg bg-card border border-border">
+                            <p className="text-muted-foreground">Nenhum produto encontrado para esta categoria.</p>
+                        </div>
+                    )}
+
+                    {totalPages > 1 && (
+                        <div className="flex justify-center mt-8">
+                            <Pagination
+                                currentPage={currentPage}
+                                totalPages={totalPages}
+                                onPageChange={(page) => setCurrentPage(page)}
+                            />
+                        </div>
+                    )}
                 </div>
-            )}
+            </div>
         </section>
       </main>
     </div>
   );
 }
-

@@ -38,7 +38,7 @@ const CategoryCard = ({ category }: { category: Category }) => {
 
 export function CategoryGrid({ categories }: { categories: Category[] }) {
     if (!categories || categories.length === 0) {
-        return <p className="text-muted-foreground">Nenhuma categoria encontrada.</p>
+        return null;
     }
     return (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 px-4 md:px-8">
