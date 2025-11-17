@@ -450,7 +450,7 @@ export const products: Product[] = [
   { id: 'juice-king-1', supplierId: 1, name: 'JUICE KING', category: 'Pods Juice King', price: 45.00, imageUrl: 'https://i.imgur.com/lpUB3TZ.jpeg', imageHint: 'vape', isPromo: false, rating: 4.7, redirectUrl: podsRedirectUrl },
   { id: 'lost-mary-mo-20k-1', supplierId: 1, name: 'LOST MARY MO 20K', category: 'Pods Lost Mary', price: 47.00, imageUrl: 'https://i.imgur.com/r5Ctx9R.jpeg', imageHint: 'vape', isPromo: false, rating: 4.8, redirectUrl: podsRedirectUrl },
   { id: 'lost-mary-os-5k-1', supplierId: 1, name: 'LOST MARY OS 5K', category: 'Pods Lost Mary', price: 30.00, imageUrl: 'https://i.imgur.com/yolIRE2.jpeg', imageHint: 'vape', isPromo: true, rating: 4.5, redirectUrl: podsRedirectUrl },
-  { id: 'lost-mary-losgal-25k-1', supplierId:juice-king-1, name: 'LOST MARY LOSGAL 25K', category: 'Pods Lost Mary', price: 45.00, imageUrl: 'https://i.imgur.com/vJ6qGoP.jpeg', imageHint: 'vape', isPromo: false, rating: 4.8, redirectUrl: podsRedirectUrl },
+  { id: 'lost-mary-losgal-25k-1', supplierId: 1, name: 'LOST MARY LOSGAL 25K', category: 'Pods Lost Mary', price: 45.00, imageUrl: 'https://i.imgur.com/vJ6qGoP.jpeg', imageHint: 'vape', isPromo: false, rating: 4.8, redirectUrl: podsRedirectUrl },
   { id: 'lost-mary-mixer-30k-1', supplierId: 1, name: 'LOST MARY MIXER 30K', category: 'Pods Lost Mary', price: 64.00, imageUrl: 'https://i.imgur.com/FkilKuO.png', imageHint: 'vape', isPromo: false, rating: 4.9, redirectUrl: podsRedirectUrl },
   { id: 'rabbebeats-10k-1', supplierId: 1, name: 'Rabbebeats 10k', category: 'Pods Rabbebeats', price: 30.00, imageUrl: 'https://i.imgur.com/a7cFk1s.jpeg', imageHint: 'vape', isPromo: true, rating: 4.5, redirectUrl: podsRedirectUrl },
   { id: 'nikbar-10k-1', supplierId: 1, name: 'NIKBAR 10k', category: 'Pods Nikbar', price: 39.00, imageUrl: 'https://i.imgur.com/uHFEH2b.jpeg', imageHint: 'vape', isPromo: false, rating: 4.6, redirectUrl: podsRedirectUrl },
@@ -625,5 +625,7 @@ export const showcaseSlides = [
   
 // Removido para limpeza, já que os tipos de chat foram movidos para chat-data.ts
 // export type { User, Message };
+
+    
 
     
