@@ -30,7 +30,31 @@ export function ElectronicsPageLayout() {
   ), []);
   
   const groupedProducts = useMemo(() => groupProductsByCategory(electronicProducts), [electronicProducts]);
-  const sortedCategories = useMemo(() => Object.keys(groupedProducts).sort((a, b) => a.localeCompare(b)), [groupedProducts]);
+  
+  // Ordem de exibição desejada
+  const displayOrder = [
+    'Celulares Xiaomi',
+    'Celulares Samsung',
+    'Celulares Motorola',
+    'Celulares Honor',
+    'Celulares OPPO',
+    'Celulares Realme',
+    'iPhones',
+    'Apple Watches',
+    'iPads',
+    'Tablets Samsung',
+    'Tablets Xiaomi',
+    'Robôs Aspiradores',
+    'Caixas de Som',
+    'Video Games',
+    'Patinetes Elétricos',
+    'MacBooks',
+  ];
+
+  const sortedCategories = useMemo(() => 
+    displayOrder.filter(sub => groupedProducts[sub] && groupedProducts[sub].length > 0)
+  , [groupedProducts]);
+
 
   return (
     <div className="w-full max-w-screen-2xl mx-auto md:p-8 space-y-12">
