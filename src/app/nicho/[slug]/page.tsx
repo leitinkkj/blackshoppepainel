@@ -1,4 +1,5 @@
 
+
 'use client';
 import * as React from 'react';
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
@@ -11,6 +12,7 @@ import { ElectronicsPageLayout } from '@/components/black-shoppe/ElectronicsPage
 import { StreetwearPageLayout } from '@/components/black-shoppe/StreetwearPageLayout';
 import { AccessoriesPageLayout } from '@/components/black-shoppe/AccessoriesPageLayout';
 import { PodsPageLayout } from '@/components/black-shoppe/PodsPageLayout';
+import { PerfumesPageLayout } from '@/components/black-shoppe/PerfumesPageLayout';
 
 export default function NichePage({ params }: { params: { slug: string } }) {
   const resolvedParams = React.use(params as any) || params;
@@ -36,6 +38,10 @@ export default function NichePage({ params }: { params: { slug: string } }) {
 
       if (slug === 'pods-cigarros-eletronicos') {
         return <PodsPageLayout />;
+      }
+
+      if (slug === 'perfumes') {
+        return <PerfumesPageLayout />;
       }
 
       const nicheSuppliers = suppliers.filter(s => s.nicheSlug === slug).map(supplier => ({

@@ -1,4 +1,5 @@
 
+
 import placeholderImages from '@/app/lib/placeholder-images.json';
 import {
   Shirt,
@@ -142,9 +143,19 @@ const newSupplierRedirectUrl = "https://wa.me/message/3U4WVMIQOQXGK1";
 const accessoriesRedirectUrl = "https://instabio.cc/Grupossconfeccoes";
 const electronicsRedirectUrl = "https://api.whatsapp.com/send?phone=5567996058345";
 const podsRedirectUrl = "https://api.whatsapp.com/send?phone=5511993654780";
+const perfumesRedirectUrl = "https://api.whatsapp.com/send?phone=5511993654780";
 
 
 export const products: Product[] = [
+  // Perfumes
+  ...[
+      { name: "Perfume Miniatura 50ml", price: 13.00, images: ["https://i.imgur.com/YcaVSdi.jpeg", "https://i.imgur.com/YUcNpF0.jpeg", "https://i.imgur.com/gP6xcE8.jpeg", "https://i.imgur.com/dxsXfjF.jpeg", "https://i.imgur.com/LCbu1HK.jpeg", "https://i.imgur.com/9Ql3Eaf.jpeg", "https://i.imgur.com/ak2mBQO.jpeg", "https://i.imgur.com/Kv247XL.jpeg", "https://i.imgur.com/6prrsBF.jpeg", "https://i.imgur.com/26DA9qa.jpeg", "https://i.imgur.com/hd20Se5.jpeg", "https://i.imgur.com/FTALOA7.jpeg", "https://i.imgur.com/ZhG63Qo.jpeg", "https://i.imgur.com/hPsRSI7.jpeg", "https://i.imgur.com/1wn57RF.jpeg", "https://i.imgur.com/w5bVNWG.jpeg", "https://i.imgur.com/KSMBzlJ.jpeg", "https://i.imgur.com/ioMB4kE.jpeg", "https://i.imgur.com/5sjImL2.jpeg", "https://i.imgur.com/i9aBgBD.jpeg", "https://i.imgur.com/GB1xRtP.jpeg", "https://i.imgur.com/tUaHzjq.jpeg", "https://i.imgur.com/DjYr2BJ.jpeg", "https://i.imgur.com/AY6pc4R.jpeg", "https://i.imgur.com/2epCwdX.jpeg", "https://i.imgur.com/3YNIG97.jpeg", "https://i.imgur.com/nBRtLqI.jpeg", "https://i.imgur.com/ntgiU2s.jpeg", "https://i.imgur.com/OmOnohs.jpeg", "https://i.imgur.com/iqFZzOn.jpeg", "https://i.imgur.com/G3AVJVe.jpeg", "https://i.imgur.com/akWIqQR.jpeg", "https://i.imgur.com/Nmibf3F.jpeg"] },
+  ].flatMap((product, pIndex) => product.images.map((img, iIndex) => ({ id: `perfume-50ml-${pIndex}-${iIndex}`, supplierId: 4, name: `${product.name} #${iIndex + 1}`, category: 'Perfumes Miniatura 50ml', price: product.price, imageUrl: img, imageHint: 'perfume bottle', isPromo: true, rating: 4.8, redirectUrl: perfumesRedirectUrl }))),
+
+  ...[
+      { name: "Perfume Árabe / Brand Collection", price: 60.00, images: ["https://i.imgur.com/BQ29vlF.jpeg", "https://i.imgur.com/SGfNAD3.jpeg", "https://i.imgur.com/gM41V0l.jpeg", "https://i.imgur.com/ZEbR6H9.jpeg", "https://i.imgur.com/TbII29S.jpeg", "https://i.imgur.com/zmbloeb.jpeg", "https://i.imgur.com/EvUCNmb.jpeg", "https://i.imgur.com/kkozyLF.jpeg", "https://i.imgur.com/1fxZHvf.jpeg", "https://i.imgur.com/O9n0jTk.jpeg", "https://i.imgur.com/YJmhJbU.jpeg", "https://i.imgur.com/t3sNN5m.jpeg", "https://i.imgur.com/uKZqlwH.jpeg", "https://i.imgur.com/NUt6Fso.jpeg", "https://i.imgur.com/93egNsS.jpeg", "https://i.imgur.com/nxCEQOz.jpeg", "https://i.imgur.com/nl5Jv4w.jpeg", "https://i.imgur.com/aNzY2AO.jpeg", "https://i.imgur.com/QvxMMRs.jpeg", "https://i.imgur.com/fyweOPK.jpeg", "https://i.imgur.com/Mk1cBqG.jpeg", "https://i.imgur.com/QkbHyP7.jpeg", "https://i.imgur.com/6npvPFx.jpeg", "https://i.imgur.com/XQOfuFL.jpeg", "https://i.imgur.com/cYTmqS1.jpeg", "https://i.imgur.com/pk9qMPp.jpeg", "https://i.imgur.com/7rCefCM.jpeg", "https://i.imgur.com/sjb6vBA.jpeg", "https://i.imgur.com/S4xMyfv.jpeg", "https://i.imgur.com/6vYQCQy.jpeg", "https://i.imgur.com/szgwoI7.jpeg", "https://i.imgur.com/IA5ytW8.jpeg", "https://i.imgur.com/m4HqfvA.jpeg", "https://i.imgur.com/njIpvlH.jpeg", "https://i.imgur.com/Eby238M.jpeg"] },
+  ].flatMap((product, pIndex) => product.images.map((img, iIndex) => ({ id: `perfume-arabe-${pIndex}-${iIndex}`, supplierId: 4, name: `${product.name} #${iIndex + 1}`, category: 'Perfumes Árabes & Brand Collection', price: product.price, imageUrl: img, imageHint: 'perfume bottle luxury', isPromo: false, rating: 4.9, redirectUrl: perfumesRedirectUrl }))),
+
   // Acessórios
   ...[
     { name: "BONES PREMIUM", price: 30.00, images: ["https://i.imgur.com/cew6hXd.jpeg", "https://i.imgur.com/HViVPwW.jpeg", "https://i.imgur.com/EKBNOub.jpeg", "https://i.imgur.com/87ojpRc.jpeg", "https://i.imgur.com/wBIqqa8.jpeg", "https://i.imgur.com/vbuzG4X.jpeg", "https://i.imgur.com/WaMVPlF.jpeg", "https://i.imgur.com/ZsnHDTK.jpeg", "https://i.imgur.com/vANbHwe.jpeg", "https://i.imgur.com/uQiZ3Og.jpeg", "https://i.imgur.com/VeEKsno.jpeg", "https://i.imgur.com/9Rz5RF2.jpeg", "https://i.imgur.com/jBGTfhO.jpeg", "https://i.imgur.com/FCswxjb.jpeg", "https://i.imgur.com/22fdStR.jpeg", "https://i.imgur.com/kV6kzhn.jpeg", "https://i.imgur.com/ubLFktw.jpeg", "https://i.imgur.com/pZew36E.jpeg", "https://i.imgur.com/xvmMMTp.jpeg", "https://i.imgur.com/jqBYDUV.jpeg", "https://i.imgur.com/K4IpW09.jpeg", "https://i.imgur.com/7FyRRx5.jpeg", "https://i.imgur.com/2adSwcQ.jpeg", "https://i.imgur.com/S4hfPky.jpeg", "https://i.imgur.com/6tEzuQl.jpeg"] },
