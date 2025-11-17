@@ -4,11 +4,17 @@ type FrenteiroCardProps = {
   name: string;
   id: string;
   avatarUrl: string;
+  link: string;
 };
 
-export function FrenteiroCard({ name, id, avatarUrl }: FrenteiroCardProps) {
+export function FrenteiroCard({ name, id, avatarUrl, link }: FrenteiroCardProps) {
   return (
-    <div className="relative w-28 h-28 group">
+    <a 
+      href={link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="relative w-28 h-28 group block"
+    >
       {/* Diamond Shape */}
       <div
         className="
@@ -29,6 +35,6 @@ export function FrenteiroCard({ name, id, avatarUrl }: FrenteiroCardProps) {
         <p className="text-xs font-bold text-white mt-1 truncate">{name}</p>
         <p className="text-xs font-mono text-green-400">{id}</p>
       </div>
-    </div>
+    </a>
   );
 }
