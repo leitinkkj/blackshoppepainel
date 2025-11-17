@@ -16,9 +16,12 @@ export const ProductCard = React.memo(function ProductCard({ product }: { produc
       href={targetUrl} 
       target="_blank" 
       rel="noopener noreferrer"
-      className="group relative block overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all duration-300 hover:shadow-glow hover:border-primary/50"
+      className={cn(
+          "group relative block overflow-hidden rounded-lg bg-card shadow-sm transition-all duration-300 hover:shadow-glow hover:border-primary/50",
+          isPromo && "border-primary/20 animate-neon-breath"
+        )}
     >
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className="relative aspect-square overflow-hidden">
         <Image
           src={imageUrl}
           alt={name}
@@ -33,7 +36,7 @@ export const ProductCard = React.memo(function ProductCard({ product }: { produc
         )}
       </div>
       <div className="p-4 space-y-2">
-        <h3 className="text-base font-bold text-foreground truncate">{name}</h3>
+        <h3 className="text-sm font-bold text-foreground truncate">{name}</h3>
         <div className="flex items-center justify-between">
           <p className="text-lg font-headline font-bold text-primary">R$ {price.toFixed(2)}</p>
           <div className="flex items-center gap-1 text-muted-foreground">
@@ -41,9 +44,6 @@ export const ProductCard = React.memo(function ProductCard({ product }: { produc
             <span className="text-sm font-bold">{rating.toFixed(1)}</span>
           </div>
         </div>
-        <Button variant="secondary" className="w-full mt-2">
-          Ver Produto
-        </Button>
       </div>
     </a>
   );

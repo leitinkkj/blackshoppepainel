@@ -8,7 +8,6 @@ type Category = {
     slug: string;
     imageUrl: string;
     size: 'large' | 'small';
-    bgColor: string;
 }
 
 const CategoryCard = ({ category }: { category: Category }) => {
@@ -41,10 +40,18 @@ export function CategoryGrid({ categories }: { categories: Category[] }) {
         return null;
     }
     return (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 px-4 md:px-8">
-            {categories.map((category) => (
-                <CategoryCard key={category.slug} category={category} />
-            ))}
+        <div className="w-full">
+            <h2 
+                className="relative inline-block text-5xl md:text-7xl font-headline font-bold text-white glitch-text uppercase mb-6"
+                data-text="NICHOS"
+            >
+                NICHOS
+            </h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {categories.map((category) => (
+                    <CategoryCard key={category.slug} category={category} />
+                ))}
+            </div>
         </div>
     )
 }
