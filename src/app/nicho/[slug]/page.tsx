@@ -1,5 +1,3 @@
-
-
 'use client';
 import * as React from 'react';
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
@@ -13,7 +11,8 @@ import { StreetwearPageLayout } from '@/components/black-shoppe/StreetwearPageLa
 import { AccessoriesPageLayout } from '@/components/black-shoppe/AccessoriesPageLayout';
 
 export default function NichePage({ params }: { params: { slug: string } }) {
-  const { slug } = params;
+  const resolvedParams = React.use(params as any) || params;
+  const { slug } = resolvedParams;
   const niche = niches.find((n) => n.slug === slug);
 
   if (!niche) {
