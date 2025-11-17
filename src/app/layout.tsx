@@ -3,6 +3,7 @@ import './globals.css';
 import { Inter, Orbitron, Audiowide } from 'next/font/google';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
+import { AuthProvider } from '@/hooks/use-auth';
 
 const orbitron = Orbitron({
   subsets: ['latin'],
@@ -45,9 +46,14 @@ export default function RootLayout({
           content="A sua central de negócios para encontrar os melhores fornecedores, produtos e estratégias para decolar sua loja."
         />
       </head>
-      <body className="font-sans bg-background overflow-x-hidden relative">
-        <div className="relative z-10">{children}</div>
-        <Toaster />
+      <body
+        className="font-sans bg-background overflow-x-hidden relative"
+        suppressHydrationWarning={true}
+      >
+        <AuthProvider>
+          <div className="relative z-10">{children}</div>
+          <Toaster />
+        </AuthProvider>
       </body>
     </html>
   );

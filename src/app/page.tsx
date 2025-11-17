@@ -21,6 +21,8 @@ import { GainsNotificationsPanel } from '@/components/launcher/GainsNotification
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { NavigationMenuMobile } from '@/components/launcher/NavigationMenuMobile';
+import { useAuth } from '@/hooks/use-auth';
+import Link from 'next/link';
 
 const FrenteirosGrid = React.lazy(() => 
   import('@/components/launcher/FrenteirosGrid').then(module => ({ default: module.FrenteirosGrid }))
@@ -35,11 +37,13 @@ const MemoizedGainsNotificationsPanel = React.memo(GainsNotificationsPanel);
 
 
 export default function LauncherPage() {
+  const [isClient, setIsClient] = React.useState(false);
   const [isMobile, setIsMobile] = React.useState(false);
   const [showFrenteiros, setShowFrenteiros] = React.useState(false);
   const [isSidebarOpen, setSidebarOpen] = React.useState(false);
 
   React.useEffect(() => {
+    setIsClient(true);
     const checkIsMobile = () => {
       setIsMobile(window.innerWidth < 768);
     };
@@ -47,6 +51,15 @@ export default function LauncherPage() {
     window.addEventListener('resize', checkIsMobile);
     return () => window.removeEventListener('resize', checkIsMobile);
   }, []);
+  
+  const { user } = useAuth();
+
+  if (!isClient) {
+    // Render a loading state or null on the server
+    // to avoid hydration mismatch
+    return null;
+  }
+
 
   if (isMobile) {
     return (
@@ -67,6 +80,11 @@ export default function LauncherPage() {
         </header>
 
         <main className="flex-1 overflow-y-auto scrollbar-hide p-2 space-y-5">
+           {!user && (
+            <div className="bg-primary/10 border border-primary/20 rounded-lg p-4 text-center">
+              <p className="text-sm text-primary">Você não está logado. <Link href="/login" className="font-bold underline">Faça login</Link> para interagir.</p>
+            </div>
+          )}
           <div className="h-[280px]">
             <MemoizedHeroCard />
           </div>
@@ -107,6 +125,11 @@ export default function LauncherPage() {
         <TopBar />
         <div className="overflow-auto scrollbar-hide flex-1">
           <div className="mt-4 flex flex-col gap-5">
+             {!user && (
+              <div className="bg-primary/10 border border-primary/20 rounded-lg p-4 text-center">
+                <p className="text-sm text-primary">Você não está logado. <Link href="/login" className="font-bold underline">Faça login</Link> para uma experiência completa.</p>
+              </div>
+            )}
             
             <PanelGroup direction={'horizontal'} className="min-h-[360px]">
               <Panel defaultSize={75} minSize={30} className="overflow-hidden">
