@@ -17,8 +17,8 @@ export const ProductCard = React.memo(function ProductCard({ product }: { produc
       target="_blank" 
       rel="noopener noreferrer"
       className={cn(
-          "group relative block overflow-hidden rounded-lg bg-card shadow-sm transition-all duration-300 hover:shadow-glow hover:border-primary/50",
-          isPromo && "border-primary/20 animate-neon-breath"
+          "group relative block overflow-hidden rounded-xl bg-card shadow-lg transition-all duration-300 hover:shadow-glow hover:border-primary/50 hover:-translate-y-1.5 border border-white/10",
+          isPromo && "border-primary/30 animate-neon-breath"
         )}
     >
       <div className="relative aspect-square overflow-hidden">
@@ -30,18 +30,19 @@ export const ProductCard = React.memo(function ProductCard({ product }: { produc
           data-ai-hint={imageHint}
         />
         {isPromo && (
-          <div className="absolute top-2 right-2 bg-primary text-primary-foreground text-xs font-bold px-2 py-1 rounded-full neon-orange-box-shadow">
+          <div className="absolute top-2.5 right-2.5 bg-primary text-primary-foreground text-xs font-bold px-2.5 py-1 rounded-full neon-orange-box-shadow animate-pulse">
             PROMO
           </div>
         )}
+         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10 opacity-70 group-hover:opacity-100 transition-opacity"/>
       </div>
-      <div className="p-4 space-y-2">
-        <h3 className="text-sm font-bold text-foreground truncate">{name}</h3>
+      <div className="p-4 space-y-3 bg-card/50">
+        <h3 className="text-sm font-bold text-white truncate h-5">{name}</h3>
         <div className="flex items-center justify-between">
-          <p className="text-lg font-headline font-bold text-primary">R$ {price.toFixed(2)}</p>
-          <div className="flex items-center gap-1 text-muted-foreground">
+          <p className="text-xl font-headline font-bold text-primary">R$ {price.toFixed(2)}</p>
+          <div className="flex items-center gap-1.5 text-muted-foreground bg-black/30 px-2 py-1 rounded-md">
             <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
-            <span className="text-sm font-bold">{rating.toFixed(1)}</span>
+            <span className="text-sm font-bold text-white">{rating.toFixed(1)}</span>
           </div>
         </div>
       </div>
