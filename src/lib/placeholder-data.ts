@@ -139,11 +139,34 @@ export const suppliers: Supplier[] = [
 
 const ssRedirectUrl = "https://instabio.cc/Grupossconfeccoes";
 const newSupplierRedirectUrl = "https://wa.me/message/3U4WVMIQOQXGK1";
-const accessoriesRedirectUrl = "https://wa.me/message/3U4WVMIQOQXGK1";
+const accessoriesRedirectUrl = "https://instabio.cc/Grupossconfeccoes";
 
 export const products: Product[] = [
   ...[
-    { name: "BONES PREMIUM", price: 18.99, images: ["https://i.imgur.com/TU7xJJe.jpeg", "https://i.imgur.com/qKlGhCi.jpeg", "https://i.imgur.com/ZzI7tq1.jpeg", "https://i.imgur.com/a9jdkJG.jpeg", "https://i.imgur.com/Oj9rMZ4.jpeg", "https://i.imgur.com/DufEbUq.jpeg", "https://i.imgur.com/HJFtfl9.jpeg", "https://i.imgur.com/9sQzxlp.jpeg"]},
+    { name: "BONES PREMIUM", price: 30.00, images: ["https://i.imgur.com/cew6hXd.jpeg", "https://i.imgur.com/HViVPwW.jpeg", "https://i.imgur.com/EKBNOub.jpeg", "https://i.imgur.com/87ojpRc.jpeg", "https://i.imgur.com/wBIqqa8.jpeg", "https://i.imgur.com/vbuzG4X.jpeg", "https://i.imgur.com/WaMVPlF.jpeg", "https://i.imgur.com/ZsnHDTK.jpeg", "https://i.imgur.com/vANbHwe.jpeg", "https://i.imgur.com/uQiZ3Og.jpeg", "https://i.imgur.com/VeEKsno.jpeg", "https://i.imgur.com/9Rz5RF2.jpeg", "https://i.imgur.com/jBGTfhO.jpeg", "https://i.imgur.com/FCswxjb.jpeg", "https://i.imgur.com/22fdStR.jpeg", "https://i.imgur.com/kV6kzhn.jpeg", "https://i.imgur.com/ubLFktw.jpeg", "https://i.imgur.com/pZew36E.jpeg", "https://i.imgur.com/xvmMMTp.jpeg", "https://i.imgur.com/jqBYDUV.jpeg", "https://i.imgur.com/K4IpW09.jpeg", "https://i.imgur.com/7FyRRx5.jpeg", "https://i.imgur.com/2adSwcQ.jpeg", "https://i.imgur.com/S4hfPky.jpeg", "https://i.imgur.com/6tEzuQl.jpeg"] },
+  ].flatMap((product, pIndex) => product.images.map((img, iIndex) => ({ id: `bone-premium-${pIndex}-${iIndex}`, supplierId: 5, name: `${product.name} ${iIndex + 1}`, category: 'Bonés Premium', price: product.price, imageUrl: img, imageHint: 'cap', isPromo: false, rating: 4.8, redirectUrl: accessoriesRedirectUrl }))),
+
+  ...[
+    { name: "BUCKET TATICO PESCADOR", price: 33.00, images: ["https://i.imgur.com/KMKKkzf.jpeg", "https://i.imgur.com/QvLMYTw.jpeg", "https://i.imgur.com/Nh6Da0o.jpeg", "https://i.imgur.com/DohS0uc.jpeg", "https://i.imgur.com/lxcwMne.jpeg"] },
+  ].flatMap((product, pIndex) => product.images.map((img, iIndex) => ({ id: `bucket-hat-${pIndex}-${iIndex}`, supplierId: 5, name: `${product.name} ${iIndex + 1}`, category: 'Bucket Hats', price: product.price, imageUrl: img, imageHint: 'hat', isPromo: false, rating: 4.7, redirectUrl: accessoriesRedirectUrl }))),
+  
+  ...[
+    { name: "RELÓGIO PRATA", price: 90.00, images: ["https://i.imgur.com/9974Dop.jpeg", "https://i.imgur.com/dCxZy6x.jpeg", "https://i.imgur.com/j7QcTMx.jpeg", "https://i.imgur.com/7CvFoN6.jpeg"] },
+  ].flatMap((product, pIndex) => product.images.map((img, iIndex) => ({ id: `relogio-prata-${pIndex}-${iIndex}`, supplierId: 5, name: `${product.name} ${iIndex + 1}`, category: 'Relógios Promocionais', price: product.price, imageUrl: img, imageHint: 'watch', isPromo: true, rating: 4.9, redirectUrl: accessoriesRedirectUrl }))),
+
+  ...[
+    { name: "RELÓGIO FEMININO SWATCH", price: 135.00, images: ["https://i.imgur.com/M0tEKdv.jpeg", "https://i.imgur.com/sjqSWJE.jpeg", "https://i.imgur.com/zTEp8K6.jpeg", "https://i.imgur.com/IVv8fww.jpeg", "https://i.imgur.com/S4tsFXn.jpeg", "https://i.imgur.com/FxoG8KA.jpeg", "https://i.imgur.com/J3k52dn.jpeg"] },
+  ].flatMap((product, pIndex) => product.images.map((img, iIndex) => ({ id: `relogio-fem-${pIndex}-${iIndex}`, supplierId: 5, name: `${product.name} ${iIndex + 1}`, category: 'Relógios Femininos', price: product.price, imageUrl: img, imageHint: 'watch', isPromo: false, rating: 4.9, redirectUrl: accessoriesRedirectUrl }))),
+
+  ...[
+    { name: "RELÓGIOS LUXO", price: 75.00, images: ["https://i.imgur.com/c5peHKL.jpeg", "https://i.imgur.com/uogpPYm.jpeg", "https://i.imgur.com/JbF7fH1.jpeg", "https://i.imgur.com/KPq1w8B.jpeg", "https://i.imgur.com/t596vk1.jpeg", "https://i.imgur.com/VGllGR0.jpeg", "https://i.imgur.com/9MdmUms.jpeg", "https://i.imgur.com/ksbjEMZ.jpeg", "https://i.imgur.com/ytqIGtC.jpeg", "https://i.imgur.com/IPIiO1b.jpeg", "https://i.imgur.com/UpYEjY0.jpeg", "https://i.imgur.com/xJmt3QH.jpeg", "https://i.imgur.com/Ag7QGZ2.jpeg", "https://i.imgur.com/j6b3jhY.jpeg", "https://i.imgur.com/rUNwQjV.jpeg", "https://i.imgur.com/lXSTf1l.jpeg", "https://i.imgur.com/KDMjqBE.jpeg", "https://i.imgur.com/fno84lK.jpeg", "https://i.imgur.com/2xkWqfs.jpeg", "https://i.imgur.com/PcJomRd.jpeg", "https://i.imgur.com/RSY6v5e.jpeg", "https://i.imgur.com/JCOFvho.jpeg", "https://i.imgur.com/k5W3W2V.jpeg"] },
+  ].flatMap((product, pIndex) => product.images.map((img, iIndex) => ({ id: `relogio-luxo-${pIndex}-${iIndex}`, supplierId: 5, name: `${product.name} ${iIndex + 1}`, category: 'Relógios de Luxo', price: product.price, imageUrl: img, imageHint: 'watch', isPromo: false, rating: 4.9, redirectUrl: accessoriesRedirectUrl }))),
+
+  ...[
+    { name: "RELÓGIO SWATCH FUNCIONAL", price: 150.00, images: ["https://i.imgur.com/lHEQpz4.jpeg", "https://i.imgur.com/8FNskJ8.jpeg", "https://i.imgur.com/N9OMO2E.jpeg", "https://i.imgur.com/f3oCkwi.jpeg", "https://i.imgur.com/ilvuhLt.jpeg", "https://i.imgur.com/445MF4x.jpeg", "https://i.imgur.com/Luw0Wpw.jpeg", "https://i.imgur.com/dPyzkiz.jpeg", "https://i.imgur.com/AU4KuGg.jpeg", "https://i.imgur.com/MfYF2Op.jpeg", "https://i.imgur.com/WXlj8hn.jpeg"] },
+  ].flatMap((product, pIndex) => product.images.map((img, iIndex) => ({ id: `relogio-swatch-${pIndex}-${iIndex}`, supplierId: 5, name: `${product.name} ${iIndex + 1}`, category: 'Relógios Funcionais', price: product.price, imageUrl: img, imageHint: 'watch', isPromo: false, rating: 5.0, redirectUrl: accessoriesRedirectUrl }))),
+
+  ...[
     { name: "BONÉ LACOSTE SPORT", price: 29.99, images: ["https://i.imgur.com/YpIW16d.jpeg", "https://i.imgur.com/X0G2Ba0.jpeg", "https://i.imgur.com/fHQwMmv.jpeg", "https://i.imgur.com/sw4uXlx.jpeg", "https://i.imgur.com/ALYCwhJ.jpeg", "https://i.imgur.com/WmDSSom.jpeg"]},
   ].flatMap((product, pIndex) => product.images.map((img, iIndex) => ({ id: `acessorio-bone-${pIndex}-${iIndex}`, supplierId: 8, name: `${product.name} ${product.images.length > 1 ? iIndex + 1 : ''}`, category: 'Bonés', price: product.price, imageUrl: img, imageHint: 'cap', isPromo: true, rating: 4.9, redirectUrl: accessoriesRedirectUrl }))),
 

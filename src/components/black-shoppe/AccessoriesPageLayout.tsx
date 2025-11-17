@@ -21,12 +21,33 @@ const groupProductsByCategory = (products: Product[]) => {
 export function AccessoriesPageLayout() {
   const accessoriesProducts = useMemo(() => allProducts.filter(p => 
     [
-      'Bonés'
+      'Bonés',
+      'Bonés Premium',
+      'Bucket Hats',
+      'Relógios Promocionais',
+      'Relógios Femininos',
+      'Relógios de Luxo',
+      'Relógios Funcionais'
     ].includes(p.category)
   ), []);
   
   const groupedProducts = useMemo(() => groupProductsByCategory(accessoriesProducts), [accessoriesProducts]);
-  const sortedCategories = useMemo(() => Object.keys(groupedProducts).sort((a, b) => a.localeCompare(b)), [groupedProducts]);
+  
+  // Ordem de exibição desejada
+  const displayOrder = [
+    'Bonés Premium',
+    'Bonés',
+    'Bucket Hats',
+    'Relógios Promocionais',
+    'Relógios de Luxo',
+    'Relógios Funcionais',
+    'Relógios Femininos',
+  ];
+
+  const sortedCategories = useMemo(() => 
+    displayOrder.filter(sub => groupedProducts[sub] && groupedProducts[sub].length > 0)
+  , [groupedProducts]);
+
 
   return (
     <div className="w-full max-w-screen-2xl mx-auto md:p-8 space-y-12">
