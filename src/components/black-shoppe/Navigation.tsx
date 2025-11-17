@@ -82,18 +82,14 @@ export function Navigation({ isMobile = false, onLinkClick }: NavigationProps) {
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <Link href="/marketplace" legacyBehavior={false} passHref>
-            <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-              Marketplace
-            </NavigationMenuLink>
-          </Link>
+          <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+            <Link href="/marketplace">Marketplace</Link>
+          </NavigationMenuLink>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <Link href="/servicos/aulas-black" legacyBehavior={false} passHref>
-            <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-              Aulas Black
-            </NavigationMenuLink>
-          </Link>
+          <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+            <Link href="/servicos/aulas-black">Aulas Black</Link>
+          </NavigationMenuLink>
         </NavigationMenuItem>
 
         <NavigationMenuItem>
@@ -114,20 +110,18 @@ export function Navigation({ isMobile = false, onLinkClick }: NavigationProps) {
         </NavigationMenuItem>
         
         <NavigationMenuItem>
-          <Link href="/servicos/sala-vip" legacyBehavior={false} passHref>
-            <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "font-bold text-primary hover:text-primary/90")}>
-              <Gem className="mr-2 h-4 w-4" />
-              Sala VIP
+            <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), "font-bold text-primary hover:text-primary/90")}>
+              <Link href="/servicos/sala-vip">
+                  <Gem className="mr-2 h-4 w-4" />
+                  Sala VIP
+              </Link>
             </NavigationMenuLink>
-          </Link>
         </NavigationMenuItem>
 
         <NavigationMenuItem>
-          <Link href="/servicos/seja-parceiro" legacyBehavior={false} passHref>
-            <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-              Seja um Parceiro
-            </NavigationMenuLink>
-          </Link>
+          <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+            <Link href="/servicos/seja-parceiro">Seja um Parceiro</Link>
+          </NavigationMenuLink>
         </NavigationMenuItem>
 
       </NavigationMenuList>
@@ -160,4 +154,5 @@ const ListItem = React.forwardRef<
   )
 })
 ListItem.displayName = "ListItem"
+
 
