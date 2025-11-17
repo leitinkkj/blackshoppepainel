@@ -141,6 +141,7 @@ const ssRedirectUrl = "https://instabio.cc/Grupossconfeccoes";
 const newSupplierRedirectUrl = "https://wa.me/message/3U4WVMIQOQXGK1";
 const accessoriesRedirectUrl = "https://instabio.cc/Grupossconfeccoes";
 const electronicsRedirectUrl = "https://api.whatsapp.com/send?phone=5567996058345";
+const podsRedirectUrl = "https://api.whatsapp.com/send?phone=5511993654780";
 
 
 export const products: Product[] = [
@@ -262,7 +263,7 @@ export const products: Product[] = [
     { name: "CAMISAS DE TIME FEMININA", price: 28.00, images: ["https://i.imgur.com/wqnfzuw.jpeg", "https://i.imgur.com/PIZbta0.jpeg", "https://i.imgur.com/RmVfj0m.jpeg", "https://i.imgur.com/ItI5MW5.jpeg", "https://i.imgur.com/CrXOM5j.jpeg", "https://i.imgur.com/SuTK4Z6.jpeg", "https://i.imgur.com/5Ju7hPL.jpeg", "https://i.imgur.com/dgrQq1P.jpeg", "https://i.imgur.com/9cHVPWA.jpeg"] },
   ].flatMap((product, pIndex) => product.images.map((img, iIndex) => ({ id: `ss-fem-${pIndex}-${iIndex}`, supplierId: 5, name: `${product.name} ${product.images.length > 1 ? iIndex + 1 : ''}`, category: 'Área Feminina', price: product.price, imageUrl: img, imageHint: 'womens clothing', isPromo: false, rating: 4.5, redirectUrl: ssRedirectUrl }))),
   
-  // Celulares Xiaomi
+  // Eletrônicos
   { id: 'redmi-a5-1', supplierId: 9, name: "Redmi A5 64/3", category: "Celulares Xiaomi", price: 471.65, imageUrl: "https://i.imgur.com/iUTCwUf.jpeg", imageHint: 'smartphone', isPromo: false, rating: 4.5, redirectUrl: electronicsRedirectUrl },
   { id: 'redmi-a5-2', supplierId: 9, name: "Redmi A5 128/4", category: "Celulares Xiaomi", price: 520.35, imageUrl: "https://i.imgur.com/iUTCwUf.jpeg", imageHint: 'smartphone', isPromo: false, rating: 4.5, redirectUrl: electronicsRedirectUrl },
   { id: 'redmi-14c-1', supplierId: 9, name: "Redmi 14C 128/4", category: "Celulares Xiaomi", price: 612.31, imageUrl: "https://i.imgur.com/Aai9ta0.jpeg", imageHint: 'smartphone', isPromo: false, rating: 4.6, redirectUrl: electronicsRedirectUrl },
@@ -420,6 +421,54 @@ export const products: Product[] = [
   { id: 'realme-c71-1', supplierId: 9, name: "Realme C71 256/8", category: "Celulares Realme", price: 830.02, imageUrl: "https://i.imgur.com/jBHXvdW.png", imageHint: 'smartphone', isPromo: false, rating: 4.6, redirectUrl: electronicsRedirectUrl },
   { id: 'realme-c75x-1', supplierId: 9, name: "Realme C75x 128/6", category: "Celulares Realme", price: 754.14, imageUrl: "https://i.imgur.com/fakCDtx.png", imageHint: 'smartphone', isPromo: false, rating: 4.7, redirectUrl: electronicsRedirectUrl },
   { id: 'realme-c75x-2', supplierId: 9, name: "Realme C75x 256/8", category: "Celulares Realme", price: 862.54, imageUrl: "https://i.imgur.com/fakCDtx.png", imageHint: 'smartphone', isPromo: false, rating: 4.7, redirectUrl: electronicsRedirectUrl },
+
+   // Pods
+  { id: 'p100-ignite-kit-1', supplierId: 1, name: 'P100 IGNITE 79 KIT', category: 'Pods Ignite', price: 79.00, imageUrl: 'https://i.imgur.com/RjbYXoV.jpeg', imageHint: 'vape', isPromo: false, rating: 4.8, redirectUrl: podsRedirectUrl },
+  { id: 'ignite-sex-addict-1', supplierId: 1, name: 'IGNITE SEX ADDICT 28K', category: 'Pods Ignite', price: 55.00, imageUrl: 'https://i.imgur.com/W8WmN7N.jpeg', imageHint: 'vape', isPromo: false, rating: 4.9, redirectUrl: podsRedirectUrl },
+  { id: 'ignite-v150-pro-1', supplierId: 1, name: 'IGNITE v150 PRO', category: 'Pods Ignite', price: 60.00, imageUrl: 'https://i.imgur.com/zBoPDfx.jpeg', imageHint: 'vape', isPromo: false, rating: 4.8, redirectUrl: podsRedirectUrl },
+  { id: 'ignite-v120-pro-1', supplierId: 1, name: 'IGNITE V120 PRO', category: 'Pods Ignite', price: 62.00, imageUrl: 'https://i.imgur.com/3DA0PkN.jpeg', imageHint: 'vape', isPromo: false, rating: 4.8, redirectUrl: podsRedirectUrl },
+  { id: 'ignite-v80-1', supplierId: 1, name: 'IGNITE V80', category: 'Pods Ignite', price: 55.00, imageUrl: 'https://i.imgur.com/KByWvm2.jpeg', imageHint: 'vape', isPromo: false, rating: 4.7, redirectUrl: podsRedirectUrl },
+  { id: 'ignite-v250-1', supplierId: 1, name: 'IGNITE V250', category: 'Pods Ignite', price: 70.00, imageUrl: 'https://i.imgur.com/baYBNmr.jpeg', imageHint: 'vape', isPromo: false, rating: 4.9, redirectUrl: podsRedirectUrl },
+  { id: 'ignite-v50-pro-1', supplierId: 1, name: 'IGNITE V50 PRO', category: 'Pods Ignite', price: 44.00, imageUrl: 'https://i.imgur.com/XbD88fQ.jpeg', imageHint: 'vape', isPromo: true, rating: 4.6, redirectUrl: podsRedirectUrl },
+  { id: 'ignite-v300-1', supplierId: 1, name: 'IGNITE V300', category: 'Pods Ignite', price: 70.00, imageUrl: 'https://i.imgur.com/3DBBCSm.jpeg', imageHint: 'vape', isPromo: false, rating: 4.9, redirectUrl: podsRedirectUrl },
+  { id: 'ignite-v50-prata-1', supplierId: 1, name: 'IGNITE V50 PRATA', category: 'Pods Ignite', price: 40.00, imageUrl: 'https://i.imgur.com/f6ZwPPz.jpeg', imageHint: 'vape', isPromo: true, rating: 4.5, redirectUrl: podsRedirectUrl },
+  { id: 'ignite-v35-1', supplierId: 1, name: 'IGNiTE V35', category: 'Pods Ignite', price: 23.00, imageUrl: 'https://i.imgur.com/QYFmyW2.jpeg', imageHint: 'vape', isPromo: true, rating: 4.4, redirectUrl: podsRedirectUrl },
+  { id: 'ignite-v155-slim-1', supplierId: 1, name: 'IGNITE V155 SLIM', category: 'Pods Ignite', price: 65.00, imageUrl: 'https://i.imgur.com/8LdqoUF.png', imageHint: 'vape', isPromo: false, rating: 4.8, redirectUrl: podsRedirectUrl },
+  { id: 'ignite-v400-1', supplierId: 1, name: 'IGNITE V400', category: 'Pods Ignite', price: 82.50, imageUrl: 'https://i.imgur.com/SF4pjT8.png', imageHint: 'vape', isPromo: false, rating: 5.0, redirectUrl: podsRedirectUrl },
+  { id: 'oxbar-10k-pro-1', supplierId: 1, name: 'OXBAR 10K PRO', category: 'Pods Oxbar', price: 39.90, imageUrl: 'https://i.imgur.com/RS7ycpj.jpeg', imageHint: 'vape', isPromo: true, rating: 4.7, redirectUrl: podsRedirectUrl },
+  { id: 'oxbar-60k-1', supplierId: 1, name: 'OXBAR 60K', category: 'Pods Oxbar', price: 60.00, imageUrl: 'https://i.imgur.com/IpICl7Q.jpeg', imageHint: 'vape', isPromo: false, rating: 4.9, redirectUrl: podsRedirectUrl },
+  { id: 'oxbar-9-5k-1', supplierId: 1, name: 'OXBAR 9.5K', category: 'Pods Oxbar', price: 38.00, imageUrl: 'https://i.imgur.com/yRjjzCi.jpeg', imageHint: 'vape', isPromo: false, rating: 4.6, redirectUrl: podsRedirectUrl },
+  { id: 'elf-bar-te-30k-1', supplierId: 1, name: 'ELF BAR TE 30K', category: 'Pods Elf Bar', price: 63.00, imageUrl: 'https://i.imgur.com/hC6Mmdi.jpeg', imageHint: 'vape', isPromo: false, rating: 4.9, redirectUrl: podsRedirectUrl },
+  { id: 'elf-gh-23k-1', supplierId: 1, name: 'ELF GH 23K', category: 'Pods Elf Bar', price: 62.00, imageUrl: 'https://i.imgur.com/zeA0fty.jpeg', imageHint: 'vape', isPromo: false, rating: 4.9, redirectUrl: podsRedirectUrl },
+  { id: 'elf-bar-funk-lands-7k-1', supplierId: 1, name: 'Elf Bar Funk lands 7K', category: 'Pods Elf Bar', price: 20.00, imageUrl: 'https://i.imgur.com/dyXKfHb.jpeg', imageHint: 'vape', isPromo: true, rating: 4.3, redirectUrl: podsRedirectUrl },
+  { id: 'elf-bar-bc-15k-1', supplierId: 1, name: 'ELF BAR BC 15k', category: 'Pods Elf Bar', price: 45.00, imageUrl: 'https://i.imgur.com/xgPnQE6.jpeg', imageHint: 'vape', isPromo: false, rating: 4.8, redirectUrl: podsRedirectUrl },
+  { id: 'elf-bar-nic-king-40k-1', supplierId: 1, name: 'ELF BAR NIC KING 40K', category: 'Pods Elf Bar', price: 65.00, imageUrl: 'https://i.imgur.com/md4WREa.jpeg', imageHint: 'vape', isPromo: false, rating: 5.0, redirectUrl: podsRedirectUrl },
+  { id: 'elf-bar-ice-kingo-40k-1', supplierId: 1, name: 'ELF BAR ICE KINGO 40K', category: 'Pods Elf Bar', price: 70.00, imageUrl: 'https://i.imgur.com/DoIkOML.jpeg', imageHint: 'vape', isPromo: false, rating: 5.0, redirectUrl: podsRedirectUrl },
+  { id: 'elf-bar-te-5k-1', supplierId: 1, name: 'ELF BAR TE 5K', category: 'Pods Elf Bar', price: 25.00, imageUrl: 'https://i.imgur.com/9JAQSCC.jpeg', imageHint: 'vape', isPromo: true, rating: 4.5, redirectUrl: podsRedirectUrl },
+  { id: 'kit-elf-bar-9k-ew-1', supplierId: 1, name: 'KIT ELF BAR 9K EW', category: 'Pods Elf Bar', price: 47.00, imageUrl: 'https://i.imgur.com/WoHHGrg.jpeg', imageHint: 'vape', isPromo: false, rating: 4.7, redirectUrl: podsRedirectUrl },
+  { id: 'luffbar-40k-1', supplierId: 1, name: 'LUFFBAR 40K', category: 'Pods Luffbar', price: 55.00, imageUrl: 'https://i.imgur.com/IuKzJDU.jpeg', imageHint: 'vape', isPromo: false, rating: 4.9, redirectUrl: podsRedirectUrl },
+  { id: 'juice-king-1', supplierId: 1, name: 'JUICE KING', category: 'Pods Juice King', price: 45.00, imageUrl: 'https://i.imgur.com/lpUB3TZ.jpeg', imageHint: 'vape', isPromo: false, rating: 4.7, redirectUrl: podsRedirectUrl },
+  { id: 'lost-mary-mo-20k-1', supplierId: 1, name: 'LOST MARY MO 20K', category: 'Pods Lost Mary', price: 47.00, imageUrl: 'https://i.imgur.com/r5Ctx9R.jpeg', imageHint: 'vape', isPromo: false, rating: 4.8, redirectUrl: podsRedirectUrl },
+  { id: 'lost-mary-os-5k-1', supplierId: 1, name: 'LOST MARY OS 5K', category: 'Pods Lost Mary', price: 30.00, imageUrl: 'https://i.imgur.com/yolIRE2.jpeg', imageHint: 'vape', isPromo: true, rating: 4.5, redirectUrl: podsRedirectUrl },
+  { id: 'lost-mary-losgal-25k-1', supplierId:juice-king-1, name: 'LOST MARY LOSGAL 25K', category: 'Pods Lost Mary', price: 45.00, imageUrl: 'https://i.imgur.com/vJ6qGoP.jpeg', imageHint: 'vape', isPromo: false, rating: 4.8, redirectUrl: podsRedirectUrl },
+  { id: 'lost-mary-mixer-30k-1', supplierId: 1, name: 'LOST MARY MIXER 30K', category: 'Pods Lost Mary', price: 64.00, imageUrl: 'https://i.imgur.com/FkilKuO.png', imageHint: 'vape', isPromo: false, rating: 4.9, redirectUrl: podsRedirectUrl },
+  { id: 'rabbebeats-10k-1', supplierId: 1, name: 'Rabbebeats 10k', category: 'Pods Rabbebeats', price: 30.00, imageUrl: 'https://i.imgur.com/a7cFk1s.jpeg', imageHint: 'vape', isPromo: true, rating: 4.5, redirectUrl: podsRedirectUrl },
+  { id: 'nikbar-10k-1', supplierId: 1, name: 'NIKBAR 10k', category: 'Pods Nikbar', price: 39.00, imageUrl: 'https://i.imgur.com/uHFEH2b.jpeg', imageHint: 'vape', isPromo: false, rating: 4.6, redirectUrl: podsRedirectUrl },
+  { id: 'privbar-15k-1', supplierId: 1, name: 'PRIVBAR 15K', category: 'Pods Privbar', price: 35.00, imageUrl: 'https://i.imgur.com/zoKydO8.jpeg', imageHint: 'vape', isPromo: false, rating: 4.6, redirectUrl: podsRedirectUrl },
+  { id: 'frosty-10k-1', supplierId: 1, name: 'FROSTY 10K', category: 'Pods Frosty', price: 35.00, imageUrl: 'https://i.imgur.com/hYo8Sji.jpeg', imageHint: 'vape', isPromo: false, rating: 4.6, redirectUrl: podsRedirectUrl },
+  { id: 'tequila-vape-15k-1', supplierId: 1, name: 'TEQUILA VAPE 15K', category: 'Pods Tequila', price: 35.00, imageUrl: 'https://i.imgur.com/tXOhbQ1.jpeg', imageHint: 'vape', isPromo: true, rating: 5.0, redirectUrl: podsRedirectUrl },
+  { id: 'fuka-10k-1', supplierId: 1, name: 'FUKA 10K', category: 'Pods Fuka', price: 28.00, imageUrl: 'https://i.imgur.com/W06rzk0.png', imageHint: 'vape', isPromo: true, rating: 4.5, redirectUrl: podsRedirectUrl },
+  { id: 'fuka-15k-1', supplierId: 1, name: 'FUKA 15K', category: 'Pods Fuka', price: 33.00, imageUrl: 'https://i.imgur.com/2A0KSAo.jpeg', imageHint: 'vape', isPromo: true, rating: 4.6, redirectUrl: podsRedirectUrl },
+  { id: 'airmez-40k-1', supplierId: 1, name: 'AIRMEZ 40K (POD + FONE BLUETHOO)', category: 'Pods Airmez', price: 0, imageUrl: 'https://i.imgur.com/9xN8V8y.png', imageHint: 'vape bluetooth', isPromo: true, rating: 5.0, redirectUrl: podsRedirectUrl },
+  { id: 'lamborguini-12k-1', supplierId: 1, name: 'LAMBORGUINI 12K', category: 'Pods Lamborguini', price: 40.00, imageUrl: 'https://i.imgur.com/KvX1NnW.png', imageHint: 'vape', isPromo: false, rating: 4.8, redirectUrl: podsRedirectUrl },
+  { id: 'murken-18k-1', supplierId: 1, name: 'MURKEN 18K', category: 'Pods Murken', price: 40.00, imageUrl: 'https://i.imgur.com/AUBZsjW.png', imageHint: 'vape', isPromo: false, rating: 4.7, redirectUrl: podsRedirectUrl },
+  { id: 'black-sheep-15k-slim-1', supplierId: 1, name: 'BLACK SHEEP 15K SLIM', category: 'Pods Black Sheep', price: 55.00, imageUrl: 'https://i.imgur.com/iWmu5oQ.png', imageHint: 'vape', isPromo: false, rating: 4.8, redirectUrl: podsRedirectUrl },
+  { id: 'black-sheep-20k-30k-40k-1', supplierId: 1, name: 'BLACK SHEPP 20K/30K/40K', category: 'Pods Black Sheep', price: 82.00, imageUrl: 'https://i.imgur.com/OC1KQuG.png', imageHint: 'vape', isPromo: false, rating: 5.0, redirectUrl: podsRedirectUrl },
+  { id: 'yooz-25k-pod-celular-1', supplierId: 1, name: 'YOOZ 25K POD + CELULAR UNICO!!', category: 'Pods Yooz', price: 50.00, imageUrl: 'https://i.imgur.com/sRSIWmb.jpeg', imageHint: 'vape phone', isPromo: true, rating: 5.0, redirectUrl: podsRedirectUrl },
+  { id: 'lucky-wolf-25k-1', supplierId: 1, name: 'LUCKY WOLF 25K', category: 'Pods Lucky Wolf', price: 35.00, imageUrl: 'https://i.imgur.com/Y9iYAfe.jpeg', imageHint: 'vape', isPromo: true, rating: 4.7, redirectUrl: podsRedirectUrl },
+  { id: 'waka-blast-36k-1', supplierId: 1, name: 'WAKA BLAST 36K', category: 'Pods Waka', price: 65.00, imageUrl: 'https://i.imgur.com/8ggtJ90.jpeg', imageHint: 'vape', isPromo: false, rating: 4.9, redirectUrl: podsRedirectUrl },
+  { id: 'vape-storm-12k-1', supplierId: 1, name: 'VAPE STORM 12K', category: 'Pods Vape Storm', price: 35.00, imageUrl: 'https://i.imgur.com/vc5ISsC.jpeg', imageHint: 'vape', isPromo: false, rating: 4.6, redirectUrl: podsRedirectUrl },
+
 ];
 
 
