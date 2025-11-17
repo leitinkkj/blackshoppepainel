@@ -2,19 +2,19 @@
 import { FrenteiroCard } from "./FrenteiroCard";
 import { fornecedoresPorCategoria } from "@/lib/fornecedores-data";
 
-// Encontra a categoria de Freteiros
-const freteirosCategoria = fornecedoresPorCategoria.find(
-  (cat) => cat.categoria === "Freteiros"
-);
-const freteirosData = freteirosCategoria ? freteirosCategoria.fornecedores : [];
-
-// Pega os primeiros 16 para manter o layout, você pode ajustar se necessário
-const displayFrenteiros = freteirosData.slice(0, 16);
-
 // Layout em diamante
 const layout = [1, 2, 3, 4, 3, 2, 1];
 
 export function FrenteirosGrid() {
+    // Carrega os dados aqui dentro para evitar que sejam incluídos no bundle inicial se o componente for lazy-loaded
+    const freteirosCategoria = fornecedoresPorCategoria.find(
+      (cat) => cat.categoria === "Freteiros"
+    );
+    const freteirosData = freteirosCategoria ? freteirosCategoria.fornecedores : [];
+
+    // Pega os primeiros 16 para manter o layout, você pode ajustar se necessário
+    const displayFrenteiros = freteirosData.slice(0, 16);
+
     let currentIndex = 0;
 
   return (

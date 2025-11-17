@@ -4,36 +4,34 @@
 import * as React from 'react';
 import { Suspense } from 'react';
 import { TopBar } from '@/components/launcher/TopBar';
-import { HeroCard } from '@/components/launcher/HeroCard';
-import { FeaturedCarousel } from '@/components/launcher/FeaturedCarousel';
 import { Sidebar } from '@/components/launcher/Sidebar';
 import {
   Panel,
   PanelGroup,
   PanelResizeHandle,
 } from 'react-resizable-panels';
-import { WhatsappGroupsCard } from '@/components/launcher/WhatsappGroupsCard';
-import { CharacterCarousel } from '@/components/launcher/CharacterCarousel';
-import { FrenteirosTriggerCard } from '@/components/launcher/FrenteirosTriggerCard';
-import { NetflixAulas } from '@/components/launcher/NetflixAulas';
 import { Loader2, Menu } from 'lucide-react';
-import { GainsNotificationsPanel } from '@/components/launcher/GainsNotificationsPanel';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { NavigationMenuMobile } from '@/components/launcher/NavigationMenuMobile';
 import { useAuth } from '@/hooks/use-auth';
 import Link from 'next/link';
 
-const FrenteirosGrid = React.lazy(() => 
-  import('@/components/launcher/FrenteirosGrid').then(module => ({ default: module.FrenteirosGrid }))
-);
+// Lazy-loaded components
+const HeroCard = React.lazy(() => import('@/components/launcher/HeroCard').then(module => ({ default: module.HeroCard })));
+const FeaturedCarousel = React.lazy(() => import('@/components/launcher/FeaturedCarousel').then(module => ({ default: module.FeaturedCarousel })));
+const WhatsappGroupsCard = React.lazy(() => import('@/components/launcher/WhatsappGroupsCard').then(module => ({ default: module.WhatsappGroupsCard })));
+const CharacterCarousel = React.lazy(() => import('@/components/launcher/CharacterCarousel').then(module => ({ default: module.CharacterCarousel })));
+const FrenteirosTriggerCard = React.lazy(() => import('@/components/launcher/FrenteirosTriggerCard').then(module => ({ default: module.FrenteirosTriggerCard })));
+const NetflixAulas = React.lazy(() => import('@/components/launcher/NetflixAulas').then(module => ({ default: module.NetflixAulas })));
+const GainsNotificationsPanel = React.lazy(() => import('@/components/launcher/GainsNotificationsPanel').then(module => ({ default: module.GainsNotificationsPanel })));
+const FrenteirosGrid = React.lazy(() => import('@/components/launcher/FrenteirosGrid').then(module => ({ default: module.FrenteirosGrid })));
 
-const MemoizedHeroCard = React.memo(HeroCard);
-const MemoizedFeaturedCarousel = React.memo(FeaturedCarousel);
-const MemoizedWhatsappGroupsCard = React.memo(WhatsappGroupsCard);
-const MemoizedCharacterCarousel = React.memo(CharacterCarousel);
-const MemoizedNetflixAulas = React.memo(NetflixAulas);
-const MemoizedGainsNotificationsPanel = React.memo(GainsNotificationsPanel);
+const SuspenseLoader = () => (
+    <div className="flex items-center justify-center h-48 w-full">
+      <Loader2 className="w-8 h-8 animate-spin text-primary" />
+    </div>
+);
 
 
 export default function LauncherPage() {
@@ -55,11 +53,9 @@ export default function LauncherPage() {
   const { user } = useAuth();
 
   if (!isClient) {
-    // Render a loading state or null on the server
-    // to avoid hydration mismatch
+    // Render a server-side placeholder or null to avoid hydration mismatch
     return null;
   }
-
 
   if (isMobile) {
     return (
@@ -85,33 +81,31 @@ export default function LauncherPage() {
               <p className="text-sm text-primary">Você não está logado. <Link href="/login" className="font-bold underline">Faça login</Link> para interagir.</p>
             </div>
           )}
-          <div className="h-[280px]">
-            <MemoizedHeroCard />
-          </div>
-          <MemoizedFeaturedCarousel />
-          <MemoizedWhatsappGroupsCard />
-          <MemoizedGainsNotificationsPanel />
-          <MemoizedCharacterCarousel />
-          <div>
-            <FrenteirosTriggerCard 
-              isOpen={showFrenteiros}
-              onClick={() => setShowFrenteiros((prev) => !prev)} 
-            />
-            {showFrenteiros && (
-              <Suspense fallback={
-                <div className="flex items-center justify-center h-48">
-                  <Loader2 className="w-8 h-8 animate-spin text-primary" />
-                </div>
-              }>
-                <div className="overflow-hidden data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up">
-                  <FrenteirosGrid />
-                </div>
-              </Suspense>
-            )}
-          </div>
-          <div className="mb-5">
-            <MemoizedNetflixAulas />
-          </div>
+          <Suspense fallback={<SuspenseLoader />}>
+            <div className="h-[280px]">
+              <HeroCard />
+            </div>
+            <FeaturedCarousel />
+            <WhatsappGroupsCard />
+            <GainsNotificationsPanel />
+            <CharacterCarousel />
+            <div>
+              <FrenteirosTriggerCard 
+                isOpen={showFrenteiros}
+                onClick={() => setShowFrenteiros((prev) => !prev)} 
+              />
+              {showFrenteiros && (
+                <Suspense fallback={<SuspenseLoader />}>
+                  <div className="overflow-hidden data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up">
+                    <FrenteirosGrid />
+                  </div>
+                </Suspense>
+              )}
+            </div>
+            <div className="mb-5">
+              <NetflixAulas />
+            </div>
+          </Suspense>
         </main>
       </div>
     );
@@ -131,55 +125,53 @@ export default function LauncherPage() {
               </div>
             )}
             
-            <PanelGroup direction={'horizontal'} className="min-h-[360px]">
-              <Panel defaultSize={75} minSize={30} className="overflow-hidden">
-                <div className="h-full">
-                  <MemoizedHeroCard />
+            <Suspense fallback={<SuspenseLoader />}>
+                <PanelGroup direction={'horizontal'} className="min-h-[360px]">
+                <Panel defaultSize={75} minSize={30} className="overflow-hidden">
+                    <div className="h-full">
+                    <HeroCard />
+                    </div>
+                </Panel>
+                <PanelResizeHandle className={'w-4 flex items-center justify-center bg-transparent group'}>
+                    <div className={"w-1 h-10 rounded-full bg-border group-hover:bg-primary transition-colors"} />
+                </PanelResizeHandle>
+                <Panel defaultSize={25} minSize={20} className="overflow-hidden">
+                    <div className="h-full">
+                    <GainsNotificationsPanel />
+                    </div>
+                </Panel>
+                </PanelGroup>
+
+                <div>
+                <FeaturedCarousel />
                 </div>
-              </Panel>
-              <PanelResizeHandle className={'w-4 flex items-center justify-center bg-transparent group'}>
-                <div className={"w-1 h-10 rounded-full bg-border group-hover:bg-primary transition-colors"} />
-              </PanelResizeHandle>
-              <Panel defaultSize={25} minSize={20} className="overflow-hidden">
-                 <div className="h-full">
-                  <MemoizedGainsNotificationsPanel />
+
+                <div>
+                <WhatsappGroupsCard />
                 </div>
-              </Panel>
-            </PanelGroup>
 
-            <div>
-              <MemoizedFeaturedCarousel />
-            </div>
-
-            <div>
-              <MemoizedWhatsappGroupsCard />
-            </div>
-
-            <div>
-              <MemoizedCharacterCarousel />
-            </div>
-            
-             <div>
-              <FrenteirosTriggerCard 
-                isOpen={showFrenteiros}
-                onClick={() => setShowFrenteiros((prev) => !prev)} 
-              />
-              {showFrenteiros && (
-                <Suspense fallback={
-                  <div className="flex items-center justify-center h-48">
-                    <Loader2 className="w-8 h-8 animate-spin text-primary" />
-                  </div>
-                }>
-                  <div className="overflow-hidden data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up">
-                    <FrenteirosGrid />
-                  </div>
-                </Suspense>
-              )}
-            </div>
-            
-            <div className="mb-5">
-              <MemoizedNetflixAulas />
-            </div>
+                <div>
+                <CharacterCarousel />
+                </div>
+                
+                <div>
+                <FrenteirosTriggerCard 
+                    isOpen={showFrenteiros}
+                    onClick={() => setShowFrenteiros((prev) => !prev)} 
+                />
+                {showFrenteiros && (
+                    <Suspense fallback={<SuspenseLoader />}>
+                    <div className="overflow-hidden data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up">
+                        <FrenteirosGrid />
+                    </div>
+                    </Suspense>
+                )}
+                </div>
+                
+                <div className="mb-5">
+                <NetflixAulas />
+                </div>
+            </Suspense>
           </div>
         </div>
       </main>
