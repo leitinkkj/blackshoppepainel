@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -6,7 +7,6 @@ import { ProductGrid } from '@/components/black-shoppe/ProductGrid';
 import { products, niches } from '@/lib/placeholder-data';
 import type { Product } from '@/lib/placeholder-data';
 import { Pagination } from '@/components/ui/pagination';
-import { ShowcaseCarousel } from '@/components/black-shoppe/ShowcaseCarousel';
 import { CategoryGrid } from '@/components/black-shoppe/CategoryGrid';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Flame } from 'lucide-react';
@@ -14,13 +14,34 @@ import Link from 'next/link';
 
 const PRODUCTS_PER_PAGE = 20;
 
-export default function MarketplacePage() {
-    const [allProducts] = React.useState<Product[]>(() => {
-        // Remove a lógica de duplicação para estabilizar a ordem
-        return [...products].sort((a, b) => a.id > b.id ? 1 : -1);
-    });
+// Função para embaralhar um array (algoritmo Fisher-Yates)
+const shuffleArray = (array: any[]) => {
+    let currentIndex = array.length, randomIndex;
 
+    // Enquanto ainda houver elementos para embaralhar.
+    while (currentIndex !== 0) {
+        // Pega um elemento restante.
+        randomIndex = Math.floor(Math.random() * currentIndex);
+        currentIndex--;
+
+        // E troca com o elemento atual.
+        [array[currentIndex], array[randomIndex]] = [
+            array[randomIndex], array[currentIndex]];
+    }
+
+    return array;
+};
+
+
+export default function MarketplacePage() {
+    const [allProducts, setAllProducts] = React.useState<Product[]>([]);
     const [currentPage, setCurrentPage] = React.useState(1);
+    
+    React.useEffect(() => {
+        // Embaralha os produtos apenas no lado do cliente para evitar problemas de hidratação
+        setAllProducts(shuffleArray([...products]));
+    }, []);
+
 
     // Mapeia os nichos para a grade de categorias
     const categoryCards = React.useMemo(() => niches
@@ -98,3 +119,4 @@ export default function MarketplacePage() {
     </div>
   );
 }
+
