@@ -76,11 +76,6 @@ export default function LauncherPage() {
         </header>
 
         <main className="flex-1 overflow-y-auto scrollbar-hide p-2 space-y-5">
-           {!user && (
-            <div className="bg-primary/10 border border-primary/20 rounded-lg p-4 text-center">
-              <p className="text-sm text-primary">Você não está logado. <Link href="/login" className="font-bold underline">Faça login</Link> para interagir.</p>
-            </div>
-          )}
           <Suspense fallback={<SuspenseLoader />}>
             <div className="h-[280px]">
               <HeroCard />
@@ -119,12 +114,6 @@ export default function LauncherPage() {
         <TopBar />
         <div className="overflow-auto scrollbar-hide flex-1">
           <div className="mt-4 flex flex-col gap-5">
-             {!user && (
-              <div className="bg-primary/10 border border-primary/20 rounded-lg p-4 text-center">
-                <p className="text-sm text-primary">Você não está logado. <Link href="/login" className="font-bold underline">Faça login</Link> para uma experiência completa.</p>
-              </div>
-            )}
-            
             <Suspense fallback={<SuspenseLoader />}>
                 <PanelGroup direction={'horizontal'} className="min-h-[360px]">
                 <Panel defaultSize={75} minSize={30} className="overflow-hidden">
