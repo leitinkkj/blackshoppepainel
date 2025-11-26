@@ -1,23 +1,80 @@
-// src/app/servicos/aulas-black/page.tsx
+
+'use client';
+
+import * as React from 'react';
 import { AppHeader } from '@/components/black-shoppe/AppHeader';
-import { AppSidebar } from '@/components/black-shoppe/AppSidebar';
-import { SidebarProvider } from '@/components/ui/sidebar';
+import { courses } from '@/lib/placeholder-data';
+import Image from 'next/image';
+import { Button } from '@/components/ui/button';
+import { Play, Plus } from 'lucide-react';
+import { NetflixModuleCard } from '@/components/launcher/NetflixModuleCard';
+import Link from 'next/link';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 export default function AulasBlackPage() {
+  const featuredCourse = courses[0]; // Pega o primeiro curso como destaque
+
   return (
-    <SidebarProvider>
-      <div className="min-h-screen bg-background text-foreground flex flex-col">
-        <AppHeader />
-        <div className="flex flex-1">
-          <AppSidebar />
-          <main className="flex-1 flex flex-col items-center justify-center text-center p-8">
-            <h1 className="text-4xl font-bold neon-orange-text">Aulas Black</h1>
-            <p className="text-muted-foreground mt-4 max-w-2xl">
-              Em breve, um portal de aulas de marketing com estilo Netflix. Nosso mascote aparecerá como host, dando dicas em vídeos com thumbnails chamativas e um player de vídeo estilizado.
-            </p>
-          </main>
+    <div className="h-screen w-screen flex flex-col overflow-hidden">
+      <AppHeader />
+
+      <main className="flex-1 relative flex flex-col overflow-hidden">
+        {/* Background Image */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src={placeholderImages.backgrounds.aulasBlack}
+            alt="Fundo Aulas Black Shoppe"
+            fill
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-black/60" />
+           <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-black via-black/70 to-transparent" />
         </div>
-      </div>
-    </SidebarProvider>
+
+        {/* Content */}
+        <div className="relative z-10 w-full h-full flex flex-col flex-1">
+          {/* Top Section */}
+          <div className="w-full flex-grow flex items-center justify-center p-4 text-center md:text-left">
+            <div className="md:pl-8 lg:pl-16">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white uppercase tracking-wider neon-glow font-orbitron">
+                Aulas Black Shoppe
+              </h1>
+              <p className="mt-4 text-base md:text-lg text-gray-300 max-w-xl mx-auto md:mx-0">
+                Estratégias de marketing, vendas e branding para conseguir mais alcance e bombar sua marca. Escolha um curso e comece a aprender.
+              </p>
+              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
+                <Link href={`/servicos/aulas-black/${featuredCourse.slug}`}>
+                  <Button className="font-bold text-lg bg-primary text-primary-foreground h-12 sm:h-14 px-6 sm:px-8 rounded-xl animate-button-pulse hover:bg-primary/90 w-full sm:w-auto">
+                    <Play className="w-6 h-6 mr-2 fill-current" />
+                    Assistir Agora
+                  </Button>
+                </Link>
+                <Button variant="outline" className="font-bold text-lg border-2 border-white/50 text-white bg-black/50 h-12 sm:h-14 px-6 sm:px-8 rounded-xl hover:bg-white hover:text-black transition-colors w-full sm:w-auto">
+                  <Plus className="w-6 h-6 mr-2" />
+                  Adicionar à Lista
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Section - Carousel */}
+          <div className="w-full flex-shrink-0 py-6 md:py-10">
+             <ScrollArea className="w-full px-4 md:pr-4">
+                <div className="flex items-center gap-5 pb-4">
+                    {courses.map((course) => (
+                        <Link key={course.id} href={`/servicos/aulas-black/${course.slug}`} className="w-full max-w-[300px] sm:w-[320px] flex-shrink-0">
+                            <NetflixModuleCard 
+                                title={course.title}
+                                thumbnailUrl={course.thumbnail}
+                            />
+                        </Link>
+                    ))}
+                </div>
+            </ScrollArea>
+          </div>
+        </div>
+      </main>
+    </div>
   );
 }

@@ -1,80 +1,42 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 228 6% 5%; /* #0B0B0D */
-    --foreground: 240 5% 90%; /* #E3E3E5 - Adjusted for readability */
-    --card: 225 6% 8%; /* #151518 */
-    --card-foreground: 240 5% 90%;
-    --popover: 228 6% 5%;
-    --popover-foreground: 240 5% 90%;
-    --primary: 26 100% 50%; /* #FF6A00 */
-    --primary-foreground: 0 0% 100%; /* #FFFFFF */
-    --secondary: 225 6% 15%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 225 6% 15%;
-    --muted-foreground: 240 4% 66%; /* #A8A8B3 */
-    --accent: 26 100% 50%;
-    --accent-foreground: 0 0% 100%;
+    --bk-bg: 220 11% 5%; /* #0A0B0E */
+    --bk-panel: 220 10% 8%; /* #111318 */
+    --bk-panel-2: 220 11% 7%; /* #0F1116 */
+    --bk-stroke: 220 10% 15%; /* #1E222B */
+    --bk-text: 216 14% 93%; /* #E9EDF5 */
+    --bk-muted: 217 11% 71%; /* #A7B0C0 */
+    --bk-neon: 26 100% 50%; /* #FF6A00 */
+    --bk-success: 142 71% 45%; /* #22C55E */
+    --bk-alert: 0 100% 61%; /* #FF3B3B */
+    --bk-purple: 262 88% 66%; /* #8e44ff */
+    --bk-blue: 211 82% 53%; /* #1f80ff */
+    
+    --background: var(--bk-bg);
+    --foreground: var(--bk-text);
+    --card: var(--bk-panel);
+    --card-foreground: var(--bk-text);
+    --popover: var(--bk-panel);
+    --popover-foreground: var(--bk-text);
+    --primary: var(--bk-neon);
+    --primary-foreground: 220 11% 5%;
+    --secondary: var(--bk-panel-2);
+    --secondary-foreground: var(--bk-text);
+    --muted: var(--bk-panel-2);
+    --muted-foreground: var(--bk-muted);
+    --accent: var(--bk-panel-2);
+    --accent-foreground: var(--bk-text);
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 4% 18%; /* Opacity 12-18% of white on #0B0B0D */
-    --input: 225 6% 8%;
-    --ring: 26 100% 50%;
-    --chart-1: 26 100% 50%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-
-    /* Sidebar specific variables */
-    --sidebar-background: 228 6% 5%;
-    --sidebar-foreground: 240 4% 66%;
-    --sidebar-primary: 26 100% 50%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 225 6% 8%;
-    --sidebar-accent-foreground: 26 100% 50%;
-    --sidebar-border: 240 4% 18%;
-    --sidebar-ring: 26 100% 50%;
-  }
-
-  .dark {
-    --background: 228 6% 5%;
-    --foreground: 240 5% 90%;
-    --card: 225 6% 8%;
-    --card-foreground: 240 5% 90%;
-    --popover: 228 6% 5%;
-    --popover-foreground: 240 5% 90%;
-    --primary: 26 100% 50%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 225 6% 15%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 225 6% 15%;
-    --muted-foreground: 240 4% 66%;
-    --accent: 26 100% 50%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 4% 18%;
-    --input: 225 6% 8%;
-    --ring: 26 100% 50%;
-    --chart-1: 26 100% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-
-    --sidebar-background: 228 6% 5%;
-    --sidebar-foreground: 240 4% 66%;
-    --sidebar-primary: 26 100% 50%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 225 6% 8%;
-    --sidebar-accent-foreground: 26 100% 50%;
-    --sidebar-border: 240 4% 18%;
-    --sidebar-ring: 26 100% 50%;
+    --destructive-foreground: 210 40% 98%;
+    --border: var(--bk-stroke);
+    --input: var(--bk-panel-2);
+    --ring: var(--bk-neon);
+    --radius: 18px;
   }
 }
 
@@ -83,31 +45,216 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
-  }
-}
-
-@layer components {
-  .glassmorphism {
-    @apply bg-card/75 backdrop-blur-xl border border-white/10;
-  }
-  .neon-orange-text {
-    text-shadow: 0 0 5px hsl(var(--primary)), 0 0 10px hsl(var(--primary));
-  }
-  .neon-orange-box-shadow {
-    box-shadow: 0 0 8px hsl(var(--primary) / 0.8), 0 0 16px hsl(var(--primary) / 0.6);
-  }
-  .soft-glow {
-     text-shadow: 0 0 8px hsl(var(--primary) / 0.7);
+    @apply bg-background text-foreground overflow-x-hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
 @layer utilities {
-  .bg-grid-pattern {
-    background-image: linear-gradient(hsl(var(--border)) 1px, transparent 1px), linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px);
-    background-size: 40px 40px;
+  .glassmorphism {
+    @apply bg-white/5 backdrop-blur-[12px] border border-white/10;
   }
-  .bg-radial-gradient {
-    background: radial-gradient(circle, var(--gradient-color) 0%, transparent 70%);
+
+  .neon-glow, .soft-glow {
+    text-shadow: 0 0 5px hsl(var(--primary)), 0 0 10px hsl(var(--primary) / 0.7), 0 0 20px hsl(var(--primary) / 0.4);
   }
+
+  .neon-orange-text {
+    @apply text-primary neon-glow;
+  }
+
+  .neon-orange-box-shadow {
+    box-shadow: 0 0 12px rgba(255,106,0,.45);
+  }
+
+  .soft-shadow {
+    box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  }
+
+  .drop-shadow-glow {
+    filter: drop-shadow(0 0 12px hsl(var(--primary) / 0.8));
+  }
+
+  .perspective-\[500px\] {
+    perspective: 500px;
+  }
+  
+  .scan-line-text::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    color: hsl(var(--bk-blue));
+    animation: scan-lines 3s linear infinite;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+  }
+
+  .group:hover .scan-line-text::before {
+    opacity: 1;
+  }
+
+
+  @keyframes particle-rise {
+    0% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+  }
+
+  @keyframes mascot-float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes platform-rotate {
+    0%, 100% {
+      transform: rotateX(75deg) rotate(0deg);
+    }
+    50% {
+      transform: rotateX(75deg) rotate(5deg);
+    }
+  }
+
+  @keyframes neon-breath {
+    0%, 100% { box-shadow: 0 0 10px hsl(var(--primary) / 0.4), 0 0 20px hsl(var(--primary) / 0.2), inset 0 0 5px hsl(var(--primary) / 0.3); }
+    50% { box-shadow: 0 0 20px hsl(var(--primary) / 0.6), 0 0 30px hsl(var(--primary) / 0.4), inset 0 0 8px hsl(var(--primary) / 0.5); }
+  }
+
+  .animate-neon-breath {
+    animation: neon-breath 4s ease-in-out infinite;
+  }
+  .animate-mascot-float {
+    animation: mascot-float 6s ease-in-out infinite;
+  }
+  .animate-platform-rotate {
+    animation: platform-rotate 10s ease-in-out infinite;
+  }
+
+  /* Animações de Fade-in, Glitch, etc. */
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes button-pulse {
+    0%, 100% {
+      box-shadow: 0 0 10px hsl(var(--primary)/0.5), 0 0 20px hsl(var(--primary)/0.3);
+    }
+    50% {
+      box-shadow: 0 0 20px hsl(var(--primary)/0.8), 0 0 30px hsl(var(--primary)/0.5);
+    }
+  }
+
+  @keyframes icon-float-1 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-20px, 15px) rotate(10deg); }
+      50% { transform: translate(10px, -10px) rotate(-5deg); }
+      75% { transform: translate(-10px, 20px) rotate(-10deg); }
+  }
+  @keyframes icon-float-2 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(15px, -10px) rotate(-8deg); }
+      50% { transform: translate(-10px, 15px) rotate(10deg); }
+      75% { transform: translate(10px, -5px) rotate(5deg); }
+  }
+  @keyframes icon-float-3 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-10px, -15px) rotate(12deg); }
+      50% { transform: translate(20px, 10px) rotate(-10deg); }
+      75% { transform: translate(-5px, -10px) rotate(8deg); }
+  }
+  @keyframes icon-float-4 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(20px, 5px) rotate(-15deg); }
+      50% { transform: translate(-15px, -10px) rotate(10deg); }
+      75% { transform: translate(10px, 10px) rotate(0deg); }
+  }
+
+  /* Efeitos para Showcase Carousel */
+  @keyframes glitch-lines {
+    0% { clip-path: inset(10% 0 80% 0); }
+    20% { clip-path: inset(50% 0 30% 0); }
+    40% { clip-path: inset(90% 0 5% 0); }
+    60% { clip-path: inset(30% 0 60% 0); }
+    80% { clip-path: inset(70% 0 10% 0); }
+    100% { clip-path: inset(10% 0 80% 0); }
+  }
+  
+  @keyframes noise-anim {
+    0% { transform: translate(0, 0); }
+    10% { transform: translate(-5%, -5%); }
+    20% { transform: translate(-10%, 5%); }
+    30% { transform: translate(5%, -10%); }
+    40% { transform: translate(-5%, 15%); }
+    50% { transform: translate(-10%, 5%); }
+    60% { transform: translate(15%, 0); }
+    70% { transform: translate(0, 10%); }
+    80% { transform: translate(-15%, 0); }
+    90% { transform: translate(10%, 5%); }
+    100% { transform: translate(5%, 0); }
+  }
+
+  .glitch-text {
+    position: relative;
+  }
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+  }
+  .glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 hsl(var(--bk-blue));
+    clip-path: inset(50% 0 30% 0);
+    animation: glitch-lines 3s infinite linear alternate-reverse;
+  }
+  .glitch-text::after {
+    left: -2px;
+    text-shadow: -2px 0 hsl(var(--bk-purple));
+    clip-path: inset(10% 0 70% 0);
+    animation: glitch-lines 2s infinite linear alternate-reverse;
+  }
+
+  .showcase-noise {
+    position: absolute;
+    top: -50%; left: -50%; right: -50%; bottom: -50%;
+    width: 200%; height: 200%;
+    background-image: url('https://i.imgur.com/Q2JjW22.png');
+    background-repeat: repeat;
+    animation: noise-anim 0.4s infinite linear;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 280ms ease-out forwards;
+  }
+  .animate-button-pulse {
+    animation: button-pulse 1.5s infinite ease-in-out;
+  }
+  .animate-icon-float-1 { animation: icon-float-1 10s ease-in-out infinite; }
+  .animate-icon-float-2 { animation: icon-float-2 12s ease-in-out infinite; }
+  .animate-icon-float-3 { animation: icon-float-3 9s ease-in-out infinite; }
+  .animate-icon-float-4 { animation: icon-float-4 11s ease-in-out infinite; }
 }

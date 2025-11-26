@@ -1,23 +1,35 @@
-// src/app/servicos/buscador-promocoes/page.tsx
-import { AppHeader } from '@/components/black-shoppe/AppHeader';
-import { AppSidebar } from '@/components/black-shoppe/AppSidebar';
-import { SidebarProvider } from '@/components/ui/sidebar';
+
+'use client';
+
+import * as React from 'react';
+import { Header } from '@/components/minerador/Header';
+import { LeftSidebar } from '@/components/minerador/LeftSidebar';
+import { RightSidebar } from '@/components/minerador/RightSidebar';
+import { CentralDisplay } from '@/components/minerador/CentralDisplay';
+import type { Centro } from '@/lib/minerador-data';
 
 export default function BuscadorPromocoesPage() {
+  const [selectedCenter, setSelectedCenter] = React.useState<Centro | null>(null);
+
   return (
-    <SidebarProvider>
-      <div className="min-h-screen bg-background text-foreground flex flex-col">
-        <AppHeader />
-        <div className="flex flex-1">
-          <AppSidebar />
-          <main className="flex-1 flex flex-col items-center justify-center text-center p-8">
-            <h1 className="text-4xl font-bold neon-orange-text">Buscador de Promoções</h1>
-            <p className="text-muted-foreground mt-4 max-w-2xl">
-              Em breve, uma ferramenta poderosa para encontrar as melhores promoções. Nosso mascote irá te incentivar a buscar o que precisa em uma interface com barra de busca gigante e resultados em cards futuristas.
-            </p>
-          </main>
-        </div>
+    <div className="min-h-screen w-full text-white font-sans flex flex-col">
+      <div className="relative z-10 flex flex-col flex-grow w-full h-full">
+        <Header />
+        <main className="flex-grow flex flex-col lg:flex-row gap-4 p-4 w-full min-h-0">
+          <div className="w-full lg:w-[280px] lg:flex-shrink-0">
+            <LeftSidebar 
+              selectedCenter={selectedCenter}
+              onSelectCenter={setSelectedCenter}
+            />
+          </div>
+          <div className="flex-grow flex w-full min-h-[400px]">
+            <CentralDisplay selectedCenter={selectedCenter} />
+          </div>
+          <div className="w-full lg:w-[320px] lg:flex-shrink-0 mt-4 lg:mt-0">
+            <RightSidebar selectedCenter={selectedCenter} />
+          </div>
+        </main>
       </div>
-    </SidebarProvider>
+    </div>
   );
 }

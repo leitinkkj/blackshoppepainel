@@ -1,54 +1,60 @@
-"use client";
+'use client';
 
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Search, Star, User } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { CategoryDropdown } from "./CategoryDropdown";
-import { CategoryBar } from "./CategoryBar";
-import { BlackShoppeLogo } from "./BlackShoppeLogo";
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Search, ShoppingCart, User, Menu } from 'lucide-react';
+import { BlackShoppeLogo } from './BlackShoppeLogo';
+import { Navigation } from './Navigation';
+import { BackButton } from './BackButton';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import * as React from 'react';
+
 
 export function AppHeader() {
+  const [open, setOpen] = React.useState(false);
   return (
-    <header className="sticky top-0 z-40 flex flex-col border-b border-white/10 bg-background/80 shadow-sm backdrop-blur-md">
-      <div className="flex h-16 items-center gap-4 px-4 sm:px-6 lg:px-8">
-        <CategoryDropdown />
-        <div className="hidden lg:block">
-            <BlackShoppeLogo />
+    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container flex h-16 max-w-screen-2xl items-center justify-between px-4 sm:px-8">
+        <div className="flex items-center gap-1 sm:gap-2">
+            <BackButton />
+            <Link href="/" className="flex items-center gap-2">
+                <BlackShoppeLogo className="w-auto h-8 text-primary" />
+            </Link>
         </div>
-        <div className="flex-1 flex justify-center">
-          <div className="relative w-full max-w-md">
-            <div className="absolute inset-y-0 left-0 flex items-center pl-3">
-              <Search className="h-5 w-5 text-muted-foreground" />
-            </div>
-            <Input
-              placeholder="Buscar fornecedores, produtos..."
-              className={cn(
-                "w-full rounded-full border-2 border-transparent bg-input pl-10 pr-4 font-sans text-base transition-all",
-                "focus:border-primary focus:bg-background focus:shadow-[0_0_15px_hsl(var(--primary)/0.5)]"
-              )}
-            />
-            <div 
-              className={cn(
-                "pointer-events-none absolute -inset-0.5 rounded-full blur-md animate-border-spin",
-                "[background:conic-gradient(from_90deg_at_50%_50%,hsl(var(--primary))_0%,#333_50%,hsl(var(--primary))_100%)]",
-                "opacity-30 focus-within:opacity-70 transition-opacity"
-              )}
-            />
+
+        <div className="flex-1 justify-center hidden md:flex">
+            <Navigation />
+        </div>
+
+        <div className="flex items-center gap-1 sm:gap-3">
+          <Button variant="ghost" size="icon">
+            <Search className="h-5 w-5" />
+          </Button>
+          <Button variant="ghost" size="icon">
+            <ShoppingCart className="h-5 w-5" />
+          </Button>
+          <Link href="/conta" className="hidden sm:inline-flex">
+            <Button variant="ghost" size="icon">
+                <User className="h-5 w-5" />
+            </Button>
+          </Link>
+          <div className="md:hidden">
+            <Sheet open={open} onOpenChange={setOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Menu className="h-5 w-5" />
+                  <span className="sr-only">Abrir menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-full max-w-xs">
+                <div className="p-4">
+                  <Navigation isMobile={true} onLinkClick={() => setOpen(false)} />
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
-        <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" className="rounded-full">
-              <Star className="h-5 w-5"/>
-              <span className="sr-only">Favoritos</span>
-            </Button>
-            <Button variant="ghost" size="icon" className="rounded-full">
-              <User className="h-5 w-5"/>
-              <span className="sr-only">Perfil</span>
-            </Button>
-        </div>
       </div>
-      <CategoryBar />
     </header>
   );
 }

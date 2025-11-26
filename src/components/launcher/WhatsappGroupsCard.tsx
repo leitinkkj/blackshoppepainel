@@ -1,0 +1,49 @@
+
+import { Button } from '@/components/ui/button';
+import { ArrowDown } from 'lucide-react';
+import placeholderImages from '@/app/lib/placeholder-images.json';
+
+const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+    </svg>
+);
+
+
+export function WhatsappGroupsCard() {
+  return (
+    <div className="relative w-full h-full rounded-xl bg-card border border-border shadow-default overflow-hidden group">
+      <div 
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url(${placeholderImages.backgrounds.whatsapp})` }}
+      />
+      <div className="absolute inset-0 bg-black/60" />
+      
+      <div className="relative inset-0 flex flex-col justify-center items-center text-center p-6 md:p-8 h-full">
+        <div className="mb-4 p-3 rounded-full bg-green-500/10 border-2 border-green-500/30">
+            <WhatsAppIcon className="w-10 h-10 text-green-400" />
+        </div>
+        <h2 className="font-orbitron font-bold text-3xl md:text-4xl text-white">
+          <span>
+            GRUPOS DA <span className="text-primary animate-pulse">BLACK SHOPPE</span>
+          </span>
+        </h2>
+        <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-lg flex items-center gap-2">
+          Confira logo abaixo
+          <ArrowDown className="w-6 h-6 animate-bounce" />
+        </p>
+      </div>
+    </div>
+  );
+}

@@ -1,7 +1,7 @@
 import type {Config} from 'tailwindcss';
 
-export default {
-  darkMode: ['class'],
+const config: Config = {
+  darkMode: 'class',
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -11,19 +11,16 @@ export default {
     extend: {
       fontFamily: {
         sans: ['var(--font-inter)', 'sans-serif'],
-        headline: ['var(--font-oswald)', 'sans-serif'],
+        orbitron: ['var(--font-orbitron)', 'sans-serif'],
+        audiowide: ['var(--font-audiowide)', 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
-        card: {
-          DEFAULT: 'hsl(var(--card))',
-          foreground: 'hsl(var(--card-foreground))',
-        },
-        popover: {
-          DEFAULT: 'hsl(var(--popover))',
-          foreground: 'hsl(var(--popover-foreground))',
-        },
+        card: 'hsl(var(--card))',
+        'card-foreground': 'hsl(var(--card-foreground))',
+        popover: 'hsl(var(--popover))',
+        'popover-foreground': 'hsl(var(--popover-foreground))',
         primary: {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',
@@ -47,76 +44,53 @@ export default {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
-        chart: {
-          '1': 'hsl(var(--chart-1))',
-          '2': 'hsl(var(--chart-2))',
-          '3': 'hsl(var(--chart-3))',
-          '4': 'hsl(var(--chart-4))',
-          '5': 'hsl(var(--chart-5))',
-        },
-        sidebar: {
-          DEFAULT: 'hsl(var(--sidebar-background))',
-          foreground: 'hsl(var(--sidebar-foreground))',
-          primary: 'hsl(var(--sidebar-primary))',
-          'primary-foreground': 'hsl(var(--sidebar-primary-foreground))',
-          accent: 'hsl(var(--sidebar-accent))',
-          'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
-          border: 'hsl(var(--sidebar-border))',
-          ring: 'hsl(var(--sidebar-ring))',
-        },
+        'bk-success': 'hsl(var(--bk-success))',
+        'bk-alert': 'hsl(var(--bk-alert))',
       },
       borderRadius: {
-        '2xl': 'calc(var(--radius) + 8px)',
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
+        '2xl': `calc(var(--radius) + 6px)`,
+        xl: `var(--radius)`,
+        lg: `calc(var(--radius) - 4px)`,
+        md: `calc(var(--radius) - 6px)`,
+        sm: `calc(var(--radius) - 8px)`,
+      },
+      boxShadow: {
+        DEFAULT: '0 10px 30px rgba(0,0,0,.45)',
+        glow: '0 0 18px hsl(var(--primary) / 0.35)',
+      },
+      transitionDuration: {
+        fast: '160ms',
+        med: '280ms',
+        slow: '420ms',
       },
       keyframes: {
-        'accordion-down': {
-          from: { height: '0' },
-          to: { height: 'var(--radix-accordion-content-height)' },
-        },
-        'accordion-up': {
-          from: { height: 'var(--radix-accordion-content-height)' },
-          to: { height: '0' },
-        },
         'fade-in-up': {
-          from: { opacity: '0', transform: 'translateY(12px)' },
+          from: { opacity: '0', transform: 'translateY(10px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
-        'border-spin': {
-            '100%': {
-                transform: 'rotate(360deg)',
-            },
+        'glitch': {
+            '0%, 100%': { transform: 'none', opacity: '1' },
+            '25%': { transform: 'skewX(0.5deg) translateX(1px)', opacity: '0.9' },
+            '50%': { transform: 'skewX(-0.5deg) translateX(-1px)', opacity: '1' },
+            '75%': { transform: 'skewX(0.2deg) translateX(1px)', opacity: '0.95' },
         },
-        'slide-down-and-fade': {
-          from: { opacity: '0', transform: 'translateY(-4px)' },
-          to: { opacity: '1', transform: 'translateY(0)' },
+        "accordion-down": {
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
-        'slide-up-and-fade': {
-          from: { opacity: '0', transform: 'translateY(4px)' },
-          to: { opacity: '1', transform: 'translateY(0)' },
-        },
-        'slide-left-and-fade': {
-          from: { opacity: '0', transform: 'translateX(4px)' },
-          to: { opacity: '1', transform: 'translateX(0)' },
-        },
-        'slide-right-and-fade': {
-          from: { opacity: '0', transform: 'translateX(-4px)' },
-          to: { opacity: '1', transform: 'translateX(0)' },
+        "accordion-up": {
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
         },
       },
       animation: {
-        'accordion-down': 'accordion-down 0.2s ease-out',
-        'accordion-up': 'accordion-up 0.2s ease-out',
-        'fade-in-up': 'fade-in-up 0.4s cubic-bezier(0.21, 1.02, 0.73, 1) forwards',
-        'border-spin': 'border-spin 4s linear infinite',
-        'slide-down-and-fade': 'slide-down-and-fade 280ms cubic-bezier(0.16, 1, 0.3, 1)',
-        'slide-up-and-fade': 'slide-up-and-fade 280ms cubic-bezier(0.16, 1, 0.3, 1)',
-        'slide-left-and-fade': 'slide-left-and-fade 280ms cubic-bezier(0.16, 1, 0.3, 1)',
-        'slide-right-and-fade': 'slide-right-and-fade 280ms cubic-bezier(0.16, 1, 0.3, 1)',
+        'fade-in-up': 'fade-in-up 280ms ease-out forwards',
+        'glitch': 'glitch 6s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite both',
+        "accordion-down": "accordion-down 0.2s ease-out",
+        "accordion-up": "accordion-up 0.2s ease-out",
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
-} satisfies Config;
+  plugins: [require('tailwindcss-animate'), require('tailwind-scrollbar-hide')],
+};
+export default config;
